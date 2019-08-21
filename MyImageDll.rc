@@ -1,0 +1,206 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "CompanyName", "TODO: <Company name>"
+            VALUE "FileDescription", "TODO: <File description>"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "MyImageDll.dll"
+            VALUE "LegalCopyright", "TODO: (c) <Company name>.  All rights reserved."
+            VALUE "OriginalFilename", "MyImageDll.dll"
+            VALUE "ProductName", "TODO: <Product name>"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_AVR                 "Avr"
+    IDS_STD                 "Std"
+    IDS_FIRST_IMAGE         "First Image"
+    IDS_LAST_IMAGE          "Last Image"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United Kingdom) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#include ""res\\MyImageDll.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""     // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_COMPARE_DIALOG DIALOGEX 400, 5, 528, 117
+STYLE DS_SETFONT | DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Compare Images Dialog"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_EDIT_COMPARE_SCORER,181,65,89,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_COMPARE_SCORE,279,65,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_COMPARE_RANK,327,65,40,14,ES_AUTOHSCROLL
+    LTEXT           "Image Scorer",IDC_STATIC,181,53,43,8
+    EDITTEXT        IDC_EDIT_COMPARE_IMAGE,373,65,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_COMPARE_X,419,65,40,14,ES_AUTOHSCROLL
+    LTEXT           "Score",IDC_STATIC,279,53,20,8
+    LTEXT           "Rank",IDC_STATIC,327,53,18,8
+    LTEXT           "Image",IDC_STATIC,373,52,20,8
+    LTEXT           "x",IDC_STATIC,419,53,8,8
+    EDITTEXT        IDC_EDIT_COMPARE_Y,467,65,40,14,ES_AUTOHSCROLL
+    LTEXT           "y",IDC_STATIC,467,53,8,8
+    CONTROL         "Spin1",IDC_COMPARE_SPIN_DIFF,"msctls_updown32",UDS_ARROWKEYS,510,65,11,14
+    CONTROL         "Spin2",IDC_COMPARE_SPIN_SCORER,"msctls_updown32",UDS_ARROWKEYS,163,65,11,14
+    CONTROL         "Auto Window",IDC_CHECK_AUTO_WINDOW,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,351,7,59,10
+    CONTROL         "Auto Center",IDC_CHECK_AUTO_CENTER,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,351,20,53,10
+    CONTROL         "Localizer",IDC_CHECK_LOCALIZER,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,351,33,44,10
+    CONTROL         "Range",IDC_CHECK_COMPARE_RANGE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,80,9,37,10
+    EDITTEXT        IDC_EDIT_RANGE_FROM,121,7,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_RANGE_TILL,177,7,40,14,ES_AUTOHSCROLL
+    LTEXT           " - ",IDC_STATIC,165,10,8,8
+    LTEXT           "Case",IDC_STATIC,94,53,17,8
+    EDITTEXT        IDC_EDIT_COMPARE_CASE,94,65,40,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_SPIN_CASE,"msctls_updown32",UDS_ARROWKEYS,77,65,10,14
+    EDITTEXT        IDC_EDIT_CASE_SELECTOR,19,66,54,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_SPIN_CASE_SELECTOR,"msctls_updown32",UDS_ARROWKEYS,5,66,10,14
+    LTEXT           "Cases Scorer",IDC_STATIC,21,54,43,8
+    PUSHBUTTON      "Compare",IDC_BUTTON_COMPARE,5,7,63,31
+    CONTROL         "CT - Use Bias",IDC_CHECK_CT_BIAS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,79,26,59,10
+    EDITTEXT        IDC_EDIT_BIAS,145,23,40,14,ES_AUTOHSCROLL
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO
+BEGIN
+    IDD_COMPARE_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 5
+        RIGHTMARGIN, 521
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 110
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (United Kingdom) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#include "res\MyImageDll.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"     // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
