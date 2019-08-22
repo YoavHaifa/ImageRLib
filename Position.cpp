@@ -54,7 +54,7 @@ CPosition::CPosition(const char *zName, CPosition *pInit)
 {
 	InitLogFile();
 	if (upfLog)
-		fprintf (upfLog, "Construct(1) from Name, this = %p name %s id %d\n", this, msName, mUId);
+		fprintf (upfLog, "Construct(1) from Name, this = %p name %s id %d\n", this, (LPCTSTR)msName, mUId);
 	if (pInit)
 	{
 		miFirst = pInit->miFirst;
@@ -95,7 +95,7 @@ CPosition::CPosition(CXMLParseNode *pPositionXml)
     pPositionXml->GetValue("step", mStep);
 	InitLogFile();
 	if (upfLog)
-		fprintf (upfLog, "Construct(2) from XML, this = %p name %s id %d\n", this, msName, mUId);
+		fprintf (upfLog, "Construct(2) from XML, this = %p name %s id %d\n", this, (LPCTSTR)msName, mUId);
 }
 CPosition::CPosition(CPosition &other)
 : CNamedObject (other.msName)
@@ -118,13 +118,13 @@ CPosition::CPosition(CPosition &other)
 {
 	InitLogFile();
 	if (upfLog)
-		fprintf (upfLog, "Construct(3) from Other, this = %p name %s id %d\n", this, msName, mUId);
+		fprintf (upfLog, "Construct(3) from Other, this = %p name %s id %d\n", this, (LPCTSTR)msName, mUId);
 }
 CPosition::~CPosition(void)
 {
 	if (upfLog)
 	{
-		fprintf (upfLog, "Destruct === this %p name %s\n", this, msName);
+		fprintf (upfLog, "Destruct === this %p name %s\n", this, (LPCTSTR)msName);
 		fflush (upfLog);
 	}
 }
@@ -249,7 +249,7 @@ void CPosition::SaveState(class CXMLDump & xmlDump)
 {
 	if (upfLog)
 	{
-		fprintf (upfLog, "<SaveState> %s\n", msName);
+		fprintf (upfLog, "<SaveState> %s\n", (LPCTSTR)msName);
 		Print(upfLog);
 	}
 
@@ -340,12 +340,12 @@ void CPosition::SetSpecial(void)
 {
 	mbSpecial = true;
 	if (upfLog)
-		fprintf (upfLog, "<SetSpecial> %s\n", Name());
+		fprintf (upfLog, "<SetSpecial> %s\n", (LPCTSTR)Name());
 }
 void CPosition::OnChange (void)
 {
 	if (upfLog)
-		fprintf (upfLog, "<OnChange> %s (%d %d %d)\n", Name(), miFirst, miCurrent, miLast);
+		fprintf (upfLog, "<OnChange> %s (%d %d %d)\n", (LPCTSTR)Name(), miFirst, miCurrent, miLast);
 
 	if ((mbLastSeen && (miCurrent > miLast)) || (mbFirstSeen && (miCurrent < miFirst)))
 	{
@@ -357,7 +357,7 @@ void CPosition::OnChange (void)
 			char zBuf[256];
 			sprintf_s(zBuf, 256, "<CPosition::OnChange> first %d current %d last %d", miFirst, miCurrent, miLast);
 			sErrorMsg = zBuf;
-			sprintf_s(zBuf, 256, "\r\n - Position Name %s", Name());
+			sprintf_s(zBuf, 256, "\r\n - Position Name %s", (LPCTSTR)Name());
 			//sprintf_s(zBuf, 256, "\r\nPosition Name %s\r\n", Name());
 			sErrorMsg += zBuf;
 
@@ -369,7 +369,7 @@ void CPosition::OnChange (void)
 			}
 			if (CFileNamePattern::umpfLog)
 				fprintf (CFileNamePattern::umpfLog, "<CPosition::OnChange> ERROR %s\n\n",
-					sErrorMsg);
+				(LPCTSTR)sErrorMsg);
 		}
 	}
 	if (!mbLastSeen && (miCurrent > miLast))
@@ -386,7 +386,7 @@ void CPosition::OnChange (void)
 			//PostMessage(HWND_BROADCAST, umPositionMsg, wParam, mUId);
 			CMyWindows::PostMessageToClient(umaPositionMsg[miDimension], wParam, mUId);
 			if (upfLog)
-				fprintf (upfLog, "<OnChange> %s(%d) Broadcast %d\n", Name(), mUId, (int)wParam);
+				fprintf (upfLog, "<OnChange> %s(%d) Broadcast %d\n", (LPCTSTR)Name(), mUId, (int)wParam);
 		}
 	}
 
@@ -436,7 +436,7 @@ int CPosition::Relative2Index(int iRelative)
 }
 void CPosition::Print (FILE *pf)
 {
-	fprintf (pf, "<CPosition::Print> %s\n", msName);
+	fprintf (pf, "<CPosition::Print> %s\n", (LPCTSTR)msName);
 	fprintf (pf, "first %d current %d last %d\n", miFirst, miCurrent, miLast);
 	fprintf (pf, "miInitial %d\n", miInitial);
 	if (mStep != 1)

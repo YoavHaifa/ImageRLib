@@ -501,7 +501,7 @@ void CSolutions::PrepareListOfOtherSolutions(void)
     if (mpfLog)
     {
         fprintf (mpfLog, "\n<PrepareListOfOtherSolutions>\n");
-        fprintf (mpfLog, "Dir Pattern: %s\n", msDirPattern);
+        fprintf (mpfLog, "Dir Pattern: %s\n", (LPCTSTR)msDirPattern);
         POSITION pos = mRemoteSolutionsList.GetHeadPosition();
         while (pos)
         {
@@ -530,7 +530,7 @@ bool CSolutions::SelectRemoteSolution(void)
 
     CString *psName = mRemoteSolutionsList.GetAt(pos);
     if (mpfLog)
-        fprintf (mpfLog, "<SelectRemoteSolution> %s\n", *psName);
+        fprintf (mpfLog, "<SelectRemoteSolution> %s\n", (LPCTSTR)*psName);
     mpCurrent = new CSolution(*psName);
     AddNewCurrentToList();
     mRemoteSolutionsList.RemoveAt(pos);

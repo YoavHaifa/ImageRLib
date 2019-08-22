@@ -41,7 +41,7 @@ void CTImage<T>::DebugPrint(FILE *pf)
 {
 	if (!pf)
 		return;
-	fprintf(pf,"<CTImage<T>::DebugPrint> %s\n", msName);
+	fprintf(pf,"<CTImage<T>::DebugPrint> %s\n", (LPCTSTR)msName);
 	CMyImage::DebugPrint(pf);
 	if (mpData)
 	{

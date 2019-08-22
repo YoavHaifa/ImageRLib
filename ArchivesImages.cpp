@@ -39,7 +39,7 @@ CArchivesImages::CArchivesImages(CXMLParseNode *pNode)
     if (!GetXmlData(pNode))
 	{
 		char zBuf[128];
-		sprintf_s (zBuf, 128, "Archives Data failed to start from XML, Node %s", pNode->msName);
+		sprintf_s (zBuf, 128, "Archives Data failed to start from XML, Node %s", (LPCTSTR)pNode->msName);
 		CMyWindows::MessBox(zBuf, "Data Initialization Error");
 	}
 	CFileNamePattern::SavePattern(&mNamePattern);
@@ -89,7 +89,7 @@ void CArchivesImages::OnConstruct(void)
 		mpfLog = CMyWindows::FOpenLogFile("CArchivesImages", count++);
 		if (mpfLog)
 		{
-			fprintf(mpfLog,"<OnConstruct> %s\n", msName);
+			fprintf(mpfLog,"<OnConstruct> %s\n", (LPCTSTR)msName);
 			mNamePattern.Print(mpfLog);
 			fprintf(mpfLog,"\n");
 		}
@@ -214,7 +214,7 @@ void CArchivesImages::UpdateFirstBedPositions(int iCurrent)
         }
     }
 }
-void CArchivesImages::VerifyImageExist (SImageRef &image, bool bForDecompress)
+void CArchivesImages::VerifyImageExist (SImageRef &image)
 {
     if (image.mpImage)
         return;
@@ -261,7 +261,7 @@ bool CArchivesImages::OnNewCurrent(SImageRef &image)
 		return false;
 	}
 	if (mpfLog && (umDebug & 0x10))
-		fprintf(mpfLog,"<CArchivesImages::OnNewCurrent> %s\n", sName);
+		fprintf(mpfLog,"<CArchivesImages::OnNewCurrent> %s\n", (LPCTSTR)sName);
     if (!SetDicom(image, sName))
 	{
 		if (mpfLog && (umDebug & 0x10))
@@ -271,7 +271,7 @@ bool CArchivesImages::OnNewCurrent(SImageRef &image)
 
 	OnImageLoaded(image.mpDicom, GetPosition());
 
-    VerifyImageExist(image, true);
+    VerifyImageExist(image);
 
     if (!Decode(image))
 	{
@@ -331,7 +331,7 @@ bool CArchivesImages::SetCurrent(SImageRef &image, int iCurrent)
 			char zBuf[1024];
 			sprintf_s (zBuf, 1024, 
 				"<CArchivesImages::SetCurrent> Failed to set DICOM\nPattern %s\nIndex %d",
-				mNamePattern.GetPattern(), iCurrent);
+				(LPCTSTR)mNamePattern.GetPattern(), iCurrent);
 	        CMyWindows::MessBox(zBuf, mNamePattern.GetName());
 		}
         return false;
@@ -350,7 +350,7 @@ bool CArchivesImages::DebugSetCurrent(SImageRef &image, int iCurrent, FILE *pf)
 			char zBuf[1024];
 			sprintf_s (zBuf, 1024, 
 				"<CArchivesImages::SetCurrent> Failed to set DICOM\nPattern %s\nIndex %d",
-				mNamePattern.GetPattern(), iCurrent);
+				(LPCTSTR)mNamePattern.GetPattern(), iCurrent);
 	        CMyWindows::MessBox(zBuf, mNamePattern.GetName());
 		}
         return false;
@@ -367,7 +367,7 @@ bool CArchivesImages::SetCurrentRelative(SImageRef &image, int iRelativePosition
 			char zBuf[1024];
 			sprintf_s (zBuf, 1024, 
 				"<CArchivesImages::SetCurrent> Failed to set DICOM\nPattern %s\nIndex %d",
-				mNamePattern.GetPattern(), iRelativePosition);
+				(LPCTSTR)mNamePattern.GetPattern(), iRelativePosition);
 	        CMyWindows::MessBox(zBuf, mNamePattern.GetName());
 		}
         return false;
@@ -419,7 +419,7 @@ bool CArchivesImages::Decode(SImageRef &image)
         return false;
     }
 	if (mpfLog)
-		fprintf (mpfLog, "<Decode> pDest  0x%p  %s\n", pDest, mCurrentImage.msName);
+		fprintf (mpfLog, "<Decode> pDest  0x%p  %s\n", pDest, (LPCTSTR)mCurrentImage.msName);
 
 	bool bOK = CtDecode(pSource, sourceLength, pDest, destLength,
 							GetNCols(), GetNLines(),
@@ -1192,7 +1192,7 @@ bool CArchivesImages::Compare(CArchivesImages &other)
 	CString sStatus (results.GetFinalStatus("Same", 0));
 	if (umpfCompareLog)
 	{
-		fprintf(umpfCompareLog,"<Compare> Result %s\n\n", sStatus);
+		fprintf(umpfCompareLog,"<Compare> Result %s\n\n", (LPCTSTR)sStatus);
 		fflush(umpfCompareLog);
 	}
 	CMyWindows::MessBox(sStatus,"Compare Results");
@@ -1250,7 +1250,7 @@ void CArchivesImages::DebugPrint(FILE *pf, const char *zText)
 		return;
 
 	fprintf(pf,"<CArchivesImages::DebugPrint> %s\n", zText);
-	fprintf(pf,"msName %s\n", msName);
+	fprintf(pf,"msName %s\n", (LPCTSTR)msName);
 	mNamePattern.Print(pf);
 	CtImageDebugPrint(pf);
 	if ((umDebug & 0x200) != 0) // Print all bed position

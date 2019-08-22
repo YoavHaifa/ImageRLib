@@ -273,7 +273,7 @@ void CMetaDataBase::DumpAllDicom(const char *zUserName, CString *psoFirst)
 		sprintf_s(zBuf, "Saved %3d", nSaved);
 		CMyWindows::PrintStatus(zBuf);
 	}
-	sprintf_s(zBuf, "%d images saved to files.\nLast <%s>", nSaved, saveName);
+	sprintf_s(zBuf, "%d images saved to files.\nLast <%s>", nSaved, (LPCTSTR)saveName);
 	CMyWindows::MessBoxThread(zBuf, "Dump Finished", 500);
 }
 CString CMetaDataBase::GetFileNameOfPage(int /*iPage*/)

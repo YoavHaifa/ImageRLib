@@ -191,7 +191,7 @@ CMyImage::~CMyImage(void)
 {
 	if(umpfLog)
 	{
-		fprintf(umpfLog,"<Destruct My Image> %s %p\n\n", msName, this);
+		fprintf(umpfLog,"<Destruct My Image> %s %p\n\n", (LPCTSTR)msName, this);
 		fflush(umpfLog);
 	}
 }
@@ -365,8 +365,8 @@ CString CMyImage::GetStatisticsStringPerCoo(CDataCoordinates coo, CMetaDataBase 
 	sAvr.LoadString(IDS_AVR);
 	sStd.LoadString(IDS_STD);
     char zBuf[256];
-    sprintf_s(zBuf, sizeof(zBuf), "%s:%s; %s:%s", sAvr, 
-		CMyWindows::FormatByScale(average), sStd, CMyWindows::FormatByScale(stdDev));
+    sprintf_s(zBuf, sizeof(zBuf), "%s:%s; %s:%s", (LPCTSTR)sAvr,
+		(LPCTSTR)CMyWindows::FormatByScale(average), (LPCTSTR)sStd, (LPCTSTR)CMyWindows::FormatByScale(stdDev));
     return CString (zBuf);
 }
 void CMyImage::Format(char *zBuf, int bufLen, unsigned int value)
@@ -483,7 +483,7 @@ bool CMyImage::SetPattern(const char * zPattern)
 	{
 		CString sErr("<CMyImage::SetPattern> before memory allocation\r\n");
 		char zBuf[1024];
-		sprintf_s(zBuf,sizeof(zBuf),"<%s> failed to set pattern to <%s>", Name(), zPattern);
+		sprintf_s(zBuf,sizeof(zBuf),"<%s> failed to set pattern to <%s>", (LPCTSTR)Name(), zPattern);
 		sErr += zBuf;
 
 		CMyWindows::MessBox(sErr,"SW Error");
@@ -530,7 +530,7 @@ CString CMyImage::GetDumpNamePrefix(void)
 {
     CFileName fName(msName);
     char zName[256];
-    sprintf_s (zName, 256, "%s\\im_%03d_%s", GetDumpDir(), ++umDumpCount, fName.Private());
+    sprintf_s (zName, 256, "%s\\im_%03d_%s", (LPCTSTR)GetDumpDir(), ++umDumpCount, fName.Private());
     return CString(zName);
 }
 bool CMyImage::Dump(const char *zPrefix, unsigned int index)
@@ -548,7 +548,7 @@ bool CMyImage::Dump(const char *zPrefix, unsigned int index)
 	}
 
     char zName[1024];
-    sprintf_s (zName, sizeof(zName), "%s\\%s_%03d", sDir, zPrefix, index);
+    sprintf_s (zName, sizeof(zName), "%s\\%s_%03d", (LPCTSTR)sDir, zPrefix, index);
     return Dump(zName);
 }
 bool CMyImage::Dump()
@@ -601,7 +601,7 @@ void CMyImage::DebugPrint(FILE *pf)
 {
 	if (!pf)
 		return;
-	fprintf(pf,"<CMyImage::DebugPrint> %s\n", msName);
+	fprintf(pf,"<CMyImage::DebugPrint> %s\n", (LPCTSTR)msName);
 	fprintf(pf,"mnLines  %d\n", mnLines);
 	fprintf(pf,"mnCols   %d\n", mnCols);
 	fprintf(pf,"mnPixels %d\n", mnPixels);

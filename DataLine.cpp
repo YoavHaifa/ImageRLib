@@ -87,7 +87,7 @@ CString CDataLine::Describe(void)
 	POSITION pos = GetHeadPos();
 	CDataCoordinates *pDC1 = GetNext(pos);
 	CDataCoordinates *pDC2 = GetNext(pos);
-	sprintf_s (zBuf, 256, "%s [%.2f %.2f] [%.2f %.2f]", msName, pDC1->fx, pDC1->fy, pDC2->fx, pDC2->fy);
+	sprintf_s (zBuf, 256, "%s [%.2f %.2f] [%.2f %.2f]", (LPCTSTR)msName, pDC1->fx, pDC1->fy, pDC2->fx, pDC2->fy);
 	return CString(zBuf);
 }
 float CDataLine::GetSlope(void)

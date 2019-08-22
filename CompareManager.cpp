@@ -136,8 +136,8 @@ CCompareManager::CCompareManager(CMetaDataBase &first, CMetaDataBase &second,
 	if (mpfLog)
 	{
 		fprintf(mpfLog, "<CCompareManager::CCompareManager> \n");
-		fprintf(mpfLog, "mFirst %s\n", mFirst.Name());
-		fprintf(mpfLog, "mSecond %s\n", mSecond.Name());
+		fprintf(mpfLog, "mFirst %s\n", (LPCTSTR)mFirst.Name());
+		fprintf(mpfLog, "mSecond %s\n", (LPCTSTR)mSecond.Name());
 		fflush(mpfLog);
 	}
 }
@@ -329,8 +329,8 @@ void CCompareManager::CompareSets(void)
 		if (mpfLog)
 		{
 			fprintf(mpfLog, "%d:\n", iDiff);
-			fprintf(mpfLog, "%s\n", msFirstImage);
-			fprintf(mpfLog, "%s\n", msSecondImage);
+			fprintf(mpfLog, "%s\n", (LPCTSTR)msFirstImage);
+			fprintf(mpfLog, "%s\n", (LPCTSTR)msSecondImage);
 		}
 
 		{
@@ -533,7 +533,7 @@ void CCompareManager::Print(void)
         pScorer->Print(log.mpf);
 		if (mpfClientLog)
 		{
-			fprintf(mpfClientLog, "%s: ", pScorer->Name());
+			fprintf(mpfClientLog, "%s: ", (LPCTSTR)pScorer->Name());
 			if (pScorer->IsEmpty())
 				fprintf(mpfClientLog,"No Difference Found\n");
 			else
@@ -554,7 +554,7 @@ bool CCompareManager::WriteScorersHeaderToExcelFile(const char *zfName, bool bCa
 	while(pos)
 	{
 		CImageDiffScorerBase *pScorer = mScorers.GetNext(pos);
-		fprintf (pfExcel, "%s\tSum\t", pScorer->Name());
+		fprintf (pfExcel, "%s\tSum\t", (LPCTSTR)pScorer->Name());
 	}
 	fprintf (pfExcel, "nImages\t");
 	if (bCases)
@@ -587,7 +587,7 @@ bool CCompareManager::SaveScorersSumToExcelFile(const char *zfName, bool bCases)
 	else
 	{
 		fprintf (pfSumScores, "%d\t", umnCases);
-		fprintf (pfSumScores, "%s\t", umsDescription);
+		fprintf (pfSumScores, "%s\t", (LPCTSTR)umsDescription);
 
 		CMyWindows::PrintLocalTime(pfSumScores);
 		fprintf (pfSumScores, "\n");
@@ -610,7 +610,7 @@ bool CCompareManager::SaveScorersToExcel(void)
 
 	if (mpfLog)
 	{
-		fprintf(mpfLog, "<SaveScorersToExcel> %s\n\n", umsCompareDataDir);
+		fprintf(mpfLog, "<SaveScorersToExcel> %s\n\n", (LPCTSTR)umsCompareDataDir);
 		fflush(mpfLog);
 	}
 
@@ -643,8 +643,8 @@ bool CCompareManager::SaveScorersToExcel(void)
 	{
 		int nImages = mSecond.GetNPages();
 		fprintf (pfSumScores, "%d\t", nImages);
-		fprintf (pfSumScores, "%s\t", mFirst.GetPath());
-		fprintf (pfSumScores, "%s\n", mSecond.GetPath());
+		fprintf (pfSumScores, "%s\t", (LPCTSTR)mFirst.GetPath());
+		fprintf (pfSumScores, "%s\n", (LPCTSTR)mSecond.GetPath());
 		fclose(pfSumScores);
 
 		umnImages += nImages;

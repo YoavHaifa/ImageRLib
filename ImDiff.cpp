@@ -14,10 +14,10 @@ CImDiff::CImDiff(const char *zfName1, const char *zfName2)
 CImDiff::CImDiff (int iImage, FILE *pf)
 : miImage(iImage)
 {
-	fscanf_s (pf, "%d", &miRank, sizeof(miRank));
-	fscanf_s (pf, "%f", &mScore, sizeof(mScore));
-	fscanf_s (pf, "%d", &mx, sizeof(mx));
-	fscanf_s (pf, "%d", &my, sizeof(my));
+	fscanf_s (pf, "%d", &miRank);
+	fscanf_s (pf, "%f", &mScore);
+	fscanf_s (pf, "%d", &mx);
+	fscanf_s (pf, "%d", &my);
 
 	char zBuf[2048];
 	fscanf_s (pf, "%s", zBuf, sizeof(zBuf));
@@ -39,7 +39,7 @@ void CImDiff::PrintExcel (FILE *pf)
 	fprintf (pf, "%f\t", mScore);
 	fprintf (pf, "%d\t", mx);
 	fprintf (pf, "%d\t", my);
-	fprintf (pf, "%s\t", msfImage1);
-	fprintf (pf, "%s", msfImage2);
+	fprintf (pf, "%s\t", (LPCTSTR)msfImage1);
+	fprintf (pf, "%s", (LPCTSTR)msfImage2);
 	fprintf (pf, "\n");
 }

@@ -88,7 +88,7 @@ bool CFileMapping::Map(DWORD dwDesiredAccess)
     if (!mpHeader)
     {
         char zBuf[256];
-        sprintf_s (zBuf, 256, "MapViewOfFile failed:\n%s\nLen %u", msName, mnBytes);
+        sprintf_s (zBuf, 256, "MapViewOfFile failed:\n%s\nLen %u", (LPCTSTR)msName, mnBytes);
         CMyWindows::DisplayLastError (GetLastError(), zBuf);
         return false;
     }
@@ -132,7 +132,7 @@ void CFileMapping::StartWrite(void)
         mpHeader->mSync.miWriteStart++;
         if (umpfLog)
         {
-            fprintf (umpfLog, "<StartWrite> %s  %d\n", msName, mpHeader->mSync.miWriteStart);
+            fprintf (umpfLog, "<StartWrite> %s  %d\n", (LPCTSTR)msName, mpHeader->mSync.miWriteStart);
             fflush (umpfLog);
         }  
     }
@@ -146,7 +146,7 @@ void CFileMapping::EndWrite(void)
         mpHeader->mSync.miWriteEnd = mpHeader->mSync.miWriteStart;
         if (umpfLog)
         {
-            fprintf (umpfLog, "<EndWrite>   %s  %d\n", msName, mpHeader->mSync.miWriteStart);
+            fprintf (umpfLog, "<EndWrite>   %s  %d\n", (LPCTSTR)msName, mpHeader->mSync.miWriteStart);
             fflush (umpfLog);
         }  
     }
@@ -159,7 +159,7 @@ void CFileMapping::Log(const char * zFunc)
         umpfLog = CMyWindows::FOpenLogFile(CNamedObject::GetUniqueName("FileMapping"));
     if (umpfLog)
     {
-        fprintf (umpfLog, "<%s> %s nBytes %d mh %p\n", zFunc, msName, mnBytes, mh);
+        fprintf (umpfLog, "<%s> %s nBytes %d mh %p\n", zFunc, (LPCTSTR)msName, mnBytes, mh);
         fflush (umpfLog);
     }
 }

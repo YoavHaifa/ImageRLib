@@ -196,14 +196,14 @@ void CFileNamePatternField::SaveState(CXMLDump & xmlDump)
 }
 void CFileNamePatternField::Print (FILE *pf)
 {
-	fprintf (pf, "<CFileNamePatternField::Print> %s\n", msName);
+	fprintf (pf, "<CFileNamePatternField::Print> %s\n", (LPCTSTR)msName);
 	fprintf (pf, "Step [%d - %d] nDigits %d", mMinStep, mMaxStep, mnDigits);
 	if (mbLeadingZeros)
 		fprintf (pf, " LeadingZeros");
 	if (mbLeadingBlanks)
 		fprintf (pf, " LeadingBlanks");
 	fprintf (pf, "\n");
-	fprintf (pf, "PostFix %s\n", msPostfix);
+	fprintf (pf, "PostFix %s\n", (LPCTSTR)msPostfix);
 	mpPosition->Print(pf);
 	if (mpFieldSecondPosition)
 		mpFieldSecondPosition->Print(pf);

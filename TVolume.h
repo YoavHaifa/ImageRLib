@@ -89,7 +89,7 @@ public:
 		else
 		{
 			char zBuf[128];
-			sprintf_s (zBuf, "%s\nHeader: mnPages %d mnImagesInRow %d", Name(), mpHeader->mnPages, mpHeader->mnImagesInRow);
+			sprintf_s (zBuf, "%s\nHeader: mnPages %d mnImagesInRow %d", (LPCTSTR)Name(), mpHeader->mnPages, mpHeader->mnImagesInRow);
 			CMyWindows::MessBox(zBuf, "Bad 2D images array");
 			return NULL;
 		}
@@ -135,8 +135,8 @@ public:
         CString sPrefix = GetDumpNamePrefix();
         CString sType (GetTypeString());
         char zName[256];
-        sprintf_s (zName, 256, "%s_i%03d_width%03d_height%03d.%s.TImage", sPrefix,
-            iImage, mnCols, mnLines, sType);
+        sprintf_s (zName, 256, "%s_i%03d_width%03d_height%03d.%s.TImage", (LPCTSTR)sPrefix,
+            iImage, mnCols, mnLines, (LPCTSTR)sType);
         FILE * pf = MyFOpen (zName, "wb");
         if (pf)
         {

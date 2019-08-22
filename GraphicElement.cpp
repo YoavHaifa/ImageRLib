@@ -254,7 +254,7 @@ CGraphicElement::~CGraphicElement(void)
 {
 	if (mpfLog)
 	{
-		fprintf(mpfLog,"\n<~CGraphicElement> %s n points %d\n", msName, mDataPoints.GetSize());
+		fprintf(mpfLog,"\n<~CGraphicElement> %s n points %d\n", (LPCTSTR)msName, mDataPoints.GetSize());
 		fclose(mpfLog);
 	}
 	DeleteDataPoints();
@@ -755,7 +755,7 @@ void CGraphicElement::ToggleDisplayStatistics(void)
 CString CGraphicElement::GetIdString(void)
 {
 	CString s;
-	s.Format("%s%d", GetNamePrefix(), GetPrintId());
+	s.Format("%s%d", (LPCTSTR)GetNamePrefix(), GetPrintId());
 	return s;
 }
 bool CGraphicElement::GetStatOrDataDependantText(class CMetaData *pData, CString &s, class CGraphicElementOnDR *pGEOnDR)
@@ -765,7 +765,7 @@ bool CGraphicElement::GetStatOrDataDependantText(class CMetaData *pData, CString
 		CString sStat;
 		if (GetStatisticsString(pData, sStat, pGEOnDR))
 		{
-			s.Format("%s %s", GetIdString(), sStat);
+			s.Format("%s %s", (LPCTSTR)GetIdString(), (LPCTSTR)sStat);
 			return true;
 		}
 	}

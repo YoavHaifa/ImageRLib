@@ -95,7 +95,7 @@ private:
     CFileNamePattern mNamePattern;
     bool Decode(SImageRef &image);
 
-    void VerifyImageExist (SImageRef &image, bool bForDecompress = false);
+    void VerifyImageExist (SImageRef &image);
 
     CTSharedImage<unsigned short> *mpSharedVolume;
     FILE *mpfLog;

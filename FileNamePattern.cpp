@@ -36,7 +36,7 @@ CFileNamePattern::CFileNamePattern(void)
 	if (umpfLog)
 	{
 		fprintf (umpfLog, "<CFileNamePattern()> %d CONSTRUCT %p name %s\n\n", 
-			++countConst, this, msName);
+			++countConst, this, (LPCTSTR)msName);
 		fflush(umpfLog);
 	}
 }
@@ -54,7 +54,7 @@ CFileNamePattern::CFileNamePattern(const char *zfName, CMetaDataBase *pData)
 	if (umpfLog)
 	{
 		fprintf (umpfLog, "<CFileNamePattern(name)> %d CONSTRUCT %p name %s:\n %s\n\n", 
-			++countConst, this, msName, zfName);
+			++countConst, this, (LPCTSTR)msName, zfName);
 		fflush(umpfLog);
 	}
 	if (!umbSingleFileMode)
@@ -80,7 +80,7 @@ CFileNamePattern::~CFileNamePattern(void)
 	if (umpfLog)
 	{
 		fprintf (umpfLog, "<~CFileNamePattern> %d DESTRUCT %p name %s\n\n", 
-			++count, this, msName);
+			++count, this, (LPCTSTR)msName);
 		fflush(umpfLog);
 	}
 	ClearPattern();
@@ -115,7 +115,7 @@ void CFileNamePattern::CheckRange(void)
 
 	if (umpfLog)
 	{
-		fprintf (umpfLog, "<CheckRange> %s\n", mpCurrentField->Name());
+		fprintf (umpfLog, "<CheckRange> %s\n", (LPCTSTR)mpCurrentField->Name());
 		mpCurrentField->Print(umpfLog);
 	}
 
@@ -148,7 +148,7 @@ void CFileNamePattern::CheckRange(void)
 	mpCurrentField->mpPosition->mbStayInLimits = true;
 	if (umpfLog)
 	{
-		fprintf (umpfLog, "<CheckRange> End %s\n", mpCurrentField->Name());
+		fprintf (umpfLog, "<CheckRange> End %s\n", (LPCTSTR)mpCurrentField->Name());
 		mpCurrentField->Print(umpfLog);
 		fflush(umpfLog);
 	}
@@ -316,7 +316,7 @@ void CFileNamePattern::ClearPattern(void)
 		}
 		if (umpfLog)
 		{
-			fprintf (umpfLog, "<ClearPattern> pField %p post %s\n", pField, pField->msPostfix);
+			fprintf (umpfLog, "<ClearPattern> pField %p post %s\n", pField, (LPCTSTR)pField->msPostfix);
 			fflush(umpfLog);
 		}
 		delete pField;
@@ -345,7 +345,7 @@ void CFileNamePattern::AddField(const char * zfName,
 	if (umpfLog)
 	{
 		fprintf (umpfLog, "\n<AddField> %p, index [%d-%d] post %s\n\n",
-			pField, iStart, iEnd, pField->msPostfix);
+			pField, iStart, iEnd, (LPCTSTR)pField->msPostfix);
 	}
 	CPosition *pPosition = pField->GetPosition();
 	int iSaveCurrent = pPosition->miCurrent;
@@ -362,7 +362,7 @@ void CFileNamePattern::AddField(const char * zfName,
 		pPosition->mbStayInLimits = true;
 	if (umpfLog)
 	{
-		fprintf (umpfLog, "<End Add Field> Pattern: %s\n", GetPattern());
+		fprintf (umpfLog, "<End Add Field> Pattern: %s\n", (LPCTSTR)GetPattern());
 		mpCurrentField->Print(umpfLog);
 		fflush (umpfLog);
 	}
@@ -405,7 +405,7 @@ void CFileNamePattern::CheckNumericNameRange(const char * zfName,
 		int iStep;
 		CString sFormat(GetFormat(nDigits, bLeadingZeros));
 		if (umpfLog && umDebug & 0x1000)
-			fprintf (umpfLog, "<CheckNumericNameRange> pre %s sFormat %s post %s\n", sPre, sFormat, sPost);
+			fprintf (umpfLog, "<CheckNumericNameRange> pre %s sFormat %s post %s\n", (LPCTSTR)sPre, (LPCTSTR)sFormat, (LPCTSTR)sPost);
 
 		for (iStep = 1; iStep <= (int)maxStep; iStep++)
 		{
@@ -438,7 +438,7 @@ void CFileNamePattern::CheckNumericNameRange(const char * zfName,
 			msPrefix = sName.Left(iStart);
 			if (umpfLog && umDebug & 0x1000)
 				fprintf (umpfLog, "<CheckNumericNameRange> Add Field msPrefix %s [%d-%d] i %d step %d\n", 
-					msPrefix, iStart, iEnd, iCurrent, iStep);
+				(LPCTSTR)msPrefix, iStart, iEnd, iCurrent, iStep);
 			AddField(zfName, iStart, iEnd, iCurrent, iStep, (int)mFields.GetSize());
 			break;
 		}
@@ -841,7 +841,7 @@ void CFileNamePattern::Print(FILE *pf)
 {
 	if (!pf)
 		return;
-	fprintf(pf,"<CFileNamePattern::Print> %s\n", msOriginalName);
+	fprintf(pf,"<CFileNamePattern::Print> %s\n", (LPCTSTR)msOriginalName);
 	if (mFields.IsEmpty())
 	{
 		fprintf(pf,"NO FIELDS\n");
