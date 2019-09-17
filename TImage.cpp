@@ -230,13 +230,13 @@ void CTImage<T>::SetValue(int x, int y, T value)
 		return;
 
 	if (x < 0)
-		x = 0;
+		return
 	if (y < 0)
-		y = 0;
+		return
 	if (x >= mnCols)
-		x = mnCols - 1;
+		return
 	if (y >= mnLines)
-		y = mnLines - 1;
+		return
 
 	mpData[y * mnCols + x] = value;
 }
