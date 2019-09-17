@@ -22,7 +22,7 @@ public:
     T * GetLine(int iLine);
     T * GetLineSafe(int iLine);
     T GetValue(int x, int y);
-
+	void SetValue(int x, int y, T value);
 	void SetRaster(T *pRaster, int nLines, int nCols);
     virtual unsigned long GetByteSize(void) {return mnPixels * sizeof(T);}
     virtual unsigned long GetRealByteSize(void) 
