@@ -223,6 +223,23 @@ T CTImage<T>::GetValue(int x, int y)
 
     return mpData[y*mnCols+x];
 }
+template <typename T>
+void CTImage<T>::SetValue(int x, int y, T value)
+{
+	if (!mpData)
+		return;
+
+	if (x < 0)
+		x = 0;
+	if (y < 0)
+		y = 0;
+	if (x >= mnCols)
+		x = mnCols - 1;
+	if (y >= mnLines)
+		y = mnLines - 1;
+
+	mpData[y * mnCols + x] = value;
+}
 template<typename T>
 void CTImage<T>::GetLineSegment (float *pSegment, int dataLineLen, CCoordinates &wantedStart)
 {
