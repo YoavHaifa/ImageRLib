@@ -2,7 +2,7 @@
 #include "..\yUtils\MyWindows.h"
 #include "MyImage.h"
 #include "DataRoiLineBounds.h"
-#include <typeinfo.h>
+#include <typeinfo>
 
 template <typename T>
 class CTImage : public CMyImage

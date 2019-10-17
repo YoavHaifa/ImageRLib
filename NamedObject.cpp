@@ -4,7 +4,7 @@
 #include "..\yUtils\MyWindows.h"
 #include "..\yUtils\XMLDump.h"
 #include "..\yUtils\XMLParse.h"
-#include <typeinfo.h>
+#include <typeinfo>
 
 unsigned long CNamedObject::umCreateId = 0;
 unsigned long CNamedObject::umUpdteId = 0;
