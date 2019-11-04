@@ -57,13 +57,13 @@ CImageRIF::CImageRIF(HWND clientWindowHandle, HWND parentHandle, bool bQuiet, in
 		if (mParentHandle != NULL)
 		{
 			char zBuf[64];
-			sprintf_s(zBuf, " -parent_handle %d", mParentHandle);
+			sprintf_s(zBuf, " -parent_handle %d", (int)mParentHandle);
 			sCommandParams += zBuf;
 		}
 		if (mClientWindowHandle != NULL)
 		{
 			char zBuf[64];
-			sprintf_s(zBuf, " -client_handle %d", mClientWindowHandle);
+			sprintf_s(zBuf, " -client_handle %d", (int)mClientWindowHandle);
 			sCommandParams += zBuf;
 		}
 		if (bQuiet)
@@ -236,14 +236,14 @@ void CImageRIF::DisplayColorMap(const char *zfName, int iRectange)
 void CImageRIF::Bye(CDependant* pDependant)
 {
 	if (mpfLog)
-		fprintf (mpfLog, "Bye from %p %s\n", pDependant, pDependant->Name());
+		fprintf (mpfLog, "Bye from %p %s\n", pDependant, (const char*)pDependant->Name());
     POSITION pos = mGraphics.Find((CGraphicElement *)pDependant);
     if (pos)
 	{
         mGraphics.RemoveAt(pos);
 		if (mpfLog)
 		{
-			fprintf (mpfLog, "removing %p %s\n\n", pDependant, pDependant->Name());
+			fprintf (mpfLog, "removing %p %s\n\n", pDependant, (const char*)pDependant->Name());
 			fflush(mpfLog);
 		}
 	}
@@ -252,7 +252,7 @@ void CImageRIF::AddGraphicElementToWatch(CGraphicElement *pGE)
 {
 	mGraphics.AddTail(pGE);
 	if (mpfLog)
-		fprintf (mpfLog, "Add %p %s\n", pGE, pGE->Name());
+		fprintf (mpfLog, "Add %p %s\n", pGE, (const char*)pGE->Name());
 	pGE->AddDependant(this);
 }
 bool CImageRIF::DisplayGraphic(CGraphicElement *pGE)
@@ -475,7 +475,7 @@ bool CImageRIF::GetGraphicMessage(UINT message, WPARAM wParam, bool &obChange, C
 				CLogFile log("GetGraphicMessage_ParseXML");
 				if (log)
 				{
-					fprintf(log.mpf,"Name: %s\n", sName);
+					fprintf(log.mpf,"Name: %s\n", (const char*)sName);
 				}
 				CXMLParse xmlParse (sName);
 				CXMLParseNode *pRoot = xmlParse.GetRoot();
@@ -569,7 +569,7 @@ bool CImageRIF::LogGraphicMessage(FILE *pf, UINT message)
 		CGraphicElement *pGE = mGraphics.GetNext(pos);
 		if (pGE->WaitsMsg(message))
 		{
-			fprintf (pf, "  Save Done to %s", pGE->Name());
+			fprintf (pf, "  Save Done to %s", (const char*)pGE->Name());
 			return true;
 		}
 	}
@@ -595,9 +595,9 @@ bool CImageRIF::LogMessage(FILE *pf, UINT message, WPARAM wParam, LPARAM lParam)
 		return false;
 
 	if (wParam)
-		fprintf (pf, "   wParam %5d", wParam);
+		fprintf (pf, "   wParam %5d", (int)wParam);
 	if (lParam)
-		fprintf (pf, "   lParam %5d", lParam);
+		fprintf (pf, "   lParam %5d", (int)lParam);
 	fprintf (pf, "\n");
 	return true;
 }
@@ -695,7 +695,7 @@ bool CImageRIF::GetSaveStateFileName(CString & sfName)
 {
     static int saveIndex = 1;
     char zBuf[256];
-    sprintf_s (zBuf, 256, "%s\\ImageRSave.%d.xml", CMyWindows::GetLogDir("ImageR"), saveIndex);
+    sprintf_s (zBuf, 256, "%s\\ImageRSave.%d.xml", (const char*)CMyWindows::GetLogDir("ImageR"), saveIndex);
 	if (CFileName::Exist(zBuf))
 	{
 		msMVStateFileName = zBuf;

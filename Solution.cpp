@@ -194,7 +194,7 @@ void CSolution::PrintHeaderLine(FILE * pf)
     while (pos)
     {
         CParamControlBase *pParam = umpParametersControl->GetNext(pos);
-        fprintf (pf, "\t%s", pParam->msName);
+        fprintf (pf, "\t%s", (const char*)pParam->msName);
     }
     fprintf (pf, "\n");
 }

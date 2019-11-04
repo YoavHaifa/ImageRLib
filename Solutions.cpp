@@ -117,7 +117,7 @@ void CSolutions::Print(const char *zName)
     else
     {
         char zBuf[64];
-        sprintf_s (zBuf, 64, "%02d", mList.GetSize());
+        sprintf_s (zBuf, 64, "%02d", (int)mList.GetSize());
         sfName += zBuf;
     }
     sfName += ".xls";
@@ -501,7 +501,7 @@ void CSolutions::PrepareListOfOtherSolutions(void)
     if (mpfLog)
     {
         fprintf (mpfLog, "\n<PrepareListOfOtherSolutions>\n");
-        fprintf (mpfLog, "Dir Pattern: %s\n", msDirPattern);
+        fprintf (mpfLog, "Dir Pattern: %s\n", (const char*)msDirPattern);
         POSITION pos = mRemoteSolutionsList.GetHeadPosition();
         while (pos)
         {
@@ -530,7 +530,7 @@ bool CSolutions::SelectRemoteSolution(void)
 
     CString *psName = mRemoteSolutionsList.GetAt(pos);
     if (mpfLog)
-        fprintf (mpfLog, "<SelectRemoteSolution> %s\n", *psName);
+        fprintf (mpfLog, "<SelectRemoteSolution> %s\n", (const char*)*psName);
     mpCurrent = new CSolution(*psName);
     AddNewCurrentToList();
     mRemoteSolutionsList.RemoveAt(pos);

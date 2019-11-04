@@ -33,7 +33,7 @@ void CImageDiffScorerBase::StartScoring(void)
 }
 void CImageDiffScorerBase::Print(FILE * pf)
 {
-    fprintf (pf, "Image Diff for Scorer: %s\n", msName);
+    fprintf (pf, "Image Diff for Scorer: %s\n", (const char*)msName);
 	int n = 0;
     POSITION pos = mDiffs.GetHeadPosition();
     while (pos)
@@ -105,7 +105,7 @@ void CImageDiffScorerBase::PrintSummaryLineToExcel(const char *zDirName, bool bA
 	{
 		char zBuf[1024];
 		sprintf_s(zBuf,sizeof(zBuf),"Failed to open\r\n%s\r\nMode %s",
-			sfName, bAppend ? "append" : "write");
+			(const char*)sfName, bAppend ? "append" : "write");
 		CMyWindows::DisplayLastError(GetLastError(), zBuf);
 		return;
 	}
@@ -210,7 +210,7 @@ CImageDiffResults::CImageDiffResults(const char *zExcelFileName)
 		return;
 
 	char zBuf[1024];
-	int nRead = fscanf_s(pf, "%s", zBuf, sizeof(zBuf));
+	int nRead = fscanf_s(pf, "%s", zBuf, (unsigned int)sizeof(zBuf));
 	if (nRead > 0)
 	{
 		if (isdigit(zBuf[0]))
@@ -222,13 +222,13 @@ CImageDiffResults::CImageDiffResults(const char *zExcelFileName)
 		else
 		{
 			char ch = ' ';
-			while (fscanf_s(pf, "%c", &ch, sizeof(ch)) > 0 && ch != '\n')
+			while (fscanf_s(pf, "%c", &ch, (unsigned int)sizeof(ch)) > 0 && ch != '\n')
 				;
 		}
 	}
 
 	int iImage;
-	while (fscanf_s(pf, "%d", &iImage, sizeof(iImage)) > 0)
+	while (fscanf_s(pf, "%d", &iImage) > 0)
 	{
 		CImDiff *pDiff = new CImDiff(iImage, pf);
 		mDiffs.AddTail(pDiff);
