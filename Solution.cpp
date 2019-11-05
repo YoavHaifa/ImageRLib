@@ -66,9 +66,9 @@ CSolution::CSolution(const char *zfName)
         if (pScoreXml)
             pScoreXml->GetValue(mPrevTaskScore);
 
-        CXMLParseNode *pNameNode = pRoot->GetFirst("name");
-        if (pNameNode)
-            pNameNode->GetValue(msName);
+        CXMLParseNode *pNameFirstNode = pRoot->GetFirst("name");
+        if (pNameFirstNode)
+			pNameFirstNode->GetValue(msName);
 
         CXMLParseNode *pParamXml = pRoot->GetFirst("param");
         while (pParamXml)

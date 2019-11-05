@@ -42,9 +42,9 @@ CString CSolutions::GetMetaDir(void)
 }
 void CSolutions::SetRanking(void)
 {
-    POSITION pos = mList.GetHeadPosition();
-    while (pos)
-        mList.GetNext(pos)->InitRanking();
+    POSITION firstPos = mList.GetHeadPosition();
+    while (firstPos)
+        mList.GetNext(firstPos)->InitRanking();
 
     int n = (int)mList.GetSize();
     for (int iRank = 0; iRank < n; iRank++)

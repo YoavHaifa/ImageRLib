@@ -177,8 +177,7 @@ void CImageDiffScorerBase::SaveDiffByScore(CImDiff * pDiff)
             mDiffs.GetNext(pos);
             while(pos)
             {
-                CImDiff *pCur = mDiffs.GetNext(pos);
-                pCur->miRank++;
+				mDiffs.GetNext(pos)->miRank++;
             }
             return;
         }

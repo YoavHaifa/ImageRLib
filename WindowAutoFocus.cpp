@@ -69,7 +69,7 @@ bool AFX_EXT_CLASS CWindowAutoFocus::RecommendAutoFocus(CTImage<T> * pRaster, CR
     }
 
     if (log)
-        fprintf (log.mpf, "n %d min %f max %f\n", n, min, max);
+        fprintf (log.mpf, "n %d min %f max %f\n", n, (float)min, (float)max);
 
     if (max == min) // Is there any data?
     {
@@ -193,8 +193,8 @@ bool AFX_EXT_CLASS CWindowAutoFocus::RecommendAutoFocus(CTImage<T> * pRaster, CR
     oWidth = (T)(dHist * nWidth * umAutoFocusSharpnessFactor);
     if (log)
     {
-        fprintf (log.mpf, "oCenter %f\n", oCenter);    
-        fprintf (log.mpf, "oWidth %f\n", oWidth);
+        fprintf (log.mpf, "oCenter %f\n", (float)oCenter);    
+        fprintf (log.mpf, "oWidth %f\n", (float)oWidth);
     }
 	if (poRatioNotZero)
 		*poRatioNotZero = (float)nNotZero / n;

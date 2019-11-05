@@ -38,9 +38,9 @@ CImageRIF::CImageRIF(HWND clientWindowHandle, HWND parentHandle, bool bQuiet, in
 	GetPath();
 
     umiPipe++;
-    char zBuf[128];
-    sprintf_s (zBuf, 128, "\\\\.\\pipe\\mv_pipe_%d", umiPipe);
-    msPipeName = zBuf;
+    char zPipeName[128];
+    sprintf_s (zPipeName, 128, "\\\\.\\pipe\\mv_pipe_%d", umiPipe);
+    msPipeName = zPipeName;
 
 	CString sCommandParams;
 	CString sCommand;
@@ -57,13 +57,13 @@ CImageRIF::CImageRIF(HWND clientWindowHandle, HWND parentHandle, bool bQuiet, in
 		if (mParentHandle != NULL)
 		{
 			char zBuf[64];
-			sprintf_s(zBuf, " -parent_handle %d", (int)mParentHandle);
+			sprintf_s(zBuf, " -parent_handle %p", mParentHandle);
 			sCommandParams += zBuf;
 		}
 		if (mClientWindowHandle != NULL)
 		{
 			char zBuf[64];
-			sprintf_s(zBuf, " -client_handle %d", (int)mClientWindowHandle);
+			sprintf_s(zBuf, " -client_handle %p", mClientWindowHandle);
 			sCommandParams += zBuf;
 		}
 		if (bQuiet)

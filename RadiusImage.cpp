@@ -24,13 +24,13 @@ float ConvertF2I2F (float val)
 //  Relative to reconstruction center
 //  As a by-product find minimum and maximum radius values.
 
-CRadiusImage::CRadiusImage(const SFilterBpParameters &bpParams, 
-        const SReconParameters &reconParams)
+CRadiusImage::CRadiusImage(const SFilterBpParameters &/*bpParams*/, 
+        const SReconParameters &/*reconParams*/)
 : mMin(1000000.0f)
 , mMax(0)
 {
 	mMatrix = 512;
-	float mmPerPixel = 1;
+	//float mmPerPixel = 1;
 
     //do image flip after ImageBalance
 	float centerX = 0;

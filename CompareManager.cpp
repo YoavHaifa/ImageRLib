@@ -242,8 +242,8 @@ void CCompareManager::CompareSets(void)
 {
 	mnPairsCompared = 0;
 	mnPairsDiffer = 0;
-	static CEventTracer EvTracer ("CompareSets");
-	CDynamicTimer DynTimer (&EvTracer);
+	//static CEventTracer EvTracer ("CompareSets");
+	//CDynamicTimer DynTimer (&EvTracer);
 
 	if (mpfLog)
 	{
@@ -334,21 +334,21 @@ void CCompareManager::CompareSets(void)
 		}
 
 		{
-			static CEventTracer EvTracer ("CComMan_Prep");
-			CDynamicTimer DynTimer (&EvTracer);
+			//static CEventTracer EvTracer ("CComMan_Prep");
+			//CDynamicTimer DynTimer (&EvTracer);
 
 			if (!mbOnlyCheckEquality)
 			{
-				static CEventTracer EvTracer ("ComputeMinMaxRange66");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("ComputeMinMaxRange66");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpRange->ComputeMinMaxRange66(mpFirstImage);
 				mpSmoother->Smooth(*mpSmoothRange, *mpRange);
 			}
 
 			if (mbUseRange)
 			{
-				static CEventTracer EvTracer ("Clip");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("Clip");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpFirstImage->Clip(rangeMin,rangeMax);
 				mpSecondImage->Clip(rangeMin,rangeMax);
 				if (mpfLog)
@@ -357,29 +357,29 @@ void CCompareManager::CompareSets(void)
 
 			if (mbUseRadius && mpRadiusImage)
 			{
-				static CEventTracer EvTracer ("Mask Radius");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("Mask Radius");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpFirstImage->MaskRadius(mpRadiusImage->GetPRadius(), mRadius);
 				mpSecondImage->MaskRadius(mpRadiusImage->GetPRadius(), mRadius);
 			}
 
 			{
-				static CEventTracer EvTracer ("ComputeAbsDiff");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("ComputeAbsDiff");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpAbsDiffImage->ComputeAbsDiff(mpFirstImage, mpSecondImage);
 			}
 
 			if (mFirst.IsDataOfType(DATA_TYPE_USHORT))
 			{
-				static CEventTracer EvTracer ("ComputeDiff");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("ComputeDiff");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpDiffImage->ComputeDiff((CTValuesImage<unsigned short> *)mpFirstImage, 
 					(CTValuesImage<unsigned short> *)mpSecondImage);
 			}
 			else if (mFirst.IsDataOfType(DATA_TYPE_SHORT))
 			{
-				static CEventTracer EvTracer ("ComputeDiff");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("ComputeDiff");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpDiffImage->ComputeDiff((CTValuesImage<short> *)mpFirstImage, 
 					(CTValuesImage<short> *)mpSecondImage);
 			}
@@ -413,13 +413,13 @@ void CCompareManager::CompareSets(void)
 			if (!mbOnlyCheckEquality)
 			{
 				{
-					static CEventTracer EvTracer ("ComputeDirectedEdge");
-					CDynamicTimer DynTimer (&EvTracer);
+					//static CEventTracer EvTracer ("ComputeDirectedEdge");
+					//CDynamicTimer DynTimer (&EvTracer);
 					mpFirstEdgeImage->ComputeDirectedEdge(mpFirstImage,mpAuxImage1);
 				}
 				{
-					static CEventTracer EvTracer ("ComputeDirectedEdge2");
-					CDynamicTimer DynTimer (&EvTracer);
+					//static CEventTracer EvTracer ("ComputeDirectedEdge2");
+					//CDynamicTimer DynTimer (&EvTracer);
 					mpSecondEdgeImage->ComputeDirectedEdge(mpSecondImage,mpAuxImage2);
 				}
 			}

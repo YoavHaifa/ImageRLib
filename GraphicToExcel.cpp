@@ -49,8 +49,7 @@ bool CGraphicToExcel::Init(void)
 	while (pos)
 	{
 		CGraphicElementOnDRBase *pCurGEOnDr = mOrderedAppearances.GetNext(pos);
-		CMetaDataBase *pData = pCurGEOnDr->GetData();
-		if (!pData->PrepareForDataPrint())
+		if (!pCurGEOnDr->GetData()->PrepareForDataPrint())
 			return false;
 	}
 
@@ -167,13 +166,13 @@ void CGraphicToExcel::PrintSummaryLines(CCsvFile &csv)
 	POSITION pos = mOrderedAppearances.GetHeadPosition();
 	while (pos)
 	{
-		CString s;
+		CString sText;
 		CGraphicElementOnDRBase *pCurGEOnDr = mOrderedAppearances.GetNext(pos);
-		if (pCurGEOnDr->GetStatOrDataDependantText(s))
+		if (pCurGEOnDr->GetStatOrDataDependantText(sText))
 		{
 			csv.PrintCell(sId);
 			csv.PrintCell(pCurGEOnDr->miDisp + 1);
-			csv.PrintCell(s);
+			csv.PrintCell(sText);
 			csv.EndLine();
 		}
 	}
