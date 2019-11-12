@@ -88,7 +88,7 @@ CString CRingLevelInfo::GetTextInRange(int iFrom,int iTill, bool bSum)
 	float sum = 0.0f;
 	float maxVal = 0;
 	int iMax = -1;
-	bool bNaxIsNeg;
+	bool bNaxIsNeg = false;
 
 	for (int iRadius = iFrom; iRadius <= iTill; iRadius++)
 	{

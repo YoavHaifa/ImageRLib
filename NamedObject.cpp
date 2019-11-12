@@ -205,7 +205,7 @@ void CNamedObject::SaveState(CXMLDump & xmlDump)
 }
 void CNamedObject::Print(FILE *pf)
 {
-	fprintf (pf, "<CNamedObject> class %s name %s\n", GetClass(), msName);
+	fprintf (pf, "<CNamedObject> class %s name %s\n", (const char*)GetClass(), (const char*)msName);
 	fprintf (pf, "<CNamedObject> id %d miUpdate %d\n", mUId, miUpdate);
     if (mParseId)
 		fprintf (pf, "<CNamedObject> mParseId %d\n", mParseId);

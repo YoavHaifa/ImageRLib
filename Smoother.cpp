@@ -307,7 +307,7 @@ void CSmoother::Dump(const unsigned short * pRaster, const char *zText)
 	static int cnt = 0;
 	char zName[256];
 	sprintf_s(zName, "%s\\smoother_%03d_%03d_factor%d_%s_matrix%d.short.TImage", 
-		CMyImage::GetDumpDir(), umi, ++cnt, (int)(mSmoothFactor*100.0f + 0.5f), zText, mnLines);
+		(const char*)CMyImage::GetDumpDir(), umi, ++cnt, (int)(mSmoothFactor*100.0f + 0.5f), zText, mnLines);
 	FILE *pf = MyFOpen(zName, "wb");
 	if (!pf)
 		return;

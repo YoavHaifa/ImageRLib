@@ -136,8 +136,8 @@ CCompareManager::CCompareManager(CMetaDataBase &first, CMetaDataBase &second,
 	if (mpfLog)
 	{
 		fprintf(mpfLog, "<CCompareManager::CCompareManager> \n");
-		fprintf(mpfLog, "mFirst %s\n", mFirst.Name());
-		fprintf(mpfLog, "mSecond %s\n", mSecond.Name());
+		fprintf(mpfLog, "mFirst %s\n", (const char*)mFirst.Name());
+		fprintf(mpfLog, "mSecond %s\n", (const char*)mSecond.Name());
 		fflush(mpfLog);
 	}
 }
@@ -242,8 +242,8 @@ void CCompareManager::CompareSets(void)
 {
 	mnPairsCompared = 0;
 	mnPairsDiffer = 0;
-	static CEventTracer EvTracer ("CompareSets");
-	CDynamicTimer DynTimer (&EvTracer);
+	//static CEventTracer EvTracer ("CompareSets");
+	//CDynamicTimer DynTimer (&EvTracer);
 
 	if (mpfLog)
 	{
@@ -329,26 +329,26 @@ void CCompareManager::CompareSets(void)
 		if (mpfLog)
 		{
 			fprintf(mpfLog, "%d:\n", iDiff);
-			fprintf(mpfLog, "%s\n", msFirstImage);
-			fprintf(mpfLog, "%s\n", msSecondImage);
+			fprintf(mpfLog, "%s\n", (const char*)msFirstImage);
+			fprintf(mpfLog, "%s\n", (const char*)msSecondImage);
 		}
 
 		{
-			static CEventTracer EvTracer ("CComMan_Prep");
-			CDynamicTimer DynTimer (&EvTracer);
+			//static CEventTracer EvTracer ("CComMan_Prep");
+			//CDynamicTimer DynTimer (&EvTracer);
 
 			if (!mbOnlyCheckEquality)
 			{
-				static CEventTracer EvTracer ("ComputeMinMaxRange66");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("ComputeMinMaxRange66");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpRange->ComputeMinMaxRange66(mpFirstImage);
 				mpSmoother->Smooth(*mpSmoothRange, *mpRange);
 			}
 
 			if (mbUseRange)
 			{
-				static CEventTracer EvTracer ("Clip");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("Clip");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpFirstImage->Clip(rangeMin,rangeMax);
 				mpSecondImage->Clip(rangeMin,rangeMax);
 				if (mpfLog)
@@ -357,29 +357,29 @@ void CCompareManager::CompareSets(void)
 
 			if (mbUseRadius && mpRadiusImage)
 			{
-				static CEventTracer EvTracer ("Mask Radius");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("Mask Radius");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpFirstImage->MaskRadius(mpRadiusImage->GetPRadius(), mRadius);
 				mpSecondImage->MaskRadius(mpRadiusImage->GetPRadius(), mRadius);
 			}
 
 			{
-				static CEventTracer EvTracer ("ComputeAbsDiff");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("ComputeAbsDiff");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpAbsDiffImage->ComputeAbsDiff(mpFirstImage, mpSecondImage);
 			}
 
 			if (mFirst.IsDataOfType(DATA_TYPE_USHORT))
 			{
-				static CEventTracer EvTracer ("ComputeDiff");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("ComputeDiff");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpDiffImage->ComputeDiff((CTValuesImage<unsigned short> *)mpFirstImage, 
 					(CTValuesImage<unsigned short> *)mpSecondImage);
 			}
 			else if (mFirst.IsDataOfType(DATA_TYPE_SHORT))
 			{
-				static CEventTracer EvTracer ("ComputeDiff");
-				CDynamicTimer DynTimer (&EvTracer);
+				//static CEventTracer EvTracer ("ComputeDiff");
+				//CDynamicTimer DynTimer (&EvTracer);
 				mpDiffImage->ComputeDiff((CTValuesImage<short> *)mpFirstImage, 
 					(CTValuesImage<short> *)mpSecondImage);
 			}
@@ -413,13 +413,13 @@ void CCompareManager::CompareSets(void)
 			if (!mbOnlyCheckEquality)
 			{
 				{
-					static CEventTracer EvTracer ("ComputeDirectedEdge");
-					CDynamicTimer DynTimer (&EvTracer);
+					//static CEventTracer EvTracer ("ComputeDirectedEdge");
+					//CDynamicTimer DynTimer (&EvTracer);
 					mpFirstEdgeImage->ComputeDirectedEdge(mpFirstImage,mpAuxImage1);
 				}
 				{
-					static CEventTracer EvTracer ("ComputeDirectedEdge2");
-					CDynamicTimer DynTimer (&EvTracer);
+					//static CEventTracer EvTracer ("ComputeDirectedEdge2");
+					//CDynamicTimer DynTimer (&EvTracer);
 					mpSecondEdgeImage->ComputeDirectedEdge(mpSecondImage,mpAuxImage2);
 				}
 			}
@@ -533,7 +533,7 @@ void CCompareManager::Print(void)
         pScorer->Print(log.mpf);
 		if (mpfClientLog)
 		{
-			fprintf(mpfClientLog, "%s: ", pScorer->Name());
+			fprintf(mpfClientLog, "%s: ", (const char*)pScorer->Name());
 			if (pScorer->IsEmpty())
 				fprintf(mpfClientLog,"No Difference Found\n");
 			else
@@ -554,7 +554,7 @@ bool CCompareManager::WriteScorersHeaderToExcelFile(const char *zfName, bool bCa
 	while(pos)
 	{
 		CImageDiffScorerBase *pScorer = mScorers.GetNext(pos);
-		fprintf (pfExcel, "%s\tSum\t", pScorer->Name());
+		fprintf (pfExcel, "%s\tSum\t", (const char*)pScorer->Name());
 	}
 	fprintf (pfExcel, "nImages\t");
 	if (bCases)
@@ -587,7 +587,7 @@ bool CCompareManager::SaveScorersSumToExcelFile(const char *zfName, bool bCases)
 	else
 	{
 		fprintf (pfSumScores, "%d\t", umnCases);
-		fprintf (pfSumScores, "%s\t", umsDescription);
+		fprintf (pfSumScores, "%s\t", (const char*)umsDescription);
 
 		CMyWindows::PrintLocalTime(pfSumScores);
 		fprintf (pfSumScores, "\n");
@@ -610,7 +610,7 @@ bool CCompareManager::SaveScorersToExcel(void)
 
 	if (mpfLog)
 	{
-		fprintf(mpfLog, "<SaveScorersToExcel> %s\n\n", umsCompareDataDir);
+		fprintf(mpfLog, "<SaveScorersToExcel> %s\n\n", (const char*)umsCompareDataDir);
 		fflush(mpfLog);
 	}
 
@@ -643,8 +643,8 @@ bool CCompareManager::SaveScorersToExcel(void)
 	{
 		int nImages = mSecond.GetNPages();
 		fprintf (pfSumScores, "%d\t", nImages);
-		fprintf (pfSumScores, "%s\t", mFirst.GetPath());
-		fprintf (pfSumScores, "%s\n", mSecond.GetPath());
+		fprintf (pfSumScores, "%s\t", (const char*)mFirst.GetPath());
+		fprintf (pfSumScores, "%s\n", (const char*)mSecond.GetPath());
 		fclose(pfSumScores);
 
 		umnImages += nImages;

@@ -49,8 +49,7 @@ bool CGraphicToExcel::Init(void)
 	while (pos)
 	{
 		CGraphicElementOnDRBase *pCurGEOnDr = mOrderedAppearances.GetNext(pos);
-		CMetaDataBase *pData = pCurGEOnDr->GetData();
-		if (!pData->PrepareForDataPrint())
+		if (!pCurGEOnDr->GetData()->PrepareForDataPrint())
 			return false;
 	}
 
@@ -99,7 +98,7 @@ void CGraphicToExcel::PrintSecondTitleLine(CCsvFile &csv)
 	{
 		CGraphicElementOnDRBase *pCurGEOnDr = mOrderedAppearances.GetNext(pos);
 		CString s;
-		s.Format("%s/%d", sId, pCurGEOnDr->miDisp + 1);
+		s.Format("%s/%d", (const char*)sId, pCurGEOnDr->miDisp + 1);
 		csv.PrintCell(s);
 	}
 }
@@ -167,13 +166,13 @@ void CGraphicToExcel::PrintSummaryLines(CCsvFile &csv)
 	POSITION pos = mOrderedAppearances.GetHeadPosition();
 	while (pos)
 	{
-		CString s;
+		CString sText;
 		CGraphicElementOnDRBase *pCurGEOnDr = mOrderedAppearances.GetNext(pos);
-		if (pCurGEOnDr->GetStatOrDataDependantText(s))
+		if (pCurGEOnDr->GetStatOrDataDependantText(sText))
 		{
 			csv.PrintCell(sId);
 			csv.PrintCell(pCurGEOnDr->miDisp + 1);
-			csv.PrintCell(s);
+			csv.PrintCell(sText);
 			csv.EndLine();
 		}
 	}
@@ -213,7 +212,7 @@ bool CGraphicsToExcel::PrepareLogName(void)
 	sPrompt += " name";
 
 	char zfName[256];
-	sprintf_s(zfName,sizeof(zfName),"%s_im%d_", mpFirstGE->msName, mpFirstG2E->miPos);
+	sprintf_s(zfName,sizeof(zfName),"%s_im%d_", (const char*)mpFirstGE->msName, mpFirstG2E->miPos);
 	CString sNewName(zfName);
 
 	if (!CNameGetDialog::GetStringValue(sPrompt, sNewName))

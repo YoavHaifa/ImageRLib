@@ -36,7 +36,7 @@ bool CVolume::SetRange(int first, int last, int step)
 }
 void CVolume::SaveState(class CXMLDump & xmlDump)
 {
-    CXMLDumpScope graph("Volume",xmlDump);
+    CXMLDumpScope firstGraph("Volume",xmlDump);
     CNamedObject::SaveState(xmlDump);
     if (mDumpCount)
         return;

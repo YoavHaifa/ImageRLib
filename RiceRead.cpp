@@ -243,7 +243,7 @@ void CRiceRead::decodeblk(short *block,int len)
 	{ 
 		// we had an all zero block
 
-		for (int i = 0;i < len; i++) block[i] = 0;
+		for (i = 0;i < len; i++) block[i] = 0;
 		word  = reg_word;
 		nbits = reg_nbits;
 		return;
@@ -260,11 +260,11 @@ void CRiceRead::decodeblk(short *block,int len)
 		else    // general case , read the LSB's and rice read the MSB's
 			for(i = 0;i < len;i++)
 			{
-				register int v;
-				READVAL(code_ind,v);
+				register int val;
+				READVAL(code_ind,val);
 				register int rv;
 				READRICEVAL(rv,lb1);
-				block[i]=(short)(v+ (rv << code_ind));
+				block[i]=(short)(val+ (rv << code_ind));
 			}
 	else
 		// only Rice encoded values

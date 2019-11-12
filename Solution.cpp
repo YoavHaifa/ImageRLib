@@ -66,9 +66,9 @@ CSolution::CSolution(const char *zfName)
         if (pScoreXml)
             pScoreXml->GetValue(mPrevTaskScore);
 
-        CXMLParseNode *pNameNode = pRoot->GetFirst("name");
-        if (pNameNode)
-            pNameNode->GetValue(msName);
+        CXMLParseNode *pNameFirstNode = pRoot->GetFirst("name");
+        if (pNameFirstNode)
+			pNameFirstNode->GetValue(msName);
 
         CXMLParseNode *pParamXml = pRoot->GetFirst("param");
         while (pParamXml)
@@ -194,7 +194,7 @@ void CSolution::PrintHeaderLine(FILE * pf)
     while (pos)
     {
         CParamControlBase *pParam = umpParametersControl->GetNext(pos);
-        fprintf (pf, "\t%s", pParam->msName);
+        fprintf (pf, "\t%s", (const char*)pParam->msName);
     }
     fprintf (pf, "\n");
 }
