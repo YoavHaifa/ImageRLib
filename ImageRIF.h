@@ -143,5 +143,5 @@ public:
 	void SetStatusText(const char *zText, int iField); // Status bar fields are numbered 0-7
 	void SetCursorBroadcast(int iRectange = -1); // -1 means default - current rectange
 	static void SetCommandLineTail(const char * zCommand);
-	void SetBroadcastLeftMouseUp(void);
+	void SetBroadcastLeftMouseUp();
 };
