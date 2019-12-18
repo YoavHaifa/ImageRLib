@@ -852,7 +852,7 @@ void CImageRIF::SetCommandLineTail(const char * zCommand)
 {
 	umsCommandLineTail = zCommand;
 }
-void CImageRIF::SetBroadcastLeftMouseUp(void)
+void CImageRIF::SetBroadcastLeftMouseUp()
 {
     if (!mpPipeWrite)
 		return;
