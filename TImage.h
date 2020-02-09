@@ -22,6 +22,7 @@ public:
     T * GetLine(int iLine);
     T * GetLineSafe(int iLine);
     T GetValue(int x, int y);
+	T FastGetValue(int x, int y) { return mpData[y * mnCols + x]; };
 	void SetValue(int x, int y, T value);
 	void SetRaster(T *pRaster, int nLines, int nCols);
     virtual unsigned long GetByteSize(void) {return mnPixels * sizeof(T);}
