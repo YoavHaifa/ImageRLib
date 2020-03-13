@@ -69,6 +69,19 @@ private:
 public:
     bool ShouldUpdatePage(int iPage);
     void OnPageUpdate(int iPage);
+	template<class R>
+	void CopyFromRaster(R *pSrcRaster) {
+		Zero();
+		for (int iLine = 0; iLine < mnLines; iLine++)
+		{
+			R* pSrcLine = pSrcRaster + iLine * mnCols;
+			T* pLine = GetLine(iLine);
+			for (int iCol = 0; iCol < mnCols; iCol++)
+			{
+				pLine[iCol] = (T)pSrcLine[iCol];
+			}
+		}
+	}
 };
 
 #ifndef __TSHAREDIMAGE_CPP__
