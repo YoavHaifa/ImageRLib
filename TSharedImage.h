@@ -72,14 +72,11 @@ public:
 	template<class R>
 	void CopyFromRaster(R *pSrcRaster) {
 		Zero();
-		int nLines = GetNLines();
-		int nCols = GetNCols();
-
-		for (int iLine = 0; iLine < nLines; iLine++)
+		for (int iLine = 0; iLine < mnLines; iLine++)
 		{
-			R* pSrcLine = pSrcRaster + iLine * nCols;
+			R* pSrcLine = pSrcRaster + iLine * mnCols;
 			T* pLine = GetLine(iLine);
-			for (int iCol = 0; iCol < nCols; iCol++)
+			for (int iCol = 0; iCol < mnCols; iCol++)
 			{
 				pLine[iCol] = (T)pSrcLine[iCol];
 			}
