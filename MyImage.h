@@ -351,4 +351,5 @@ public:
 	class CMyDicom *GetDicomPointer(void);
 
 	static CString GetDataTypeString(EMyImageDataType type);
+	static CString umsLastSavedImageName;
 };
