@@ -14,6 +14,7 @@ int CMyImage::umDebug = 0;
 FILE *CMyImage::umpfLog = NULL;
 bool CMyImage::umbWarnOnDumpFailure = true;
 int CMyImage::umCursorEnvironmentHalfSize4Stat = 8;
+CString CMyImage::umsLastSavedImageName("");
 
 unsigned int CMyImage::maDataSizes[MAX_MI_DATA_TYPE] = 
 {
@@ -619,6 +620,7 @@ bool CMyImage::Dump(FILE *pf)
 }
 bool CMyImage::Dump(const char *zPrefix)
 {
+	umsLastSavedImageName = "";
 	static bool ubInDump = false;
 	if (ubInDump)
 		return false;
@@ -635,6 +637,8 @@ bool CMyImage::Dump(const char *zPrefix)
     if (pf)
 	{
 		bOK = Dump(pf);
+		if (bOK)
+			umsLastSavedImageName = sName;
 		fclose (pf);
 	}
 	else
