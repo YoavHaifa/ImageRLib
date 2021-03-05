@@ -170,14 +170,14 @@ bool CTImage<T>::Allocate(int nPixels)
 {
     Release();
 
-    unsigned long size = nPixels * sizeof(T);
-    if (size > 0x200 * 0x400 * 0x400)
+    /*__int64 size = nPixels * sizeof(T);
+    /*if (size > 0x1000 * 0x1000 * 0x1000)
     {
-        char zText[128];
-        sprintf_s (zText, 128, "CTImage<T>::Allocate \n Name %s \n Allocation size %u may fail", 
+        char zText[256];
+        sprintf_s (zText, 256, "CTImage<T>::Allocate \n Name %s \n Allocation size %I64u may fail", 
             (const char *)msName, size);
         CMyWindows::MessBox(zText, "Warning");
-    }
+    } */
     mpData = new T[nPixels];
     if (!mpData)
         return false;
