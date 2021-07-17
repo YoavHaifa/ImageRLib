@@ -103,8 +103,11 @@ bool AFX_EXT_CLASS CWindowAutoFocus::RecommendAutoFocus(CTImage<T> * pRaster, CR
         for (int x = rect.left; x < rect.right; x += xStep)
         {
             T value = pRaster->GetValue (x,y);
-            int iHist = (int)(((float)(value - min) / span) * (N_HIST - 1) + 0.5f);
-            aHist[iHist]++;
+			if (!_isnan(value))
+			{
+				int iHist = (int)(((float)(value - min) / span) * (N_HIST - 1) + 0.5f);
+				aHist[iHist]++;
+			}
         }
     }
 
