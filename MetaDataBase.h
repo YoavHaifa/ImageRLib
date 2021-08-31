@@ -68,8 +68,9 @@ public:
 
 	bool IsDataOfType(int type){return mDataType == type;}
     virtual int GetNPages (void) {return GetNDataUnits();}
-    int GetNLinesInPage (void) {return mnLinesInPage;}
-    int GetNCols (void) {return mnCols;}
+	int GetNLinesInPage(void) { return mnLinesInPage; }
+	int GetNPixelsInPage(void) { return mnLinesInPage * mnCols; }
+	int GetNCols (void) {return mnCols;}
 	bool IsSquare(void) {return mnCols == mnLinesInPage;}
 	int GetNDimensions(void);
 
