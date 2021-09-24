@@ -9,7 +9,8 @@ public:
 	virtual ~CMultiPosition(void);
 
 	int GetNDataUnits(void);
-	void SaveState(class CXMLDump & xmlDump);
+	void SaveState(class CXMLDump& xmlDump);
+	void RestoreState(class CXMLParseNode * pMultiPos);
 	int GetRelativePosition(void);
 	void Add(class CPosition * pPosition, int iAt = -1);
 	bool SetAt(int i, CPosition * pPosition);

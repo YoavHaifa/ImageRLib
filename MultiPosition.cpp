@@ -3,6 +3,7 @@
 #include "Position.h"
 #include "MetaDataBase.h"
 #include "..\yUtils\XMLDump.h"
+#include "..\yUtils\XMLParse.h"
 
 CMultiPosition::CMultiPosition(CMetaDataBase *pData)
 : mpData(pData)
@@ -43,6 +44,17 @@ void CMultiPosition::SaveState(class CXMLDump & xmlDump)
 	{
 		CPosition *pPos = mPositionsList.GetNext(pos);
 		pPos->SaveState(xmlDump);
+	}
+}
+void CMultiPosition::RestoreState(CXMLParseNode* pMultiPos)
+{
+	CXMLParseNode* pPosNode = pMultiPos->GetFirst("position");
+	POSITION pos = mPositionsList.GetHeadPosition();
+	while (pos && pPosNode)
+	{
+		CPosition* pPos = mPositionsList.GetNext(pos);
+		pPos->SetFromXml(pPosNode);
+		pPosNode = pMultiPos->GetNext("position", pPosNode);
 	}
 }
 int CMultiPosition::GetRelativePosition(void)
