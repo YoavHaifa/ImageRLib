@@ -144,4 +144,6 @@ public:
 	void SetCursorBroadcast(int iRectange = -1); // -1 means default - current rectange
 	static void SetCommandLineTail(const char * zCommand);
 	void SetBroadcastLeftMouseUp();
+
+	void SaveState(const char* zfName);
 };

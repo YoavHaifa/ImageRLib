@@ -650,7 +650,7 @@ bool CImageRIF::GetPath(void)
     if (myReg)
 	{
 		CString sPath;
-        if (myReg.Get("path", sPath))
+        if (myReg.Get("ImageR", sPath))
 		{
 			if (!sPath.IsEmpty() && CFileName::Exist(sPath))
 			{
@@ -857,4 +857,9 @@ void CImageRIF::SetBroadcastLeftMouseUp()
     if (!mpPipeWrite)
 		return;
 	mpPipeWrite->WriteText("broadcast_left_mouse_up");
+}
+void CImageRIF::SaveState(const char* zfName)
+{
+	WriteSpecialName(zfName);
+	mpPipeWrite->WriteText("save_state");
 }
