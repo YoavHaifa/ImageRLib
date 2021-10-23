@@ -146,4 +146,5 @@ public:
 	void SetBroadcastLeftMouseUp();
 
 	void SaveState(const char* zfName);
+	void LoadStateAndReplace(const char* zfStateName, const char* zfReplaceName);
 };

@@ -863,3 +863,10 @@ void CImageRIF::SaveState(const char* zfName)
 	WriteSpecialName(zfName);
 	mpPipeWrite->WriteText("save_state");
 }
+void CImageRIF::LoadStateAndReplace(const char* zfStateName, const char* zfReplaceName)
+{
+	mpPipeWrite->WriteText(zfReplaceName);
+	mpPipeWrite->WriteText(zfStateName);
+
+	mpPipeWrite->WriteText("load_state_and_replace");
+}
