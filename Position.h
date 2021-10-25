@@ -17,6 +17,7 @@ public:
 	int mStep;
     bool mbLastChangeHorizontal;
 	bool mbStayInLimits;
+	bool mbJustChecking;
 	FILE *mpfLog;
 
     void SetLeafRange(int iFirst, int iLast);

@@ -399,6 +399,7 @@ void CCtImages::CheckBedPosition(CMetaDataBase *pData, CFileNamePattern &namePat
 	if (!pPosition)
 		return;
 
+	pPosition->mbJustChecking = true;
 	int iSaveCurrent = pPosition->miCurrent;
 	if (iSaveCurrent == 0)
 	{
@@ -408,6 +409,7 @@ void CCtImages::CheckBedPosition(CMetaDataBase *pData, CFileNamePattern &namePat
 
     if (!SetCurrentPositionOnly (pPosition->miFirst))
 	{
+		pPosition->mbJustChecking = false;
 		return;
 	}
 
@@ -422,6 +424,7 @@ void CCtImages::CheckBedPosition(CMetaDataBase *pData, CFileNamePattern &namePat
 		}
 	}
     SetCurrentPositionOnly (iSaveCurrent);
+	pPosition->mbJustChecking = false;
 
 	if (umbAllow2DLeafing)
 		mb2DArrayOfImages = Is2DArray(pData, namePattern);

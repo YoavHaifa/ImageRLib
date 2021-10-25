@@ -447,5 +447,6 @@ void CMultiPosition::FixDimensions(void)
 	{
 		CPosition *pPos = mPositionsList.GetNext(pos);
 		pPos->miDimension = iDim++;
+		pPos->OnChange();
 	}
 }

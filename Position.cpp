@@ -11,7 +11,7 @@
 
 static FILE *upfLog = NULL;
 static bool ubDebugPosition = false;
-bool CPosition::umbBroadcast = false;
+bool CPosition::umbBroadcast = true;
 UINT CPosition::umaPositionMsg[MAX_DIMENSIONS] = {0};
 
 static void InitLogFile(void)
@@ -51,10 +51,11 @@ CPosition::CPosition(const char *zName, CPosition *pInit)
 , miSavedCurrent(-1)
 , miDimension(-1)
 , mbPropagate(true)
+, mbJustChecking(false)
 {
 	InitLogFile();
 	if (upfLog)
-		fprintf (upfLog, "Construct(1) from Name, this = %p name %s id %d\n", this, (const char*)msName, mUId);
+		fprintf (upfLog, "Construct(1) with name, this = %p pInit %p name %s id %d\n", this, pInit, (const char*)msName, mUId);
 	if (pInit)
 	{
 		miFirst = pInit->miFirst;
@@ -66,6 +67,8 @@ CPosition::CPosition(const char *zName, CPosition *pInit)
 		mbInitialized = pInit->mbInitialized;
 		mbSpecial = pInit->mbSpecial;
 		mbStayInLimits = pInit->mbStayInLimits;
+		if (upfLog)
+			fprintf (upfLog, "Construct(1) pInit (%d %d %d)\n", miLast, miCurrent, miLast);
 	}
 	OnChange();
 }
@@ -88,6 +91,7 @@ CPosition::CPosition(CXMLParseNode *pPositionXml)
 , miSavedCurrent(-1)
 , miDimension(-1)
 , mbPropagate(true)
+, mbJustChecking(false)
 {
     pPositionXml->GetValue("first", miFirst);
     pPositionXml->GetValue("current", miCurrent);
@@ -115,6 +119,7 @@ CPosition::CPosition(CPosition &other)
 , miSavedCurrent(-1)
 , miDimension(-1)
 , mbPropagate(true)
+, mbJustChecking(false)
 {
 	InitLogFile();
 	if (upfLog)
@@ -274,6 +279,7 @@ void CPosition::SaveState(class CXMLDump & xmlDump)
 void CPosition::SetFromXml(CXMLParseNode * pPositionXml)
 {
     pPositionXml->GetValue ("current", miCurrent);
+	OnChange();
 }
 bool CPosition::TrySetCurrent(int i)
 {
@@ -377,7 +383,7 @@ void CPosition::OnChange (void)
 	if (!mbFirstSeen && (miCurrent < miFirst))
 		miFirst = miCurrent;
 
-	if (umbBroadcast && miDimension >= 0)
+	if (umbBroadcast && miDimension >= 0 && !mbJustChecking)
 	{
 		RegisterMessage(miDimension);
 		if (umaPositionMsg[miDimension])
