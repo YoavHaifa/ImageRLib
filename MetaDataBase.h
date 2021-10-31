@@ -20,6 +20,10 @@ public:
 	void ShouldUpdatePage(void){mbPageUpdated = false;}
 	void GetRescale(float &oIntercept, float &oSlope);
 
+	// Dicom Scaling is generere
+	float mRescaleIntercept;
+	float mRescaleSlope;
+
 protected:
     int mnLinesInPage;
     int mnCols;
@@ -37,10 +41,6 @@ protected:
 	CMultiPosition mMultiPosition;
 	CPosition *mpTypesPosition;
 	bool mb2dArrayWithMultiWindow;
-
-	// Dicom Scaling is generere
-	float mRescaleIntercept;
-	float mRescaleSlope;
 
 	class CCtImages *mpCtImages;
 

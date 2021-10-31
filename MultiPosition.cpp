@@ -241,7 +241,12 @@ bool CMultiPosition::HasPosition(void)
 }
 int CMultiPosition::StartLoop(void)
 {
-	if (mPositionsList.IsEmpty())
+	if (mPositionsList.GetSize() > 10)
+	{
+		CMyWindows::MessBox("Positions List Bad", "SW Error");
+		miLoop = -1;
+	}
+	else if (mPositionsList.IsEmpty())
 		miLoop = -1;
 	else
 	{

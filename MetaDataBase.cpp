@@ -355,8 +355,8 @@ void CMetaDataBase::SaveState(class CXMLDump & xmlDump)
 	xmlDump.Write("n_lines_in_page",mnLinesInPage);
 
 	if (mbCtImage)
-	if (mnLastColsToIgnore > 0)
-		xmlDump.Write("last_cols_to_ignore",mnLastColsToIgnore);
+		if (mnLastColsToIgnore > 0)
+			xmlDump.Write("last_cols_to_ignore",mnLastColsToIgnore);
 
 	if (mRescaleIntercept != 0)
 		xmlDump.Write("rescale_intercept",mRescaleIntercept);

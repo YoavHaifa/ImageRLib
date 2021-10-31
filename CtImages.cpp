@@ -94,15 +94,15 @@ void CCtImages::OnImageLoaded(class CMyDicom * pDicom, class CPosition *pPos)
 	if (!mbLastLoaded && pPos->miCurrent == pPos->miLast)
 		OnLastImageLoaded(pDicom);
 }
-void CCtImages::OnFirstImageLoaded(CMyDicom * /*pDicom*/)
+void CCtImages::OnFirstImageLoaded(CMyDicom * pDicom)
 {
 	if (mbFirstLoaded)
 		return;
 	mbFirstLoaded = true;
 
-	
 	mbFailedToGetBedPosition = false;
-	mFirstBedPosFromDicom = mFirstBedPos;
+	if (pDicom->GetBedPosition(mFirstBedPos))
+		mFirstBedPosFromDicom = mFirstBedPos;
 	
 	OnNewLoad();
 }

@@ -243,6 +243,9 @@ CNamedObject * CNamedObject::GetParsed(CXMLParseNode * pXmlNode, const char *zNa
 }
 CNamedObject * CNamedObject::GetParsed(CXMLParseNode * pXmlNode)
 {
+	if (!pXmlNode)
+		return NULL;
+
     CXMLParseNode *pObject = pXmlNode->GetFirstDeep("Object");
     if (!pObject)
         return NULL;
