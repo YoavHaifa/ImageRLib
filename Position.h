@@ -14,6 +14,7 @@ public:
     int miLast;
     int miInitial;
     int miCurrent;
+	int miDimension; // In multi dimensional space
 	int mStep;
     bool mbLastChangeHorizontal;
 	bool mbStayInLimits;
@@ -88,7 +89,6 @@ public:
 	bool SetRelative(int iRelative);
 	void SaveCurrentPosition(void);
 	void RestoreSavedPosition(void);
-	int miDimension;
 	void InitForCheckRange(void);
 	bool SelectSubset(int & oiFirst, int & oiLast, int & step);
 	bool mbPropagate;

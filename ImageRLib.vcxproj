@@ -298,6 +298,7 @@
     <ClCompile Include="NamedObject.cpp" />
     <ClCompile Include="Point3d.cpp" />
     <ClCompile Include="Position.cpp" />
+    <ClCompile Include="PositionSync.cpp" />
     <ClCompile Include="RadiusImage.cpp" />
     <ClCompile Include="Rebm.cpp" />
     <ClCompile Include="RiceRead.cpp" />
@@ -369,6 +370,7 @@
     <ClInclude Include="NamedObject.h" />
     <ClInclude Include="Point3d.h" />
     <ClInclude Include="Position.h" />
+    <ClInclude Include="PositionSync.h" />
     <ClInclude Include="RadiusImage.h" />
     <ClInclude Include="Rebm.h" />
     <ClInclude Include="Resource.h" />
