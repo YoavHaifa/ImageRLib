@@ -239,28 +239,30 @@ bool CMultiPosition::HasPosition(void)
 {
 	return !mPositionsList.IsEmpty();
 }
-int CMultiPosition::StartLoop(void)
+int CMultiPosition::StartLoopI(void)
 {
 	if (mPositionsList.GetSize() > 10)
 	{
 		CMyWindows::MessBox("Positions List Bad", "SW Error");
 		miLoop = -1;
+		return -1;
 	}
-	else if (mPositionsList.IsEmpty())
-		miLoop = -1;
-	else
+	if (mPositionsList.IsEmpty())
 	{
-		POSITION pos = mPositionsList.GetHeadPosition();
-		while (pos)
-		{
-			CPosition *pPos = mPositionsList.GetNext(pos);
-			pPos->StartLoop();
-		}
-		miLoop = 0;
+		miLoop = -1;
+		return -1;
 	}
+
+	POSITION pos = mPositionsList.GetHeadPosition();
+	while (pos)
+	{
+		CPosition *pPos = mPositionsList.GetNext(pos);
+		pPos->StartLoop();
+	}
+	miLoop = 0;
 	return miLoop;
 }
-int CMultiPosition::StartReverseLoop(void)
+int CMultiPosition::StartReverseLoopI(void)
 {
 	if (mPositionsList.IsEmpty())
 		miLoop = -1;

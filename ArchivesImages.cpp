@@ -1255,7 +1255,8 @@ void CArchivesImages::DebugPrint(FILE *pf, const char *zText)
 	CtImageDebugPrint(pf);
 	if ((umDebug & 0x200) != 0) // Print all bed position
 	{
-		StartLoop();
+		if (!StartLoop())
+			return;
 		float prevBedPos = 0;
 		float prevDelta = 0;
 		int i = 0;

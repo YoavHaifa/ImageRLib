@@ -17,8 +17,8 @@ public:
 	class CPosition *GetPosition(void);
 	class CPosition *GetPosition(int i);
 	bool HasPosition(void);
-	int StartLoop(void);
-	int StartReverseLoop(void);
+	int StartLoopI(void);
+	int StartReverseLoopI(void);
 	int LoopNext(int maxLevels = -1);
 	int LoopPrev(void);
 	bool Scroll(int iDim, bool bForward, bool *pbPropagate = NULL);

@@ -242,7 +242,7 @@ void CMetaDataBase::DumpAllDicom(const char *zUserName, CString *psoFirst)
 		fName.ChangeType("Dicom");
 
 	CString saveName;
-	for (int i = StartLoop(); i >= 0; i = LoopNext())
+	for (int i = StartLoopI(); i >= 0; i = LoopNext())
 	{
 		mbPageUpdated = false;
 		if (!UpdatePageData())

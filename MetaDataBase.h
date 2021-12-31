@@ -98,8 +98,8 @@ public:
 	void DumpAllDicom(const char *zUserName, CString *psoFirst = NULL);
     virtual CString GetPath(void);
 	virtual class CSharedMemFile *GetSharedMemFile(void){return NULL;}
-	int StartLoop(void){return mMultiPosition.StartLoop();}
-	int StartReverseLoop(void){return mMultiPosition.StartReverseLoop();}
+	int StartLoopI(void){return mMultiPosition.StartLoopI();}
+	int StartReverseLoopI(void){return mMultiPosition.StartReverseLoopI();}
 	int LoopNext(int maxLevels = -1);
 	int LoopPrev(void){return mMultiPosition.LoopPrev();}
 	int GetRelativePosition(void);
