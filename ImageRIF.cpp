@@ -39,7 +39,7 @@ CImageRIF::CImageRIF(HWND clientWindowHandle, HWND parentHandle, bool bQuiet, in
 
     umiPipe++;
     char zPipeName[128];
-    sprintf_s (zPipeName, 128, "\\\\.\\pipe\\mv_pipe_%d", umiPipe);
+    sprintf_s (zPipeName, 128, "\\\\.\\pipe\\ir_pipe_%d", umiPipe);
     msPipeName = zPipeName;
 
 	CString sCommandParams;

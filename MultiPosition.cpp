@@ -457,3 +457,11 @@ void CMultiPosition::FixDimensions(void)
 		pPos->OnChange();
 	}
 }
+void CMultiPosition::SetSyncPosition()
+{
+	if (mPositionsList.IsEmpty())
+		return;
+		
+	CPosition *pPos = mPositionsList.GetHead();
+	pPos->mbSync = true;
+}

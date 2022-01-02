@@ -92,4 +92,5 @@ public:
 	void InitForCheckRange(void);
 	bool SelectSubset(int & oiFirst, int & oiLast, int & step);
 	bool mbPropagate;
+	bool mbSync;
 };

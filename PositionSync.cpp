@@ -27,6 +27,9 @@ void CPositionSync::Bye(class CPosition* pPosToRemove)
 
 void CPositionSync::Syn(class CPosition* pUpdatedPos)
 {
+	if (!pUpdatedPos || !pUpdatedPos->mbSync)
+		return;
+
 	int iRelPos = pUpdatedPos->GetCurrentRelative();
 	POSITION pos = mList.GetHeadPosition();
 	while (pos)

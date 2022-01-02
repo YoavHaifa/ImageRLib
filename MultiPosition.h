@@ -33,6 +33,8 @@ public:
 	void SaveCurrentPosition(void);
 	void RestoreSavedPosition(void);
 	int GetNDimensions(void);
+	void SetSyncPosition();
+
 	CString msType;
 
 private:

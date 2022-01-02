@@ -53,6 +53,7 @@ CPosition::CPosition(const char *zName, CPosition *pInit)
 , miDimension(0)
 , mbPropagate(true)
 , mbJustChecking(false)
+, mbSync(false)
 {
 	gPosSync.SignUp(this);
 	InitLogFile();
@@ -94,6 +95,7 @@ CPosition::CPosition(CXMLParseNode *pPositionXml)
 , miDimension(0)
 , mbPropagate(true)
 , mbJustChecking(false)
+, mbSync(false)
 {
 	gPosSync.SignUp(this);
 	pPositionXml->GetValue("first", miFirst);
@@ -115,6 +117,7 @@ CPosition::CPosition(CPosition &other)
 , mStep(other.mStep)
 , mbLastChangeHorizontal(other.mbLastChangeHorizontal)
 , mbInitialized(true)
+, mbSpecial(other.mbSpecial)
 , mbStayInLimits(true)
 , mpfLog(NULL)
 , mpNextPos(NULL)
@@ -123,6 +126,7 @@ CPosition::CPosition(CPosition &other)
 , miDimension(0)
 , mbPropagate(true)
 , mbJustChecking(false)
+, mbSync(false)
 {
 	gPosSync.SignUp(this);
 	InitLogFile();
@@ -397,7 +401,7 @@ void CPosition::OnChange (void)
 	if (!mbFirstSeen && (miCurrent < miFirst))
 		miFirst = miCurrent;
 
-	if (umbBroadcast && miDimension >= 0 && !mbJustChecking)
+	if (umbBroadcast && miDimension >= 0 && mbInitialized && !mbJustChecking)
 	{
 		RegisterMessage(miDimension);
 		if (umaPositionMsg[miDimension])

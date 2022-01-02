@@ -120,6 +120,7 @@ void CFileNamePattern::CheckRange(void)
 	}
 
 	int iSaveCurrent = mpCurrentField->mpPosition->miCurrent;
+	mpCurrentField->mpPosition->mbJustChecking = true;
 	CString sName;
 	// Check forward
 	while(1)
@@ -141,6 +142,7 @@ void CFileNamePattern::CheckRange(void)
 		}
 	}
 	mpCurrentField->mpPosition->SetCurrent(iSaveCurrent);
+	mpCurrentField->mpPosition->mbJustChecking = false;
 	if (umImagesInMatrixLine && (mFields.GetSize() == 1))
 	{
 		mpCurrentField->SetImagesMatrix(umImagesInMatrixLine);
