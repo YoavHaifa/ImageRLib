@@ -14,6 +14,7 @@ static FILE *upfLog = NULL;
 static bool ubDebugPosition = false;
 bool CPosition::umbBroadcast = true;
 UINT CPosition::umaPositionMsg[MAX_DIMENSIONS] = {0};
+int CPosition::umaLastPositionSent[MAX_DIMENSIONS] = { -10000 };
 
 static void InitLogFile(void)
 {
@@ -369,7 +370,7 @@ void CPosition::SetSpecial(void)
 void CPosition::OnChange (void)
 {
 	if (upfLog)
-		fprintf (upfLog, "<OnChange> %s (%d %d %d)\n", (const char*)Name(), miFirst, miCurrent, miLast);
+		fprintf (upfLog, "<OnChange %d> %s (%d %d %d)\n", miUpdate, (const char*)Name(), miFirst, miCurrent, miLast);
 
 	if ((mbLastSeen && (miCurrent > miLast)) || (mbFirstSeen && (miCurrent < miFirst)))
 	{
@@ -404,13 +405,16 @@ void CPosition::OnChange (void)
 	if (umbBroadcast && miDimension >= 0 && mbInitialized && !mbJustChecking)
 	{
 		RegisterMessage(miDimension);
-		if (umaPositionMsg[miDimension])
+		if (umaPositionMsg[miDimension] && (umaLastPositionSent[miDimension] != miCurrent))
 		{
+			static int count = 0;
+			count++;
+			umaLastPositionSent[miDimension] = miCurrent;
 			WPARAM wParam = miCurrent;
 			//PostMessage(HWND_BROADCAST, umPositionMsg, wParam, mUId);
 			CMyWindows::PostMessageToClient(umaPositionMsg[miDimension], wParam, mUId);
 			if (upfLog)
-				fprintf (upfLog, "<OnChange> %s(%d) Broadcast %d\n", (const char*)Name(), mUId, (int)wParam);
+				fprintf (upfLog, "<OnChange> %s(%d) Broadcast(%d) %d\n", (const char*)Name(), mUId, count, (int)wParam);
 		}
 	}
 

@@ -56,7 +56,8 @@ public:
 	void SetNextDim(CPosition *pNext){mpNextPos = pNext;}
 	CPosition *GetNextDim(void){return mpNextPos;}
 	static const int MAX_DIMENSIONS = 10;
-    static UINT umaPositionMsg[MAX_DIMENSIONS];
+	static UINT umaPositionMsg[MAX_DIMENSIONS];
+	static int umaLastPositionSent[MAX_DIMENSIONS];
 
 private:
 	bool mbInitialized;
