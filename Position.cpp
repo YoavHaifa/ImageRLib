@@ -531,15 +531,18 @@ void CPosition::PrintLastImage(void)
 bool CPosition::StartLoop(void)
 {
 	miSavedCurrentForLoop = miCurrent;
+	mbJustChecking = true;
 	return SetCurrent(miFirst);
 }
 bool CPosition::StartReverseLoop(void)
 {
 	miSavedCurrentForLoop = miCurrent;
+	mbJustChecking = true;
 	return SetCurrent(miLast);
 }
 bool CPosition::EndLoop(void)
 {
+	mbJustChecking = false;
 	return SetCurrent(miSavedCurrentForLoop);
 }
 bool CPosition::LoopNext(int maxLevels)
