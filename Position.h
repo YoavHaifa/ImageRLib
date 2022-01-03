@@ -94,4 +94,5 @@ public:
 	bool SelectSubset(int & oiFirst, int & oiLast, int & step);
 	bool mbPropagate;
 	bool mbSync;
+	virtual bool AllowsSync();
 };

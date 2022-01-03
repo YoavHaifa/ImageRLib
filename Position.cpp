@@ -143,6 +143,10 @@ CPosition::~CPosition(void)
 		fflush (upfLog);
 	}
 }
+bool CPosition::AllowsSync()
+{
+	return true;
+}
 void CPosition::SetLeafRange(int iFirst, int iLast)
 {
     miFirst = iFirst;

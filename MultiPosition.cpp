@@ -463,5 +463,6 @@ void CMultiPosition::SetSyncPosition()
 		return;
 		
 	CPosition *pPos = mPositionsList.GetHead();
-	pPos->mbSync = true;
+	if (pPos->AllowsSync())
+		pPos->mbSync = true;
 }

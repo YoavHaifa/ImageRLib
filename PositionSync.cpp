@@ -35,7 +35,7 @@ void CPositionSync::Syn(class CPosition* pUpdatedPos)
 	while (pos)
 	{
 		CPosition* pPos = mList.GetNext(pos);
-		if (pPos != pUpdatedPos)
+		if ((pPos != pUpdatedPos) && (pPos->mbSync))
 		{
 			if (pPos->miDimension == pUpdatedPos->miDimension)
 			{
