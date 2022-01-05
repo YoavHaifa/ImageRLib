@@ -111,7 +111,7 @@ public:
 	CString msMVStateFileName;
 
 	bool GetSaveStateFileName(CString & sfName);
-	void SetPositionToUpdate(class CPosition *pPosition);
+	void SetPositionToUpdate(class CPosition *pPosition, bool bBroadcast = true);
 	void SetPositionToUpdate1(class CPosition *pPosition);
 	static int umWantedMatrix;
 	static int umWantedImagesInMatrixLine;

@@ -711,10 +711,11 @@ void CImageRIF::SetVertical(void)
     if (mpPipeWrite)
 		mpPipeWrite->WriteText("vertical");
 }
-void CImageRIF::SetPositionToUpdate(class CPosition *pPosition)
+void CImageRIF::SetPositionToUpdate(class CPosition *pPosition, bool bBroadcast)
 {
 	mpPositionToUpdate = pPosition;
-	SetViewerBroadPos();
+	if (bBroadcast)
+		SetViewerBroadPos();
 	CPosition::RegisterMessage(0);
 }
 void CImageRIF::SetPositionToUpdate1(class CPosition *pPosition)
