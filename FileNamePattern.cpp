@@ -671,6 +671,8 @@ void CFileNamePattern::ReadRegistry(void)
 		int step = umHorizontalLeafStep;
 		if (myReg.Get("FilesArrayHorizontalLeafStep", step) && step > 0)
 			umHorizontalLeafStep = step;
+
+		myReg.Get("bCyclicLeafing", CPosition::umbCyclicLeafing);
 	}
 	if (!umpfLog && umDebug)
 	{

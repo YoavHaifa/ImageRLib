@@ -58,6 +58,7 @@ public:
 	static const int MAX_DIMENSIONS = 10;
 	static UINT umaPositionMsg[MAX_DIMENSIONS];
 	static int umaLastPositionSent[MAX_DIMENSIONS];
+	static bool umbCyclicLeafing;
 
 private:
 	bool mbInitialized;

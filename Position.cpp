@@ -15,6 +15,7 @@ static bool ubDebugPosition = false;
 bool CPosition::umbBroadcast = true;
 UINT CPosition::umaPositionMsg[MAX_DIMENSIONS] = {0};
 int CPosition::umaLastPositionSent[MAX_DIMENSIONS] = { -10000 };
+bool CPosition::umbCyclicLeafing = false;
 
 static void InitLogFile(void)
 {
@@ -163,19 +164,35 @@ bool CPosition::TryNext(void)
 
     if (mbStayInLimits && mbLastSeen && (miCurrent >= miLast))
     {
-		PrintLastImage();
-        return false;
+		if (umbCyclicLeafing && !mbJustChecking)
+		{
+			miCurrent = miFirst;
+		}
+		else
+		{
+			PrintLastImage();
+			return false;
+		}
     }
-
-    miCurrent += mStep;
-	if (mbStayInLimits && miCurrent > miLast)
-		miCurrent = miLast;
+	else
+	{
+		miCurrent += mStep;
+		if (miCurrent > miLast)
+		{
+			if (umbCyclicLeafing && !mbJustChecking)
+				miCurrent = miFirst;
+			else if (mbStayInLimits)
+				miCurrent = miLast;
+		}
+	}
 	gPosSync.Syn(this);
 	OnChange();
     return true;
 }
 bool CPosition::Next(void)
 {
+	return TryNext();
+	/*
     mbLastChangeHorizontal = false;
 
     if (mbStayInLimits && mbLastSeen && (miCurrent >= miLast))
@@ -189,11 +206,13 @@ bool CPosition::Next(void)
 		miCurrent = miLast;
 	gPosSync.Syn(this);
 	OnChange();
-    return true;
+    return true;*/
 }
 
 bool CPosition::Prev(void)
 {
+	return TryPrev();
+	/*
     mbLastChangeHorizontal = false;
 
     if (mbStayInLimits && mbFirstSeen && miCurrent <= miFirst)
@@ -207,7 +226,7 @@ bool CPosition::Prev(void)
 		miCurrent = miFirst;
 	gPosSync.Syn(this);
 	OnChange();
-    return true;
+    return true;*/
 }
 bool CPosition::TryPrev(void)
 {
@@ -215,13 +234,27 @@ bool CPosition::TryPrev(void)
 
     if (mbStayInLimits && mbFirstSeen && miCurrent <= miFirst)
     {
-		PrintFirstImage();
-        return false;
+		if (umbCyclicLeafing && !mbJustChecking)
+		{
+			miCurrent = miLast;
+		}
+		else
+		{
+			PrintFirstImage();
+			return false;
+		}
     }
-
-    miCurrent -= mStep;
-	if (mbStayInLimits && miCurrent < miFirst)
-		miCurrent = miFirst;
+	else
+	{
+		miCurrent -= mStep;
+		if (miCurrent < miFirst)
+		{
+			if (umbCyclicLeafing && !mbJustChecking)
+				miCurrent = miLast;
+			else if (mbStayInLimits)
+				miCurrent = miFirst;
+		}
+	}
 	gPosSync.Syn(this);
 	OnChange();
 	return true;
