@@ -44,7 +44,7 @@ public:
 	{
 		float dx = fx - other.fx;
 		float dy = fy - other.fy;
-		return (float)sqrt(dx * dx + dy * dy);
+		return sqrtf((float)(dx * dx + dy * dy));
 	}
     float fx;
     float fy;
