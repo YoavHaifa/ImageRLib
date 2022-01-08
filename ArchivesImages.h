@@ -233,9 +233,9 @@ public:
 	bool StartSeriesSave(bool bNewRaster,
 		const char *zSeriesDescription, const char *zImageText = NULL, 
 		const char *zSaveDir = NULL); // Optionally save all files in this dir
-	bool SaveDicomInSeries(int iImage, 
-		const char * zNewFileName = NULL, // May be omitted if save dir was set
-		short *pNewRaster = NULL); // Required only if flag "bNewRaster was set
+	bool SaveDicomInSeries(int iImage,
+		const char* zNewFileName = NULL, // May be omitted if save dir was set
+		short* pNewRaster = NULL); // Required only if flag "bNewRaster was set
 
 	bool SetImageMmPerPixel(CMyImage * pImage);
 	virtual int GetNPages (void) {return GetNFiles();}

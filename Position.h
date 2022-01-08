@@ -14,9 +14,11 @@ public:
     int miLast;
     int miInitial;
     int miCurrent;
+	int miDimension; // In multi dimensional space
 	int mStep;
     bool mbLastChangeHorizontal;
 	bool mbStayInLimits;
+	bool mbJustChecking;
 	FILE *mpfLog;
 
     void SetLeafRange(int iFirst, int iLast);
@@ -54,7 +56,9 @@ public:
 	void SetNextDim(CPosition *pNext){mpNextPos = pNext;}
 	CPosition *GetNextDim(void){return mpNextPos;}
 	static const int MAX_DIMENSIONS = 10;
-    static UINT umaPositionMsg[MAX_DIMENSIONS];
+	static UINT umaPositionMsg[MAX_DIMENSIONS];
+	static int umaLastPositionSent[MAX_DIMENSIONS];
+	static bool umbCyclicLeafing;
 
 private:
 	bool mbInitialized;
@@ -87,8 +91,9 @@ public:
 	bool SetRelative(int iRelative);
 	void SaveCurrentPosition(void);
 	void RestoreSavedPosition(void);
-	int miDimension;
 	void InitForCheckRange(void);
 	bool SelectSubset(int & oiFirst, int & oiLast, int & step);
 	bool mbPropagate;
+	bool mbSync;
+	virtual bool AllowsSync();
 };

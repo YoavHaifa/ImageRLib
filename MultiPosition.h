@@ -9,15 +9,16 @@ public:
 	virtual ~CMultiPosition(void);
 
 	int GetNDataUnits(void);
-	void SaveState(class CXMLDump & xmlDump);
+	void SaveState(class CXMLDump& xmlDump);
+	void RestoreState(class CXMLParseNode * pMultiPos);
 	int GetRelativePosition(void);
 	void Add(class CPosition * pPosition, int iAt = -1);
 	bool SetAt(int i, CPosition * pPosition);
 	class CPosition *GetPosition(void);
 	class CPosition *GetPosition(int i);
 	bool HasPosition(void);
-	int StartLoop(void);
-	int StartReverseLoop(void);
+	int StartLoopI(void);
+	int StartReverseLoopI(void);
 	int LoopNext(int maxLevels = -1);
 	int LoopPrev(void);
 	bool Scroll(int iDim, bool bForward, bool *pbPropagate = NULL);
@@ -32,6 +33,8 @@ public:
 	void SaveCurrentPosition(void);
 	void RestoreSavedPosition(void);
 	int GetNDimensions(void);
+	void SetSyncPosition();
+
 	CString msType;
 
 private:

@@ -111,7 +111,7 @@ public:
 	CString msMVStateFileName;
 
 	bool GetSaveStateFileName(CString & sfName);
-	void SetPositionToUpdate(class CPosition *pPosition);
+	void SetPositionToUpdate(class CPosition *pPosition, bool bBroadcast = true);
 	void SetPositionToUpdate1(class CPosition *pPosition);
 	static int umWantedMatrix;
 	static int umWantedImagesInMatrixLine;
@@ -144,4 +144,7 @@ public:
 	void SetCursorBroadcast(int iRectange = -1); // -1 means default - current rectange
 	static void SetCommandLineTail(const char * zCommand);
 	void SetBroadcastLeftMouseUp();
+
+	void SaveState(const char* zfName);
+	void LoadStateAndReplace(const char* zfStateName, const char* zfReplaceName);
 };

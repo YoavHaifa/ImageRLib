@@ -39,7 +39,7 @@ CImageRIF::CImageRIF(HWND clientWindowHandle, HWND parentHandle, bool bQuiet, in
 
     umiPipe++;
     char zPipeName[128];
-    sprintf_s (zPipeName, 128, "\\\\.\\pipe\\mv_pipe_%d", umiPipe);
+    sprintf_s (zPipeName, 128, "\\\\.\\pipe\\ir_pipe_%d", umiPipe);
     msPipeName = zPipeName;
 
 	CString sCommandParams;
@@ -650,7 +650,7 @@ bool CImageRIF::GetPath(void)
     if (myReg)
 	{
 		CString sPath;
-        if (myReg.Get("path", sPath))
+        if (myReg.Get("ImageR", sPath))
 		{
 			if (!sPath.IsEmpty() && CFileName::Exist(sPath))
 			{
@@ -711,10 +711,11 @@ void CImageRIF::SetVertical(void)
     if (mpPipeWrite)
 		mpPipeWrite->WriteText("vertical");
 }
-void CImageRIF::SetPositionToUpdate(class CPosition *pPosition)
+void CImageRIF::SetPositionToUpdate(class CPosition *pPosition, bool bBroadcast)
 {
 	mpPositionToUpdate = pPosition;
-	SetViewerBroadPos();
+	if (bBroadcast)
+		SetViewerBroadPos();
 	CPosition::RegisterMessage(0);
 }
 void CImageRIF::SetPositionToUpdate1(class CPosition *pPosition)
@@ -857,4 +858,16 @@ void CImageRIF::SetBroadcastLeftMouseUp()
     if (!mpPipeWrite)
 		return;
 	mpPipeWrite->WriteText("broadcast_left_mouse_up");
+}
+void CImageRIF::SaveState(const char* zfName)
+{
+	WriteSpecialName(zfName);
+	mpPipeWrite->WriteText("save_state");
+}
+void CImageRIF::LoadStateAndReplace(const char* zfStateName, const char* zfReplaceName)
+{
+	mpPipeWrite->WriteText(zfReplaceName);
+	mpPipeWrite->WriteText(zfStateName);
+
+	mpPipeWrite->WriteText("load_state_and_replace");
 }

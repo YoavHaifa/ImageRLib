@@ -242,7 +242,7 @@ void CMetaDataBase::DumpAllDicom(const char *zUserName, CString *psoFirst)
 		fName.ChangeType("Dicom");
 
 	CString saveName;
-	for (int i = StartLoop(); i >= 0; i = LoopNext())
+	for (int i = StartLoopI(); i >= 0; i = LoopNext())
 	{
 		mbPageUpdated = false;
 		if (!UpdatePageData())
@@ -355,8 +355,8 @@ void CMetaDataBase::SaveState(class CXMLDump & xmlDump)
 	xmlDump.Write("n_lines_in_page",mnLinesInPage);
 
 	if (mbCtImage)
-	if (mnLastColsToIgnore > 0)
-		xmlDump.Write("last_cols_to_ignore",mnLastColsToIgnore);
+		if (mnLastColsToIgnore > 0)
+			xmlDump.Write("last_cols_to_ignore",mnLastColsToIgnore);
 
 	if (mRescaleIntercept != 0)
 		xmlDump.Write("rescale_intercept",mRescaleIntercept);

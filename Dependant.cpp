@@ -105,13 +105,15 @@ void CDependant::OnMousePrint(const char *zFunc, UINT nFlags, CPoint point)
         return;
     fprintf (umpfUpdatesLog, "\n<%s> [%d,%d]", zFunc, point.x, point.y);
     if (nFlags & MK_LBUTTON)
-        fprintf (umpfUpdatesLog, " LEFT");
+        fprintf (umpfUpdatesLog, " MK_LEFT");
     if (nFlags & MK_RBUTTON)
-        fprintf (umpfUpdatesLog, " RIGHT");
+        fprintf(umpfUpdatesLog, " MK_RIGHT");
+    if (nFlags & MK_MBUTTON)
+        fprintf(umpfUpdatesLog, " MK_MIDDLE");
     if (nFlags & MK_CONTROL)
-        fprintf (umpfUpdatesLog, " CTRL");
+        fprintf (umpfUpdatesLog, " MK_CTRL");
     if (nFlags & MK_SHIFT)
-        fprintf (umpfUpdatesLog, " SHIFT");
+        fprintf (umpfUpdatesLog, " MK_SHIFT");
     fprintf (umpfUpdatesLog, "\n");
     fflush (umpfUpdatesLog);
 }

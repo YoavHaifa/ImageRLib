@@ -59,6 +59,7 @@ CZoomPanParams::CZoomPanParams(CXMLParseNode *pZoomXml)
     pZoomXml->GetValue("MmPerPixel", mMmPerPixel);
     pZoomXml->GetValue("XShiftMM", mXShiftMM);
     pZoomXml->GetValue("YShiftMM", mYShiftMM);
+	mbMmPerPixelInitialized = true;
 }
 CZoomPanParams::~CZoomPanParams(void)
 {

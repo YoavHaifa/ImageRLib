@@ -180,6 +180,7 @@ CGraphicElement::CGraphicElement(class CMyImage *pImage, CXMLParseNode *pGEXml)
 	pGEXml->GetValue("context_menu", miWantedContextMenu);
 	pGEXml->GetValue("b_disable_drag", mbDisableDrag);
 	pGEXml->GetValue("b_display_statistics", mbDisplayStatisticsAsText);
+	pGEXml->GetValue("i_text_point", miTextPoint);
 
 
 	// Text
@@ -317,7 +318,10 @@ void CGraphicElement::SaveState(CXMLDump & xmlDump)
 	if (mbDisableDrag)
         xmlDump.Write("b_disable_drag", mbDisableDrag);
 	if (mbDisplayStatisticsAsText)
+	{
         xmlDump.Write("b_display_statistics", mbDisplayStatisticsAsText);
+		xmlDump.Write("i_text_point", miTextPoint);
+	}
 
     xmlDump.SaveColor(mColor);
 

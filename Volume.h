@@ -36,6 +36,9 @@ public:
 	bool StartReadRelative(unsigned int iImageRelative);
 	bool EndReadRelative(unsigned int iImageRelative);
 
+	int GetIFirst() { return miFirst; }
+	int GetILast() { return miLast; }
+
 protected:
     bool SetRange(int first, int last, int step);
 	bool GetRelativeId(unsigned int iImage, int &oiRelative);

@@ -294,7 +294,7 @@ void CCompareManager::CompareSets(void)
 	//	rangeMax -= bias;
 	//}
 			
-	for (int iDiff = mFirst.StartLoop(); iDiff >= 0; iDiff = mFirst.LoopNext())
+	for (int iDiff = mFirst.StartLoopI(); iDiff >= 0; iDiff = mFirst.LoopNext())
     {
 		mSecond.AdjustPosition(&mFirst);
 		if (mpfLog)

@@ -20,6 +20,10 @@ public:
 	void ShouldUpdatePage(void){mbPageUpdated = false;}
 	void GetRescale(float &oIntercept, float &oSlope);
 
+	// Dicom Scaling is generere
+	float mRescaleIntercept;
+	float mRescaleSlope;
+
 protected:
     int mnLinesInPage;
     int mnCols;
@@ -37,10 +41,6 @@ protected:
 	CMultiPosition mMultiPosition;
 	CPosition *mpTypesPosition;
 	bool mb2dArrayWithMultiWindow;
-
-	// Dicom Scaling is generere
-	float mRescaleIntercept;
-	float mRescaleSlope;
 
 	class CCtImages *mpCtImages;
 
@@ -68,8 +68,9 @@ public:
 
 	bool IsDataOfType(int type){return mDataType == type;}
     virtual int GetNPages (void) {return GetNDataUnits();}
-    int GetNLinesInPage (void) {return mnLinesInPage;}
-    int GetNCols (void) {return mnCols;}
+	int GetNLinesInPage(void) { return mnLinesInPage; }
+	int GetNPixelsInPage(void) { return mnLinesInPage * mnCols; }
+	int GetNCols (void) {return mnCols;}
 	bool IsSquare(void) {return mnCols == mnLinesInPage;}
 	int GetNDimensions(void);
 
@@ -97,8 +98,8 @@ public:
 	void DumpAllDicom(const char *zUserName, CString *psoFirst = NULL);
     virtual CString GetPath(void);
 	virtual class CSharedMemFile *GetSharedMemFile(void){return NULL;}
-	int StartLoop(void){return mMultiPosition.StartLoop();}
-	int StartReverseLoop(void){return mMultiPosition.StartReverseLoop();}
+	int StartLoopI(void){return mMultiPosition.StartLoopI();}
+	int StartReverseLoopI(void){return mMultiPosition.StartReverseLoopI();}
 	int LoopNext(int maxLevels = -1);
 	int LoopPrev(void){return mMultiPosition.LoopPrev();}
 	int GetRelativePosition(void);

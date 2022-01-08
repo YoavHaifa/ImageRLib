@@ -3,6 +3,7 @@
 #include "Position.h"
 #include "MetaDataBase.h"
 #include "..\yUtils\XMLDump.h"
+#include "..\yUtils\XMLParse.h"
 
 CMultiPosition::CMultiPosition(CMetaDataBase *pData)
 : mpData(pData)
@@ -43,6 +44,17 @@ void CMultiPosition::SaveState(class CXMLDump & xmlDump)
 	{
 		CPosition *pPos = mPositionsList.GetNext(pos);
 		pPos->SaveState(xmlDump);
+	}
+}
+void CMultiPosition::RestoreState(CXMLParseNode* pMultiPos)
+{
+	CXMLParseNode* pPosNode = pMultiPos->GetFirst("position");
+	POSITION pos = mPositionsList.GetHeadPosition();
+	while (pos && pPosNode)
+	{
+		CPosition* pPos = mPositionsList.GetNext(pos);
+		pPos->SetFromXml(pPosNode);
+		pPosNode = pMultiPos->GetNext("position", pPosNode);
 	}
 }
 int CMultiPosition::GetRelativePosition(void)
@@ -227,23 +239,30 @@ bool CMultiPosition::HasPosition(void)
 {
 	return !mPositionsList.IsEmpty();
 }
-int CMultiPosition::StartLoop(void)
+int CMultiPosition::StartLoopI(void)
 {
-	if (mPositionsList.IsEmpty())
-		miLoop = -1;
-	else
+	if (mPositionsList.GetSize() > 10)
 	{
-		POSITION pos = mPositionsList.GetHeadPosition();
-		while (pos)
-		{
-			CPosition *pPos = mPositionsList.GetNext(pos);
-			pPos->StartLoop();
-		}
-		miLoop = 0;
+		CMyWindows::MessBox("Positions List Bad", "SW Error");
+		miLoop = -1;
+		return -1;
 	}
+	if (mPositionsList.IsEmpty())
+	{
+		miLoop = -1;
+		return -1;
+	}
+
+	POSITION pos = mPositionsList.GetHeadPosition();
+	while (pos)
+	{
+		CPosition *pPos = mPositionsList.GetNext(pos);
+		pPos->StartLoop();
+	}
+	miLoop = 0;
 	return miLoop;
 }
-int CMultiPosition::StartReverseLoop(void)
+int CMultiPosition::StartReverseLoopI(void)
 {
 	if (mPositionsList.IsEmpty())
 		miLoop = -1;
@@ -435,5 +454,15 @@ void CMultiPosition::FixDimensions(void)
 	{
 		CPosition *pPos = mPositionsList.GetNext(pos);
 		pPos->miDimension = iDim++;
+		pPos->OnChange();
 	}
+}
+void CMultiPosition::SetSyncPosition()
+{
+	if (mPositionsList.IsEmpty())
+		return;
+		
+	CPosition *pPos = mPositionsList.GetHead();
+	if (pPos->AllowsSync())
+		pPos->mbSync = true;
 }

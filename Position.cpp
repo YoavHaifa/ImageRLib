@@ -8,11 +8,14 @@
 #include "..\yUtils\XMLParse.h"
 #include "..\yUtils\NameGetDialog.h"
 #include "resource.h"
+#include "PositionSync.h"
 
 static FILE *upfLog = NULL;
 static bool ubDebugPosition = false;
-bool CPosition::umbBroadcast = false;
+bool CPosition::umbBroadcast = true;
 UINT CPosition::umaPositionMsg[MAX_DIMENSIONS] = {0};
+int CPosition::umaLastPositionSent[MAX_DIMENSIONS] = { -10000 };
+bool CPosition::umbCyclicLeafing = false;
 
 static void InitLogFile(void)
 {
@@ -49,12 +52,15 @@ CPosition::CPosition(const char *zName, CPosition *pInit)
 , mpNextPos(NULL)
 , miSavedCurrentForLoop(-1)
 , miSavedCurrent(-1)
-, miDimension(-1)
+, miDimension(0)
 , mbPropagate(true)
+, mbJustChecking(false)
+, mbSync(false)
 {
+	gPosSync.SignUp(this);
 	InitLogFile();
 	if (upfLog)
-		fprintf (upfLog, "Construct(1) from Name, this = %p name %s id %d\n", this, (const char*)msName, mUId);
+		fprintf (upfLog, "Construct(1) with name, this = %p pInit %p name %s id %d\n", this, pInit, (const char*)msName, mUId);
 	if (pInit)
 	{
 		miFirst = pInit->miFirst;
@@ -66,6 +72,8 @@ CPosition::CPosition(const char *zName, CPosition *pInit)
 		mbInitialized = pInit->mbInitialized;
 		mbSpecial = pInit->mbSpecial;
 		mbStayInLimits = pInit->mbStayInLimits;
+		if (upfLog)
+			fprintf (upfLog, "Construct(1) pInit (%d %d %d)\n", miLast, miCurrent, miLast);
 	}
 	OnChange();
 }
@@ -86,10 +94,13 @@ CPosition::CPosition(CXMLParseNode *pPositionXml)
 , mpNextPos(NULL)
 , miSavedCurrentForLoop(-1)
 , miSavedCurrent(-1)
-, miDimension(-1)
+, miDimension(0)
 , mbPropagate(true)
+, mbJustChecking(false)
+, mbSync(false)
 {
-    pPositionXml->GetValue("first", miFirst);
+	gPosSync.SignUp(this);
+	pPositionXml->GetValue("first", miFirst);
     pPositionXml->GetValue("current", miCurrent);
     pPositionXml->GetValue("last", miLast);
     pPositionXml->GetValue("step", mStep);
@@ -108,25 +119,34 @@ CPosition::CPosition(CPosition &other)
 , mStep(other.mStep)
 , mbLastChangeHorizontal(other.mbLastChangeHorizontal)
 , mbInitialized(true)
+, mbSpecial(other.mbSpecial)
 , mbStayInLimits(true)
 , mpfLog(NULL)
 , mpNextPos(NULL)
 , miSavedCurrentForLoop(-1)
 , miSavedCurrent(-1)
-, miDimension(-1)
+, miDimension(0)
 , mbPropagate(true)
+, mbJustChecking(false)
+, mbSync(false)
 {
+	gPosSync.SignUp(this);
 	InitLogFile();
 	if (upfLog)
 		fprintf (upfLog, "Construct(3) from Other, this = %p name %s id %d\n", this, (const char*)msName, mUId);
 }
 CPosition::~CPosition(void)
 {
+	gPosSync.Bye(this);
 	if (upfLog)
 	{
 		fprintf (upfLog, "Destruct === this %p name %s\n", this, (const char*)msName);
 		fflush (upfLog);
 	}
+}
+bool CPosition::AllowsSync()
+{
+	return true;
 }
 void CPosition::SetLeafRange(int iFirst, int iLast)
 {
@@ -144,17 +164,35 @@ bool CPosition::TryNext(void)
 
     if (mbStayInLimits && mbLastSeen && (miCurrent >= miLast))
     {
-		PrintLastImage();
-        return false;
+		if (umbCyclicLeafing && !mbJustChecking)
+		{
+			miCurrent = miFirst;
+		}
+		else
+		{
+			PrintLastImage();
+			return false;
+		}
     }
-
-    miCurrent += mStep;
-	if (mbStayInLimits && miCurrent > miLast)
-		miCurrent = miLast;
+	else
+	{
+		miCurrent += mStep;
+		if (miCurrent > miLast)
+		{
+			if (umbCyclicLeafing && !mbJustChecking)
+				miCurrent = miFirst;
+			else if (mbStayInLimits)
+				miCurrent = miLast;
+		}
+	}
+	gPosSync.Syn(this);
+	OnChange();
     return true;
 }
 bool CPosition::Next(void)
 {
+	return TryNext();
+	/*
     mbLastChangeHorizontal = false;
 
     if (mbStayInLimits && mbLastSeen && (miCurrent >= miLast))
@@ -166,12 +204,15 @@ bool CPosition::Next(void)
     miCurrent += mStep;
 	if (mbStayInLimits && miCurrent > miLast)
 		miCurrent = miLast;
-    OnChange();
-    return true;
+	gPosSync.Syn(this);
+	OnChange();
+    return true;*/
 }
 
 bool CPosition::Prev(void)
 {
+	return TryPrev();
+	/*
     mbLastChangeHorizontal = false;
 
     if (mbStayInLimits && mbFirstSeen && miCurrent <= miFirst)
@@ -183,8 +224,9 @@ bool CPosition::Prev(void)
     miCurrent -= mStep;
 	if (mbStayInLimits && miCurrent < miFirst)
 		miCurrent = miFirst;
-    OnChange();
-    return true;
+	gPosSync.Syn(this);
+	OnChange();
+    return true;*/
 }
 bool CPosition::TryPrev(void)
 {
@@ -192,14 +234,30 @@ bool CPosition::TryPrev(void)
 
     if (mbStayInLimits && mbFirstSeen && miCurrent <= miFirst)
     {
-		PrintFirstImage();
-        return false;
+		if (umbCyclicLeafing && !mbJustChecking)
+		{
+			miCurrent = miLast;
+		}
+		else
+		{
+			PrintFirstImage();
+			return false;
+		}
     }
-
-    miCurrent -= mStep;
-	if (mbStayInLimits && miCurrent < miFirst)
-		miCurrent = miFirst;
-    return true;
+	else
+	{
+		miCurrent -= mStep;
+		if (miCurrent < miFirst)
+		{
+			if (umbCyclicLeafing && !mbJustChecking)
+				miCurrent = miLast;
+			else if (mbStayInLimits)
+				miCurrent = miFirst;
+		}
+	}
+	gPosSync.Syn(this);
+	OnChange();
+	return true;
 }
 
 bool CPosition::First(void)
@@ -210,6 +268,7 @@ bool CPosition::First(void)
         return false;
     }
     miCurrent = miFirst;
+	gPosSync.Syn(this);
     OnChange();
     return true;
 }
@@ -222,7 +281,8 @@ bool CPosition::Last(void)
         return false;
     }
     miCurrent = miLast;
-    OnChange();
+	gPosSync.Syn(this);
+	OnChange();
     return true;
 }
 CString CPosition::GetText(void)
@@ -274,6 +334,7 @@ void CPosition::SaveState(class CXMLDump & xmlDump)
 void CPosition::SetFromXml(CXMLParseNode * pPositionXml)
 {
     pPositionXml->GetValue ("current", miCurrent);
+	OnChange();
 }
 bool CPosition::TrySetCurrent(int i)
 {
@@ -301,7 +362,8 @@ bool CPosition::SetCurrent(int i)
 		miLast = i;
 		mbInitialized = true;
 	}
-    OnChange();
+	gPosSync.Syn(this);
+	OnChange();
 	//if (upfLog)
 	//	fprintf (upfLog, "<SetCurrent> %s %d\n", msName, i);
 	return true;
@@ -345,7 +407,7 @@ void CPosition::SetSpecial(void)
 void CPosition::OnChange (void)
 {
 	if (upfLog)
-		fprintf (upfLog, "<OnChange> %s (%d %d %d)\n", (const char*)Name(), miFirst, miCurrent, miLast);
+		fprintf (upfLog, "<OnChange %d> %s (%d %d %d)\n", miUpdate, (const char*)Name(), miFirst, miCurrent, miLast);
 
 	if ((mbLastSeen && (miCurrent > miLast)) || (mbFirstSeen && (miCurrent < miFirst)))
 	{
@@ -377,16 +439,19 @@ void CPosition::OnChange (void)
 	if (!mbFirstSeen && (miCurrent < miFirst))
 		miFirst = miCurrent;
 
-	if (umbBroadcast && miDimension >= 0)
+	if (umbBroadcast && miDimension >= 0 && mbInitialized && !mbJustChecking)
 	{
 		RegisterMessage(miDimension);
-		if (umaPositionMsg[miDimension])
+		if (umaPositionMsg[miDimension] && (umaLastPositionSent[miDimension] != miCurrent))
 		{
+			static int count = 0;
+			count++;
+			umaLastPositionSent[miDimension] = miCurrent;
 			WPARAM wParam = miCurrent;
 			//PostMessage(HWND_BROADCAST, umPositionMsg, wParam, mUId);
 			CMyWindows::PostMessageToClient(umaPositionMsg[miDimension], wParam, mUId);
 			if (upfLog)
-				fprintf (upfLog, "<OnChange> %s(%d) Broadcast %d\n", (const char*)Name(), mUId, (int)wParam);
+				fprintf (upfLog, "<OnChange> %s(%d) Broadcast(%d) %d\n", (const char*)Name(), mUId, count, (int)wParam);
 		}
 	}
 
@@ -417,7 +482,11 @@ void CPosition::SetNFiles(int n)
 	if (miLast >= miFirst + n)
 		miLast = miFirst + n - 1;
 	if (miCurrent > miLast)
+	{
 		miCurrent = miLast;
+		gPosSync.Syn(this);
+	}
+	OnChange();
 }
 int CPosition::GetCurrentRelative(void)
 {
@@ -495,15 +564,18 @@ void CPosition::PrintLastImage(void)
 bool CPosition::StartLoop(void)
 {
 	miSavedCurrentForLoop = miCurrent;
+	mbJustChecking = true;
 	return SetCurrent(miFirst);
 }
 bool CPosition::StartReverseLoop(void)
 {
 	miSavedCurrentForLoop = miCurrent;
+	mbJustChecking = true;
 	return SetCurrent(miLast);
 }
 bool CPosition::EndLoop(void)
 {
+	mbJustChecking = false;
 	return SetCurrent(miSavedCurrentForLoop);
 }
 bool CPosition::LoopNext(int maxLevels)
