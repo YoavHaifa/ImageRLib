@@ -864,6 +864,14 @@ void CImageRIF::SaveState(const char* zfName)
 	WriteSpecialName(zfName);
 	mpPipeWrite->WriteText("save_state");
 }
+void CImageRIF::SetReplaceRoot(const char* zOrigRoot, // The data root when the state was saved
+	const char* zNewRoot) // New data root for loading all data files
+{
+	mpPipeWrite->WriteText(zOrigRoot);
+	mpPipeWrite->WriteText(zNewRoot);
+
+	mpPipeWrite->WriteText("set_replace_root");
+}
 void CImageRIF::LoadStateAndReplace(const char* zfStateName, const char* zfReplaceName)
 {
 	mpPipeWrite->WriteText(zfReplaceName);

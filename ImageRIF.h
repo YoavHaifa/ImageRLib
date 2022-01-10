@@ -146,5 +146,12 @@ public:
 	void SetBroadcastLeftMouseUp();
 
 	void SaveState(const char* zfName);
-	void LoadStateAndReplace(const char* zfStateName, const char* zfReplaceName);
+
+	// Special functions to load saved viewer state - with new data
+	void SetReplaceRoot(const char* zOrigRoot, // The data root when the state was saved
+		const char* zNewRoot); // New data root for loading all data files
+	void LoadStateAndReplace(const char* zfStateName, // name of the saved ImageR state file
+		const char* zfReplaceName); // New data directory to load in the first rectangle
+		
+		
 };
