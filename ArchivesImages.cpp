@@ -34,7 +34,8 @@ CArchivesImages::CArchivesImages(CXMLParseNode *pNode)
 , miSaveCurrent(0)
 {
 	mpCtImages = this;
-	mbCtImage = true;
+	SetCtImage(true);
+
     SetDataType(DATA_TYPE_SHORT);
     if (!GetXmlData(pNode))
 	{
@@ -64,7 +65,7 @@ CArchivesImages::CArchivesImages(const char *zName)
 {
 	OnConstruct();
 	mpCtImages = this;
-	mbCtImage = true;
+	SetCtImage(true);
 
     SetDataType(DATA_TYPE_SHORT);
 	if (mpfLog)

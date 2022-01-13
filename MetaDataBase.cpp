@@ -9,6 +9,8 @@
 #pragma warning( disable : 4355 )
 
 CString CMetaDataBase::umsDefaultWindowName(_T("WindowParams"));
+bool CMetaDataBase::umbAllCt = false;
+bool CMetaDataBase::umbAllNotCt = false;
 
 CMetaDataBase::CMetaDataBase(const char *zName)
 : CDependant(zName)
@@ -34,6 +36,23 @@ CMetaDataBase::CMetaDataBase(const char *zName)
 }
 CMetaDataBase::~CMetaDataBase(void)
 {
+}
+void CMetaDataBase::SetCtImage(bool flag, bool bForce)
+{
+	if (!bForce)
+	{
+		if (umbAllCt)
+		{
+			mbCtImage = true;
+			return;
+		}
+		if (umbAllNotCt)
+		{
+			mbCtImage = false;
+			return;
+		}
+	}
+	mbCtImage = flag;
 }
 void CMetaDataBase::GetRescale(float &oIntercept, float &oSlope)
 {

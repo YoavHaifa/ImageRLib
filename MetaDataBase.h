@@ -12,7 +12,8 @@ public:
     CMetaDataBase(const char *zName);
     virtual ~CMetaDataBase(void);
 
-    bool IsCtImage (void) {return mbCtImage;}
+	bool IsCtImage(void) { return mbCtImage; }
+	void SetCtImage(bool flag, bool bForce = false);
 	int mPageHeaderLength;
 	void SetDataType(EMyImageDataType eDataType);
     EMyImageDataType GetDataType (void) {return mDataType;}
@@ -31,6 +32,8 @@ protected:
     EMyImageDataType mDataType;
 	unsigned int mDataUnitSize;
     bool mbCtImage;
+	static bool umbAllCt;
+	static bool umbAllNotCt;
 
     float mMmPerPixelWidth;
     float mMmPerPixelHeight;

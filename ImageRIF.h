@@ -152,6 +152,9 @@ public:
 		const char* zNewRoot); // New data root for loading all data files
 	void LoadStateAndReplace(const char* zfStateName, // name of the saved ImageR state file
 		const char* zfReplaceName); // New data directory to load in the first rectangle
-		
+	void LoadStateAndReplace2(const char* zfStateName, // name of the saved ImageR state file
+		const char* zfReplaceName1, 
+		const char* zfReplaceName2); // New data directory to load in the first rectangle
+
 		
 };
