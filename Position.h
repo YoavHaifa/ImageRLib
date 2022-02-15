@@ -70,11 +70,12 @@ private:
 	bool mbLastSeen;
 
 	static bool umbBroadcast;
+	static bool umbBroadcastToFile;
 	static void PrintFirstImage(void);
 	static void PrintLastImage(void);
 
 public:
-	static void SetBroadcats(void);
+	static void SetBroadcast(void);
 	static void RegisterMessage(int iDimension);
 	int GetCurrent(void){return miCurrent;}
 	int GetNext(void){return miCurrent + mStep;}

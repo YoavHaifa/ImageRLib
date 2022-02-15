@@ -663,6 +663,11 @@ bool CImageRIF::GetPath(void)
 		myReg.Get("Debug", debug);
 		if (debug)
 			mpfLog = CMyWindows::FOpenLogFile("ImageRIF");
+		if (mpfLog)
+		{
+			for (int iDim = 0; iDim < CPosition::MAX_DIMENSIONS; iDim++)
+				fprintf(mpfLog, "CPosition::umaPositionMsg[%d] = %d\n", iDim, CPosition::umaPositionMsg[iDim]);
+		}
 
 		bool bDebugger = false;
 		myReg.Get("bDebugger", bDebugger);

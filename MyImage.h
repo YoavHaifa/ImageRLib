@@ -352,4 +352,10 @@ public:
 
 	static CString GetDataTypeString(EMyImageDataType type);
 	static CString umsLastSavedImageName;
+
+    void SetCtImage(bool flag)
+    {
+        if (mpHeader)
+            mpHeader->mbCtImage = flag;
+    }
 };

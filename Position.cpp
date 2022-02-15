@@ -13,6 +13,7 @@
 static FILE *upfLog = NULL;
 static bool ubDebugPosition = false;
 bool CPosition::umbBroadcast = true;
+bool CPosition::umbBroadcastToFile = true;
 UINT CPosition::umaPositionMsg[MAX_DIMENSIONS] = {0};
 int CPosition::umaLastPositionSent[MAX_DIMENSIONS] = { -10000 };
 bool CPosition::umbCyclicLeafing = false;
@@ -441,17 +442,30 @@ void CPosition::OnChange (void)
 
 	if (umbBroadcast && miDimension >= 0 && mbInitialized && !mbJustChecking)
 	{
-		RegisterMessage(miDimension);
-		if (umaPositionMsg[miDimension] && (umaLastPositionSent[miDimension] != miCurrent))
+		if (miDimension == 0 && umbBroadcastToFile)
 		{
-			static int count = 0;
-			count++;
-			umaLastPositionSent[miDimension] = miCurrent;
-			WPARAM wParam = miCurrent;
-			//PostMessage(HWND_BROADCAST, umPositionMsg, wParam, mUId);
-			CMyWindows::PostMessageToClient(umaPositionMsg[miDimension], wParam, mUId);
-			if (upfLog)
-				fprintf (upfLog, "<OnChange> %s(%d) Broadcast(%d) %d\n", (const char*)Name(), mUId, count, (int)wParam);
+			if (umaLastPositionSent[miDimension] != miCurrent)
+			{
+				CLogFile fLog("ImageR", "ImagePos");
+				fprintf(fLog.mpf, "%d\n", miCurrent);
+				umaLastPositionSent[miDimension] = miCurrent;
+			}
+		}
+		else
+		{
+			RegisterMessage(miDimension);
+			if (umaPositionMsg[miDimension] && (umaLastPositionSent[miDimension] != miCurrent))
+			{
+				static int count = 0;
+				count++;
+				umaLastPositionSent[miDimension] = miCurrent;
+				WPARAM wParam = miCurrent;
+				//PostMessage(HWND_BROADCAST, umPositionMsg, wParam, mUId);
+				CMyWindows::PostMessageToClient(umaPositionMsg[miDimension], wParam, mUId);
+				if (upfLog)
+					fprintf (upfLog, "<OnChange> %s(%d) Broadcast(%d) msg %d pos %d\n", 
+						(const char*)Name(), mUId, count, umaPositionMsg[miDimension], (int)wParam);
+			}
 		}
 	}
 
@@ -535,7 +549,7 @@ int CPosition::GetMiddle(void)
 	}
 	return (miFirst + miLast) / 2;
 }
-void CPosition::SetBroadcats(void)
+void CPosition::SetBroadcast(void)
 {
 	umbBroadcast = true;
 }

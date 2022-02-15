@@ -31,7 +31,8 @@ public:
     ~CArchivesImages(void);
 
     bool UpdateXmlData(class CXMLParseNode *pNode);
-	bool IsRgb(void){return mCurrentImage.mbIsRgb;}
+    bool IsRgb(void) { return mCurrentImage.mbIsRgb; }
+    CString GetCurrentImageName(void) { return mCurrentImage.msName; }
 
 private:
 	void OnConstruct(void);

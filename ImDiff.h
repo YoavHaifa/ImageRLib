@@ -16,6 +16,6 @@ public:
 	CString msfImage2;
 
     void Print (FILE *pf);
-	void CImDiff::PrintExcel (FILE *pf);
+	void PrintExcel (FILE *pf);
 
 };

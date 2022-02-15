@@ -582,7 +582,8 @@ bool CTImage<T>::DivideFloatVector(float * pVector, int n)
 //------------------------------------------------------------------------------------------------
 //--------- CTValuesImage ------------------------------------------------------------------------
 //------------------------------------------------------------------------------------------------
- 
+
+#ifndef _SKIP_VALUE_IMAGE
 template<typename T>
 CTValuesImage<T>::CTValuesImage(const char *zName, int nLines, int nCols)
 : CTImage<T>(zName, nLines, nCols)
@@ -1117,3 +1118,4 @@ bool CTValuesImage<T>::FindFreePointWithMaxAmplitude(unsigned short *pMap, CPoin
 	return bFound;
 }
 
+#endif // ifndef _SKIP_VALUE_IMAGE

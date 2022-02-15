@@ -373,6 +373,7 @@ protected:
     virtual void Release(void);
 };
 
+#ifndef _SKIP_VALUE_IMAGE
 template <typename T>
 class CTValuesImage : public CTImage<T>
 {
@@ -516,6 +517,8 @@ public:
 		}
 	}
 };
+#endif // ifndef _SKIP_VALUE_IMAGE
+
 template<>
 void AFX_EXT_CLASS CTImage<S_RGB>::GetNearestLine (S_RGB *pWLine, int dataLineLen, class CFloatCoordinates wantedStart);
 
