@@ -11,10 +11,11 @@ public:
 	template<typename T, typename S>
 	void AFX_EXT_CLASS ComputeEdge (T *pEdgeRaster, const T *pImageRaster, S *pSumLines, int nLinesInEnv, int nColsInEnv);
 	bool CheckSize(int nLines, int nCols);
+
+private:
 	int *mpSumLinesInt;
 	float *mpSumLinesFloat;
 
-private:
 	int mnLines;
 	int mnCols;
 	bool mbFloat;
