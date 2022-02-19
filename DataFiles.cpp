@@ -1,6 +1,5 @@
 #include "StdAfx.h"
 #include "DataFiles.h"
-#include "DataFiles.h"
 #include "..\yUtils\MyWindows.h"
 #include "..\yUtils\FileName.h"
 #pragma warning( disable : 4355 )
@@ -10,6 +9,7 @@ CDataFiles::CDataFiles(const char *zfName)
 , mNamePattern(zfName,this)
 , mByteOffset(0)
 , mLength(0)
+, mpRaster(NULL)
 {
 	CString sName(zfName);
 	CMyWindows::GetValueFromString(sName, "_width", mnCols);
@@ -63,6 +63,8 @@ CDataFiles::CDataFiles(const char *zfName)
 }
 CDataFiles::~CDataFiles(void)
 {
+	if (mpRaster)
+		delete mpRaster;
 }
 void * CDataFiles::GetPageData(void)
 {

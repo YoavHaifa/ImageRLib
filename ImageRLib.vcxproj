@@ -290,6 +290,7 @@
     <ClCompile Include="LinesTable.cpp" />
     <ClCompile Include="MetaDataBase.cpp" />
     <ClCompile Include="Mipper.cpp" />
+    <ClCompile Include="MultiPageFile.cpp" />
     <ClCompile Include="MultiPosition.cpp" />
     <ClCompile Include="MyImage.cpp" />
     <ClCompile Include="MyImageDll.cpp" />
@@ -364,6 +365,7 @@
     <ClInclude Include="LinesTable.h" />
     <ClInclude Include="MetaDataBase.h" />
     <ClInclude Include="Mipper.h" />
+    <ClInclude Include="MultiPageFile.h" />
     <ClInclude Include="MultiPosition.h" />
     <ClInclude Include="MyImage.h" />
     <ClInclude Include="ImageRIF.h" />
