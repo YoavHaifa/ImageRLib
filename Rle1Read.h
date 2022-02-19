@@ -9,7 +9,7 @@ public:
                                unsigned short *pDest, unsigned long destLength);
     bool Decode_RGB(const unsigned char *pSource, unsigned long sourceLength, 
                                unsigned short *pDest, unsigned long destLength, 
-							   bool planar = false, unsigned long planeSize = 0);
+							   bool planar = false, unsigned long plainSize = 0);
 	static void SetQuite(void);
 	static void PrintMemory(FILE *pf, const unsigned char *pSource, unsigned long sourceLength, 
 		const char *zText, bool bRgb, int nLines = 8);

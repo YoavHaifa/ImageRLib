@@ -566,12 +566,12 @@ bool CCtImages::CtDecode(const unsigned char *pSource, unsigned long sourceLengt
 							   CMyDicom * pDicom,
 							   FILE *pfLog)
 {
-	int planeSize = nLines * nCols;
+	int plainSize = nLines * nCols;
 	if (pDicom)
 	{
 		int nDeclaredRgbLines = 0;
 		pDicom->GetIntValue(IMAGE_ROWS_GROUP, IMAGE_ROWS_NUM, nDeclaredRgbLines);
-		planeSize = nDeclaredRgbLines * nCols;
+		plainSize = nDeclaredRgbLines * nCols;
 	}
 
     bool bOK = false;

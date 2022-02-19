@@ -287,22 +287,22 @@ void CRle1Read::PrintOnEnd(unsigned short *pDestSave, const char *zText)
 
 bool CRle1Read::Decode_RGB(const unsigned char *pSource, unsigned long sourceLength, 
                                unsigned short *pDest, unsigned long destLength, 
-							   bool planar, unsigned long planeSize)
+							   bool planar, unsigned long plainSize)
 {
     static int ucount = 0;
     ucount++;
-	if (planeSize < 1)
-		planeSize = destLength / 3;
-	unsigned long planeSize3 = planeSize * 3;
+	if (plainSize < 1)
+		plainSize = destLength / 3;
+	unsigned long plainSize3 = plainSize * 3;
 	if (mpfLog)
 	{
 		fprintf(mpfLog,"\n");
 		fprintf(mpfLog,"<CRle1Read::Decode_RGB> %d, pSource %p, len %d\n", ucount, pSource, sourceLength);
 		fprintf(mpfLog,"pDest %p len %d\n", pDest, destLength);
-		fprintf(mpfLog,"planar %s - planeSize %d *3 ==> %d\n", planar ? "Yes" : "No", planeSize, planeSize3);
+		fprintf(mpfLog,"planar %s - plainSize %d *3 ==> %d\n", planar ? "Yes" : "No", plainSize, plainSize3);
 		fprintf(mpfLog,"\n");
-		if (destLength < planeSize3)
-			fprintf(mpfLog,"Warning: destLength < planeSize3\n\n");
+		if (destLength < plainSize3)
+			fprintf(mpfLog,"Warning: destLength < plainSize3\n\n");
 		fflush(mpfLog);
 	}
 
@@ -313,7 +313,7 @@ bool CRle1Read::Decode_RGB(const unsigned char *pSource, unsigned long sourceLen
 
 	PrintOnStart(pSource, sourceLength, "Decode_RGB", true);
 
-	if (sourceLength==planeSize3)
+	if (sourceLength==plainSize3)
 	{
 		if (sourceLength > destLength)
 		{
@@ -321,13 +321,13 @@ bool CRle1Read::Decode_RGB(const unsigned char *pSource, unsigned long sourceLen
 			if (!unErrors++)
 				CMyWindows::MessBox(msName,"Just copy, but output buffer too short");
 			if (mpfLog)
-				fprintf(mpfLog,"ERROR: sourceLength==planeSize3 --> should be Just Copy - but output buffer too small\n");
+				fprintf(mpfLog,"ERROR: sourceLength==plainSize3 --> should be Just Copy - but output buffer too small\n");
 			return false;
 		}
 		memcpy(pDest, pSource, sourceLength);
 		PrintOnEnd(pDestSave,"Copy Same");
 		if (mpfLog)
-			fprintf(mpfLog,"sourceLength==planeSize3 --> Just Copy!\n");
+			fprintf(mpfLog,"sourceLength==plainSize3 --> Just Copy!\n");
 		return true;
 	}
 
@@ -346,10 +346,10 @@ bool CRle1Read::Decode_RGB(const unsigned char *pSource, unsigned long sourceLen
 	int dy = 3;
 	if (planar)
 	{
-		dx = planeSize;
+		dx = plainSize;
 		dy = 1;
 	}
-	//int s = planeSize;
+	//int s = plainSize;
 	// sourceLength may be misleading, because we might have added 1 alignment byte...
 	//while (s>0)
 	while (src < pSourceEnd && !mbBufferOverflowBlocked)
