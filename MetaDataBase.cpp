@@ -9,6 +9,7 @@
 #pragma warning( disable : 4355 )
 
 CString CMetaDataBase::umsDefaultWindowName(_T("WindowParams"));
+bool CMetaDataBase::umbCtIsGlobal = false;
 bool CMetaDataBase::umbAllCt = false;
 bool CMetaDataBase::umbAllNotCt = false;
 
@@ -53,6 +54,55 @@ void CMetaDataBase::SetCtImage(bool flag, bool bForce)
 		}
 	}
 	mbCtImage = flag;
+}
+bool CMetaDataBase::IsCtImage(void)
+{
+	if (IsDiff())
+		return false;
+
+	if (umbCtIsGlobal)
+	{
+		if (umbAllCt)
+			return true;
+		if (umbAllNotCt)
+			return false;
+	}
+	return mbCtImage;
+}
+void CMetaDataBase::ToggleCTGlobal()
+{
+	if (!umbCtIsGlobal)
+	{
+		umbCtIsGlobal = true;
+		if (umbAllCt)
+		{
+			umbAllCt = false;
+			umbAllNotCt = true;
+		}
+		else
+		{
+			umbAllCt = true;
+			umbAllNotCt = false;
+		}
+	}
+	else
+	{
+		if (umbAllCt)
+		{
+			umbAllCt = false;
+			umbAllNotCt = true;
+		}
+		else if (umbAllNotCt)
+		{
+			umbCtIsGlobal = false;
+			umbAllNotCt = false;
+		}
+		else
+		{
+			umbAllCt = true;
+			umbAllNotCt = false;
+		}
+	}
 }
 void CMetaDataBase::GetRescale(float &oIntercept, float &oSlope)
 {
@@ -448,19 +498,27 @@ int CMetaDataBase::GetNDimensions(void)
 }
 float CMetaDataBase::Rescale(float value)
 {
-	return value * mRescaleSlope + mRescaleIntercept;
+	if (IsCtImage())
+		return value * mRescaleSlope + mRescaleIntercept;
+	return value;
 }
 float CMetaDataBase::Unscale(float value)
 {
-	return (value - mRescaleIntercept) / mRescaleSlope;
+	if (IsCtImage())
+		return (value - mRescaleIntercept) / mRescaleSlope;
+	return value;
 }
 float CMetaDataBase::RescaleWidth(float width)
 {
-	return width * mRescaleSlope;
+	if (IsCtImage())
+		return width * mRescaleSlope;
+	return width;
 }
 float CMetaDataBase::UnscaleWidth(float width)
 {
-	return width / mRescaleSlope;
+	if (IsCtImage())
+		return width / mRescaleSlope;
+	return width;
 }
 bool CMetaDataBase::PrepareForDataPrint(void)
 {

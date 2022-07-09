@@ -18,7 +18,7 @@ typedef struct AFX_EXT_CLASS S_RGB
     S_RGB & operator = (int n);
 } S_RGB;
 
-typedef enum {
+typedef enum EMyImageDataType {
   DATA_TYPE_UNDEF,
   DATA_TYPE_SHORT,
   DATA_TYPE_USHORT,

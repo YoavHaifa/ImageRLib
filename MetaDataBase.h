@@ -12,8 +12,10 @@ public:
     CMetaDataBase(const char *zName);
     virtual ~CMetaDataBase(void);
 
-	bool IsCtImage(void) { return mbCtImage; }
+	virtual bool IsDiff() { return false; }
+	bool IsCtImage(void);
 	void SetCtImage(bool flag, bool bForce = false);
+	static void ToggleCTGlobal();
 	int mPageHeaderLength;
 	void SetDataType(EMyImageDataType eDataType);
     EMyImageDataType GetDataType (void) {return mDataType;}
@@ -32,6 +34,7 @@ protected:
     EMyImageDataType mDataType;
 	unsigned int mDataUnitSize;
     bool mbCtImage;
+	static bool umbCtIsGlobal;
 	static bool umbAllCt;
 	static bool umbAllNotCt;
 
