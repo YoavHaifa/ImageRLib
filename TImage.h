@@ -32,8 +32,9 @@ public:
 			return mnRealPixels * sizeof(T);
 		return mnPixels * sizeof(T);
 	}
-    virtual unsigned long GetLineByteSize(void) {return mnCols * sizeof(T);}
-    virtual void * GetDataStart(void){return mpData;}
+	virtual unsigned long GetLineByteSize(void) { return mnCols * sizeof(T); }
+	virtual unsigned long GetColByteSize(void) { return mnLines * sizeof(T); }
+	virtual void * GetDataStart(void){return mpData;}
     virtual void * GetLineDataStart(int iLine){return GetLine(iLine);}
     T * GetData(void)
     {

@@ -128,21 +128,43 @@ public:
     }
     bool DumpImage(int iImage)
     {
-        T *pStart = GetImageStart(iImage);
+        T* pStart = GetImageStart(iImage);
         if (!pStart)
             return false;
-    
+
         CString sPrefix = GetDumpNamePrefix();
-        CString sType (GetTypeString());
+        CString sType(GetTypeString());
         char zName[256];
-        sprintf_s (zName, 256, "%s_i%03d_width%03d_height%03d.%s.TImage", (const char*)sPrefix,
+        sprintf_s(zName, 256, "%s_i%03d_width%03d_height%03d.%s.TImage", (const char*)sPrefix,
             iImage, mnCols, mnLines, (const char*)sType);
-        FILE * pf = MyFOpen (zName, "wb");
+        FILE* pf = MyFOpen(zName, "wb");
         if (pf)
         {
             unsigned long size = mnCols * mnLines * sizeof(T);
-            fwrite (pStart, 1, size, pf);
-            fclose (pf);
+            fwrite(pStart, 1, size, pf);
+            fclose(pf);
+            return true;
+        }
+        return false;
+    }
+    bool DumpVolume(const char *zfName, CString &osDumpName)
+    {
+        T* pStart = GetImageStart(0);
+        if (!pStart)
+            return false;
+
+        //CString sPrefix = GetDumpNamePrefix();
+        CString sType(GetTypeString());
+        char zName[256];
+        sprintf_s(zName, 256, "%s_width%03d_height%03d.%s.TImage", zfName,
+            mnCols, mnLines, (const char*)sType);
+        FILE* pf = MyFOpen(zName, "wb");
+        if (pf)
+        {
+            unsigned long size = mnCols * mnLines * mnPages * sizeof(T);
+            fwrite(pStart, 1, size, pf);
+            fclose(pf);
+            osDumpName = zName;
             return true;
         }
         return false;

@@ -72,6 +72,7 @@ public:
     virtual unsigned long GetByteSize(void) = 0;
     virtual unsigned long GetRealByteSize(void) = 0;
     virtual unsigned long GetLineByteSize(void) = 0;
+    virtual unsigned long GetColByteSize(void) = 0;
     virtual void * GetDataStart(void) = 0;
     virtual void * GetLineDataStart(int iLine) = 0;
 	bool CopyRasterFrom(const void *pData);
