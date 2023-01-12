@@ -126,15 +126,15 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
-      <OutputFile>$(OutDir)MyImageDll.dll</OutputFile>
+      <OutputFile>$(OutDir)ImageRLib.dll</OutputFile>
       <ManifestFile>$(TargetDir)\$(TargetFileName).manifest</ManifestFile>
-      <ModuleDefinitionFile>.\MyImageDll.def</ModuleDefinitionFile>
+      <ModuleDefinitionFile>.\ImageRLib.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <DataExecutionPrevention>
       </DataExecutionPrevention>
-      <ImportLibrary>$(OutDir)MyImageDll.lib</ImportLibrary>
+      <ImportLibrary>$(OutDir)ImageRLib.lib</ImportLibrary>
       <TargetMachine>MachineX86</TargetMachine>
       <AdditionalDependencies>MyUtils.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>..\yUtils\$(Configuration)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -171,7 +171,7 @@
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <ImportLibrary>$(OutDir)ImageRLib.lib</ImportLibrary>
-      <AdditionalDependencies>yUtils.lib</AdditionalDependencies>
+      <AdditionalDependencies>yUtils.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>..\yUtils\$(Platform)\$(Configuration)\</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
@@ -194,9 +194,9 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
-      <OutputFile>$(OutDir)MyImageDll.dll</OutputFile>
+      <OutputFile>$(OutDir)ImageRLib.dll</OutputFile>
       <ManifestFile>$(IntDir)$(TargetFileName).manifest</ManifestFile>
-      <ModuleDefinitionFile>.\MyImageDll.def</ModuleDefinitionFile>
+      <ModuleDefinitionFile>.\ImageRLib.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences>true</OptimizeReferences>
@@ -204,7 +204,7 @@
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <DataExecutionPrevention>
       </DataExecutionPrevention>
-      <ImportLibrary>$(OutDir)MyImageDll.lib</ImportLibrary>
+      <ImportLibrary>$(OutDir)ImageRLib.lib</ImportLibrary>
       <TargetMachine>MachineX86</TargetMachine>
       <AdditionalLibraryDirectories>..\MyUtils\$(Configuration)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>MyUtils.lib;%(AdditionalDependencies)</AdditionalDependencies>
@@ -293,7 +293,7 @@
     <ClCompile Include="MultiPageFile.cpp" />
     <ClCompile Include="MultiPosition.cpp" />
     <ClCompile Include="MyImage.cpp" />
-    <ClCompile Include="MyImageDll.cpp" />
+    <ClCompile Include="ImageRLib.cpp" />
     <ClCompile Include="ImageRIF.cpp" />
     <ClCompile Include="ImageRIFBase.cpp" />
     <ClCompile Include="NamedObject.cpp" />
@@ -329,8 +329,8 @@
     <ClCompile Include="ZoomPanParams.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="MyImageDll.def" />
-    <None Include="res\MyImageDll.rc2" />
+    <None Include="ImageRLib.def" />
+    <None Include="res\ImageRLib.rc2" />
     <None Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -398,14 +398,14 @@
     <ClInclude Include="ZoomPanParams.h" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="MyImageDll.rc" />
+    <ResourceCompile Include="ImageRLib.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties RESOURCE_FILE="MyImageDll.rc" />
+      <UserProperties RESOURCE_FILE="ImageRLib.rc" />
     </VisualStudio>
   </ProjectExtensions>
 </Project>
