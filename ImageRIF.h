@@ -1,3 +1,19 @@
+//-------------------------------------------------------------
+// ImageRIF.h
+// ==========
+// ImageR InterFace - for client applications that use ImageR
+// 
+// ImageR will be loaded according to the following order:
+// 1) If under the application dir there is "ImageRBin\ImageR.exe"
+// 2) If under the application dir there is "ImageR\ImageR.exe"
+// 3) If under the application dir there is "ImageRDebug\ImageR.exe"
+// 4) If in the application XML there is a value for "ImageR"
+//		And it points to some file - this file will be loaded
+// 5) If in the application registry there is a value for "ImageR"
+//		And it points to some file - this file will be loaded
+// 6) Finally, "c:\Program Files\ImageR\ImageR.exe"
+//-------------------------------------------------------------
+
 #pragma once
 
 #include "afxtempl.h"
