@@ -13,7 +13,7 @@
 static FILE *upfLog = NULL;
 static bool ubDebugPosition = false;
 bool CPosition::umbBroadcast = true;
-bool CPosition::umbBroadcastToFile = true;
+bool CPosition::umbBroadcastToFile = false;
 UINT CPosition::umaPositionMsg[MAX_DIMENSIONS] = {0};
 int CPosition::umaLastPositionSent[MAX_DIMENSIONS] = { -10000 };
 bool CPosition::umbCyclicLeafing = false;
@@ -552,6 +552,12 @@ int CPosition::GetMiddle(void)
 void CPosition::SetBroadcast(void)
 {
 	umbBroadcast = true;
+	umbBroadcastToFile = false;
+}
+void CPosition::SetBroadcastToFile(void)
+{
+	umbBroadcast = true;
+	umbBroadcastToFile = true;
 }
 void CPosition::RegisterMessage(int iDimension)
 {

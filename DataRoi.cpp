@@ -172,6 +172,7 @@ void CDataRoi::InitEllipseXY(CDataCoordinates center, float radiusDataX, float r
     mapDataPoints[2]->Set(center.fx+radiusDataX, center.fy);
     mapDataPoints[3]->Set(center.fx, center.fy+radiusDataY);
     mapDataPoints[4]->Set(center.fx, center.fy);
+    miTextPoint = 1;
     mbEllipse = true;
 }
 void CDataRoi::InitEllipse(CDataCoordinates center, float radiusDataPixels)

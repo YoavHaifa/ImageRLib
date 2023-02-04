@@ -345,9 +345,13 @@ bool CImageRIF::SetViewerSaveMode(void)
 	
 	return true;
 }
-void CImageRIF::SetViewerBroadPos(void)
+void CImageRIF::SetViewerBroadPos()
 {
     mpPipeWrite->WriteText("broadcast_position");
+}
+void CImageRIF::SetViewerBroadPosToFile()
+{
+	mpPipeWrite->WriteText("broadcast_position_to_file");
 }
 void CImageRIF::AddMip(void)
 {

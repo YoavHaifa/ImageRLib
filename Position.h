@@ -76,6 +76,7 @@ private:
 
 public:
 	static void SetBroadcast(void);
+	static void SetBroadcastToFile(void);
 	static void RegisterMessage(int iDimension);
 	int GetCurrent(void){return miCurrent;}
 	int GetNext(void){return miCurrent + mStep;}

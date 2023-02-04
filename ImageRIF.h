@@ -86,8 +86,9 @@ public:
     void SetCirs(const char *zNamePrefix);
 
     bool SetViewerSaveMode(void);
-    void SetViewerBroadPos(void);
-    void AddMip(void);
+	void SetViewerBroadPos();
+	void SetViewerBroadPosToFile();
+	void AddMip(void);
     void UpdateObject(int id);
     virtual void AddDiff(void);
     void RemoveGraphics(const char * zName);
@@ -99,7 +100,9 @@ public:
     virtual void SetPosition2d(const char * sDataName, int iDir, int iImage);
     virtual void SetDisplayCenter(const char * zDataName, class CFloatCoordinates &dataCenterCoo);
     virtual void SetAutoWindow(const char * zDataName, class CFloatCoordinates &dataCenterCoo);
-    virtual void SetNewWindow(const char * zDataNameOrIndex); // Causes the specific data to use special window 
+
+    virtual void SetNewWindow(const char * zDataNameOrIndex); 
+		// SetNewWindow - Causes the specific data to use special window 
 		// Can accept index instead of name, using "1" for the first display rectangle.
 
 	void Freeze(void);
