@@ -96,6 +96,7 @@ CGraphicElement::CGraphicElement(CPosition *pPosition, const char *zName, COLORR
 , mbContour(false)
 , miUpdateSaved(0)
 , mListId(0)
+, mbFreezed(false)
 {
 	if (CMyWindows::ApplicationNameDefined())
 	{
@@ -152,6 +153,7 @@ CGraphicElement::CGraphicElement(class CMyImage *pImage, CXMLParseNode *pGEXml)
 , mbContour(false)
 , miUpdateSaved(0)
 , mListId(0)
+, mbFreezed(false)
 {
 	if (pGEXml->msName != "Graphic")
 	{
@@ -172,8 +174,9 @@ CGraphicElement::CGraphicElement(class CMyImage *pImage, CXMLParseNode *pGEXml)
     pGEXml->GetValue("connect_points", mbConnectPoints);
     pGEXml->GetValue("connect_points_pairs", mbConnectPointsPairs);
     pGEXml->GetValue("connect_ends", mbConnectLastAndFirst);
-    pGEXml->GetValue("display_points", mbDisplayInactivePoints);
-    pGEXml->GetValue("delete_on_data_eclipse", mbDeleteOnDataEclipse);
+	pGEXml->GetValue("display_points", mbDisplayInactivePoints);
+	pGEXml->GetValue("freezed", mbFreezed);
+	pGEXml->GetValue("delete_on_data_eclipse", mbDeleteOnDataEclipse);
 	pGEXml->GetValue("save_to_xml", mbSaveToXml);
 	pGEXml->GetValue("report_client_on_activation", mbReportClientOnActivation);
 	pGEXml->GetValue("b_selectable", mbSelectable);
@@ -242,6 +245,7 @@ CGraphicElement::CGraphicElement(CGraphicElement &other)
 , mbContour(false)
 , miUpdateSaved(0)
 , mListId(0)
+, mbFreezed(false)
 {
     POSITION pos = other.mDataPoints.GetHeadPosition();
     while (pos)
@@ -312,9 +316,11 @@ void CGraphicElement::SaveState(CXMLDump & xmlDump)
         xmlDump.Write("display_in_selected_position", mbDisplayInSelectedPosition);
     if (mbConnectLastAndFirst)
         xmlDump.Write("connect_ends", mbConnectLastAndFirst);
-    if (mbDisplayInactivePoints)
-        xmlDump.Write("display_points", mbDisplayInactivePoints);
-    xmlDump.Write("delete_on_data_eclipse", mbDeleteOnDataEclipse);
+	if (mbDisplayInactivePoints)
+		xmlDump.Write("display_points", mbDisplayInactivePoints);
+	if (mbFreezed)
+		xmlDump.Write("freezed", mbFreezed);
+	xmlDump.Write("delete_on_data_eclipse", mbDeleteOnDataEclipse);
 	if (mbDisableDrag)
         xmlDump.Write("b_disable_drag", mbDisableDrag);
 	if (mbDisplayStatisticsAsText)
@@ -755,6 +761,10 @@ void CGraphicElement::VerifySize(int n)
 void CGraphicElement::ToggleDisplayStatistics(void)
 {
 	mbDisplayStatisticsAsText = !mbDisplayStatisticsAsText;
+}
+void CGraphicElement::ToggleFreezed()
+{
+	mbFreezed = !mbFreezed;
 }
 CString CGraphicElement::GetIdString(void)
 {

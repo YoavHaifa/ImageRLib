@@ -86,6 +86,7 @@ protected:
 	static const int GRAPHIC_CONTEXT_MENU = 4;
 	CNamedObject *mpUpdateAgent;
 	bool mbDisplayStatisticsAsText;
+	bool mbFreezed;
 	static bool umbDisplayStatisticsDefault;
 	class CMetaDataBase *mpOriginalData;
 	unsigned long miUpdateSaved;
@@ -198,7 +199,8 @@ public:
 	void AddPoint(float x, float y);
 	void VerifySize(int n);
 	virtual bool FixCenter(void){return false;}
-	virtual void ToggleDisplayStatistics(void);
+	virtual void ToggleDisplayStatistics();
+	void ToggleFreezed();
 	static void ReadRegistry(class CMyRegistry &myReg);
 	virtual void OnPointsUpdated(class CGraphicElementOnDR * /*pGeOnDr*/){};
 	bool SaveToFile(void);
