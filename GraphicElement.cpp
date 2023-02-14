@@ -56,6 +56,7 @@ CGraphicElement::CGraphicElement(CPosition *pPosition, const char *zName, COLORR
 : CDependant (zName ? zName : "GE")
 , mpDataPosition(pPosition)
 , mGraphicId(++umGraphicId)
+, mGraphicIdClient(mGraphicId)
 , mColor (color)
 , mnSeenPoints(0)
 , mbDisplayNonActiveCursors(false)
@@ -115,6 +116,7 @@ CGraphicElement::CGraphicElement(class CMyImage *pImage, CXMLParseNode *pGEXml)
 : CDependant (pGEXml)
 , mColor (umDefaultColor)
 , mGraphicId(++umGraphicId)
+, mGraphicIdClient(mGraphicId)
 , mpDataPosition(NULL)
 , mbActive(false)
 , mbValid(true)
@@ -207,6 +209,7 @@ CGraphicElement::CGraphicElement(CGraphicElement &other)
 : CDependant (other.msName)
 , mColor (other.mColor)
 , mGraphicId(++umGraphicId)
+, mGraphicIdClient(mGraphicId)
 , mpDataPosition(other.mpDataPosition)
 , mbActive(false)
 , mbValid(true)
@@ -292,8 +295,9 @@ void CGraphicElement::SaveState(CXMLDump & xmlDump)
     if (mDumpCount)
         return;
 
-    xmlDump.Write("graphic_id", mGraphicId);
-    if (!mbValid)
+	xmlDump.Write("graphic_id", mGraphicId);
+	xmlDump.Write("graphic_id_client", mGraphicIdClient);
+	if (!mbValid)
         xmlDump.Write("valid", mbValid);
     if (mbLockedToPosition)
 	{
@@ -402,6 +406,7 @@ bool CGraphicElement::InitFromXml(CMyImage *pImage, CXMLParseNode *pGraphXml)
 	}
     else
         mbLockedToPosition = false;
+	pGraphXml->GetValue("graphic_id_client", mGraphicIdClient);
 
     CXMLParseNode *pAllXml = pGraphXml->GetDFS("display_on_all");
     if (pAllXml)
@@ -613,6 +618,15 @@ void CGraphicElement::SaveAllOnChange (void)
 		umToSaveList.RemoveHead();
 	}
 }
+void CGraphicElement::SaveToDir(const char* zDir)
+{
+	CString sfName(zDir);
+	sfName += "\\";
+	sfName += msName;
+
+	CXMLDump xmlDump(sfName, "GraphicElement");
+	SaveState(xmlDump);
+}
 void CGraphicElement::SaveOnChange (void)
 {
 	if (miUpdate <= miUpdateSaved)
@@ -629,8 +643,9 @@ void CGraphicElement::SaveOnChange (void)
 			SaveState(xmlDump);
 		}
 		WPARAM wParam = miNextSaveFile++;
+		LPARAM lParam = mGraphicIdClient;
 		//PostMessage(HWND_BROADCAST, mOnSaveMsg, wParam, NULL);
-		CMyWindows::PostMessageToClient(mOnSaveMsg, wParam, NULL);
+		CMyWindows::PostMessageToClient(mOnSaveMsg, wParam, lParam);
 
 		if (miNextSaveFile >= mnSaveFiles)
 			miNextSaveFile = 0;

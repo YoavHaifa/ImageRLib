@@ -464,23 +464,23 @@ void CImageRIF::WriteNumber(float value)
     sprintf_s (zBuf, 128, "::%f", value);
     mpPipeWrite->WriteText(zBuf);
 }
-bool CImageRIF::GetGraphicMessage(UINT message, WPARAM wParam, bool &obChange, CGraphicElement **ppGE)
+bool CImageRIF::GetGraphicMessage(UINT message, WPARAM wParam, LPARAM lParam, bool &obChange, CGraphicElement **ppGE)
 {
 	POSITION pos = mGraphics.GetHeadPosition();
 	while (pos)
 	{
 		CGraphicElement *pGE = mGraphics.GetNext(pos);
-		if (pGE->WaitsMsg(message))
+		if (pGE->WaitsMsg(message, lParam))
 		{
 			CString sName(pGE->GetSaveName((int)wParam));
 			sName += ".GraphicElement.xml";
 			if (CFileName::Exist(sName))
 			{
-				CLogFile log("GetGraphicMessage_ParseXML");
-				if (log)
-				{
-					fprintf(log.mpf,"Name: %s\n", (const char*)sName);
-				}
+				//CLogFile log("GetGraphicMessage_ParseXML");
+				//if (log)
+				//{
+				//	fprintf(log.mpf,"Name: %s\n", (const char*)sName);
+				//}
 				CXMLParse xmlParse (sName);
 				CXMLParseNode *pRoot = xmlParse.GetRoot();
 				if (pRoot)
@@ -565,13 +565,13 @@ bool CImageRIF::GetPositionMessage(UINT message, WPARAM wParam, LPARAM /*lParam*
 	}
     return true;
 }
-bool CImageRIF::LogGraphicMessage(FILE *pf, UINT message)
+bool CImageRIF::LogGraphicMessage(FILE *pf, UINT message, LPARAM lParam)
 {
 	POSITION pos = mGraphics.GetHeadPosition();
 	while (pos)
 	{
 		CGraphicElement *pGE = mGraphics.GetNext(pos);
-		if (pGE->WaitsMsg(message))
+		if (pGE->WaitsMsg(message, lParam))
 		{
 			fprintf (pf, "  Save Done to %s", (const char*)pGE->Name());
 			return true;
@@ -595,7 +595,7 @@ bool CImageRIF::LogMessage(FILE *pf, UINT message, WPARAM wParam, LPARAM lParam)
 		fprintf (pf, "  mImageRWindowMsg");
 	else if (message == mImageRKeyboardMsg)
 		fprintf (pf, "  mImageRKeyboardMsg");
-	else if (!LogGraphicMessage(pf, message))
+	else if (!LogGraphicMessage(pf, message, lParam))
 		return false;
 
 	if (wParam)

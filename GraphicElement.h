@@ -74,6 +74,7 @@ protected:
     UINT mOnActiveMsg;
 	static unsigned int umGraphicId;
 	unsigned int mGraphicId;
+	unsigned int mGraphicIdClient; // Set by the client to synchronize with ImageR
 	virtual unsigned int GetPrintId(void){return mGraphicId;}
 
 	CString msText;
@@ -103,13 +104,14 @@ public:
 	void SetTextPoint(int i){miTextPoint = i;}
 	CString GetText(void){return msText;}
 	void SetText(const char *zText){msText = zText;}
-	bool WaitsMsg(UINT msg){return msg == mOnSaveMsg;}
+	bool WaitsMsg(UINT msg, LONG_PTR lParam){return msg == mOnSaveMsg && lParam == mGraphicIdClient;}
 	bool WaitsActiveMsg(UINT msg){return msg == mOnActiveMsg;}
 	bool RegisterSaveMsg(void);
 	bool RegisterActiveMsg(void);
     virtual void OnChange (void);
-    void SaveOnChange (void);
-    static void SaveAllOnChange (void);
+	void SaveOnChange(void);
+	void SaveToDir(const char *zDir);
+	static void SaveAllOnChange (void);
 	void SetSaveToXml(bool flag){mbSaveToXml = flag;}
 	bool GetSaveToXml(void){return mbSaveToXml;}
 	void SetDataName(const char *zName){msDataName = zName;}
@@ -201,6 +203,7 @@ public:
 	virtual bool FixCenter(void){return false;}
 	virtual void ToggleDisplayStatistics();
 	void ToggleFreezed();
+	void SetFreezed(bool flag) { mbFreezed = flag; }
 	static void ReadRegistry(class CMyRegistry &myReg);
 	virtual void OnPointsUpdated(class CGraphicElementOnDR * /*pGeOnDr*/){};
 	bool SaveToFile(void);

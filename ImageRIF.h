@@ -118,8 +118,8 @@ public:
     void SetFrame(const char * zDataName);
 
 	bool LogMessage(FILE *pf, UINT message, WPARAM wParam, LPARAM lParam);
-	bool LogGraphicMessage(FILE *pf, UINT message);
-	bool GetGraphicMessage(UINT message, WPARAM wParam, bool &obChange, CGraphicElement **ppGE = NULL);
+	bool LogGraphicMessage(FILE *pf, UINT message, LPARAM lParam);
+	bool GetGraphicMessage(UINT message, WPARAM wParam, LPARAM lParam, bool &obChange, CGraphicElement **ppGE = NULL);
 	bool GetGraphicActiveMessage(UINT message, CGraphicElement **ppGE);
 	bool GetPositionMessage(UINT message, WPARAM wParam, LPARAM lParam, bool &obChange);
 	void Hide(void);
