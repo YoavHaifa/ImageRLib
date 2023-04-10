@@ -27,6 +27,7 @@ class AFX_EXT_CLASS CMultiDataF : public CMetaDataBase
 {
 public:
     CMultiDataF(const char* zfName);
+    CMultiDataF(CMultiDataF& other, const char* zExtName);
     ~CMultiDataF();
 
     virtual void* GetPageData(void);
@@ -35,8 +36,12 @@ public:
     bool SetCurrent(int i);
     float* GetImageData(int iImage);
     void LogImage(CLogFile& fLog, int iImage);
+    void Zero();
+    bool SaveToFile(const char* zDir = NULL);
 
 private:
+    bool LoadFile();
+
     __int64 mFileLength;
 
     int miFirst;
@@ -47,7 +52,5 @@ private:
     bool mbInputIsFloat;
     int mInputPageLenBytes;
     CTVolume<float>* mpVolume;
-public:
-    bool LoadFile();
 };
 

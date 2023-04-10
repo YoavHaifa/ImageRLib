@@ -54,6 +54,25 @@ CMultiDataF::CMultiDataF(const char* zfName)
 
 	LoadFile();
 }
+CMultiDataF::CMultiDataF(CMultiDataF& other, const char *zExtName)
+	: CMetaDataBase(other.msName + zExtName)
+	, mpVolume(NULL)
+	, miFirst(other.miFirst)
+	, miCurrent(other.miCurrent)
+	, mnPages(other.mnPages)
+	, mnPixelsInPage(other.mnPixelsInPage)
+	, mInputPageLenBytes(other.mInputPageLenBytes)
+	, mPageLenBytes(other.mPageLenBytes)
+	, mbInputIsFloat(other.mbInputIsFloat)
+{
+	mFileLength = other.mFileLength;
+	mnLinesInPage = other.mnLinesInPage;
+	mnCols = other.mnCols;
+
+	mpVolume = new CTVolume<float>(msName);
+	mpVolume->SetVolumeSize(mnLinesInPage, mnCols, 0, mnPages - 1);
+	mpVolume->Zero();
+}
 CMultiDataF::~CMultiDataF()
 {
 	if (mpVolume)
@@ -149,4 +168,23 @@ void CMultiDataF::LogImage(CLogFile& fLog, int iImage)
 	}
 	float average = sum / mnPixelsInPage;
 	fLog.Printf("Average %f, Range [%f - %f]", average, minValue, maxValue);
+}
+void CMultiDataF::Zero()
+{
+	if (mpVolume)
+		mpVolume->Zero();
+}
+bool CMultiDataF::SaveToFile(const char* zDir)
+{
+	if (!mpVolume)
+		return false;
+
+	CString sfName;
+	if (zDir)
+	{
+		sfName += zDir;
+		sfName += "\\";
+	}
+	sfName += mpVolume->Name();
+	return mpVolume->Dump(sfName);
 }
