@@ -1027,12 +1027,31 @@ bool CTValuesImage<T>::Subtract(CMyImage *pImage)
 template<typename T>
 void CTValuesImage<T>::Clip(int minValue, int maxValue)
 {
-    if (!mpData)
+	if (!mpData)
 		return;
 	int count = mnPixels;
 	T minT = (T)minValue;
 	T maxT = (T)maxValue;
-	T *pPixels = mpData;
+	T* pPixels = mpData;
+	while (count--)
+	{
+		T value = *pPixels;
+		if (value < minT)
+			*pPixels = minT;
+		if (value > maxT)
+			*pPixels = maxT;
+		pPixels++;
+	}
+}
+template<typename T>
+void CTValuesImage<T>::Clip(float minValue, float maxValue)
+{
+	if (!mpData)
+		return;
+	int count = mnPixels;
+	T minT = (T)minValue;
+	T maxT = (T)maxValue;
+	T* pPixels = mpData;
 	while (count--)
 	{
 		T value = *pPixels;

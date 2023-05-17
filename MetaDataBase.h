@@ -24,7 +24,7 @@ public:
 	void GetRescale(float &oIntercept, float &oSlope);
 
 	// Dicom Scaling is generere
-	float mRescaleIntercept;
+	float mRescaleIntercept; // CT Bias (or Bias anyway)
 	float mRescaleSlope;
 
 protected:
@@ -33,10 +33,13 @@ protected:
     int mnLastColsToIgnore;
     EMyImageDataType mDataType;
 	unsigned int mDataUnitSize;
-    bool mbCtImage;
 	static bool umbCtIsGlobal;
 	static bool umbAllCt;
 	static bool umbAllNotCt;
+
+	// Control Bias
+	bool mbCtImage;
+	bool mbBiasSet;
 
     float mMmPerPixelWidth;
     float mMmPerPixelHeight;
@@ -98,7 +101,8 @@ public:
     virtual CString GetWindowName(void);
 	static CString umsDefaultWindowName;
 	virtual bool OnLButtonUp(class CGraphicElement *){return false;}
-	virtual bool GetCTBias(int &bias);
+	virtual float GetBias();
+	void SetBias(float bias);
 	virtual class CRingLevelInfo *GetRli(void){return NULL;}
 	//void DumpAllDicom(bool bUncompressDicom, const char *zUserName, CString *psoFirst = NULL);
 	void DumpAllDicom(const char *zUserName, CString *psoFirst = NULL);

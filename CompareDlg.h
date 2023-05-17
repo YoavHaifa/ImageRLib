@@ -1,7 +1,7 @@
 #pragma once
 // CompareDlg.h : header file
 //
-#include "..\yUtils\MyDialog.h"
+#include "..\yUtils\MyDialogEx.h"
 #include "MyImage.h"
 #include "resource.h"
 #include "DataRoi.h"
@@ -9,7 +9,7 @@
 /////////////////////////////////////////////////////////////////////////////
 // CCompareDlg dialog
 
-class AFX_EXT_CLASS CCompareDlg : public CMyDialog
+class AFX_EXT_CLASS CCompareDlg : public CMyDialogEx
 {
 // Construction
 public:

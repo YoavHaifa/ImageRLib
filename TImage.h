@@ -396,6 +396,7 @@ public:
     virtual bool Divide(CMyImage *pImage);
     virtual bool Subtract(CMyImage *pImage);
 	virtual void Clip(int minValue, int maxValue);
+	virtual void Clip(float minValue, float maxValue);
 	virtual void MaskRadius(float *pRadiusRaster, float radius);
 	bool FindPointWithMaxAmplitude(CPoint &oPoint);
 	bool FindFreePointWithMaxAmplitude(unsigned short *pMap, CPoint &oPoint);

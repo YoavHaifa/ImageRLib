@@ -74,7 +74,7 @@ CCompareManager::CCompareManager(CMetaDataBase &first, CMetaDataBase &second,
     mpAbsDiffImage = mFirst.CreateValuesPage("AbsDiff");
     mpDiffImage = (CTValuesImage<int> *)mFirst.CreateValuesPage("CompDiff", DATA_TYPE_INT);
 
-	mFirst.GetCTBias(mBias);
+	mBias = mFirst.GetBias();
 	
     mpRange = mFirst.CreateValuesPage("Range");
     mpSmoothRange = mFirst.CreateValuesPage("SmRange");
@@ -272,14 +272,14 @@ void CCompareManager::CompareSets(void)
 	else
 		pProgress = new CMyProgress((short)mpPosition->miFirst, (short)mpPosition->miLast);
 
-	int rangeMin = mRangeMin;
-	int rangeMax = mRangeMax;
+	float rangeMin = mRangeMin;
+	float rangeMax = mRangeMax;
 	if (mbUseCTBias)
 	{
 		if (mFirst.IsRescaleDefined())
 		{
-			rangeMin = (int)mFirst.Unscale((float)mRangeMin);
-			rangeMax = (int)mFirst.Unscale((float)mRangeMax);
+			rangeMin = mFirst.Unscale(mRangeMin);
+			rangeMax = mFirst.Unscale(mRangeMax);
 		}
 		else
 		{
@@ -287,12 +287,6 @@ void CCompareManager::CompareSets(void)
 			rangeMax -= mBias;
 		}
 	}
-	//int bias = 0;
-	//if (mFirst.GetBias(bias))
-	//{
-	//	rangeMin -= bias;
-	//	rangeMax -= bias;
-	//}
 			
 	for (int iDiff = mFirst.StartLoopI(); iDiff >= 0; iDiff = mFirst.LoopNext())
     {
@@ -352,7 +346,7 @@ void CCompareManager::CompareSets(void)
 				mpFirstImage->Clip(rangeMin,rangeMax);
 				mpSecondImage->Clip(rangeMin,rangeMax);
 				if (mpfLog)
-					fprintf (mpfLog, "Range %d - %d\n", rangeMin,rangeMax);
+					fprintf (mpfLog, "Range %f - %f\n", rangeMin,rangeMax);
 			}
 
 			if (mbUseRadius && mpRadiusImage)

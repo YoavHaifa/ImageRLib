@@ -23,7 +23,7 @@ static char THIS_FILE[] = __FILE__;
 
 CCompareDlg::CCompareDlg(CWnd* pParent, class CCompareManagerBase *pCompare, 
                          CImageRIFBase *pViewerIFBase, const char *zDataName)
-	: CMyDialog(CCompareDlg::IDD, pParent)
+	: CMyDialogEx(CCompareDlg::IDD, pParent)
     , mpCompare(pCompare)
     , mpCurScorer(NULL)
     , mpScoreData(NULL)

@@ -48,9 +48,9 @@ public:
 	float mRadius;
 	bool mbUseRange;
 	bool mbUseCTBias;
-	int mRangeMin;
-	int mRangeMax;
-	int mBias;
+	float mRangeMin;
+	float mRangeMax;
+	float mBias;
 	static int umDebug;
 	static void ReleaseStaticBuffers(void);
 	bool mbOnlyCheckEquality;

@@ -111,8 +111,9 @@ public:
 	virtual float InitRebm(class CDataCoordinates & dataCoo, class CRebm &rebm);
 	virtual bool ExpandRebm(class CRebm &myRebm, CList<class CRun*,class CRun*> *pRuns, float thresholdFloat);
 	virtual void FindEdgeNear(class CDataCoordinates & /*coo*/, FILE *){}
-	virtual void Clip(int /*minValue*/, int /*maxValue*/){}
-	virtual void MaskRadius(float * /*pRadiusRaster*/, float /*radius*/){}
+    virtual void Clip(int /*minValue*/, int /*maxValue*/) {}
+    virtual void Clip(float /*minValue*/, float /*maxValue*/) {}
+    virtual void MaskRadius(float * /*pRadiusRaster*/, float /*radius*/){}
 	virtual bool IsShared(void){return false;}
 
     void Format(char *zBuf, int bufLen, unsigned int value);

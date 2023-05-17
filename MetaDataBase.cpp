@@ -23,6 +23,7 @@ CMetaDataBase::CMetaDataBase(const char *zName)
 , mnLastColsToIgnore(0)
 , mPageHeaderLength(0)
 , mbCtImage(false)
+, mbBiasSet(false)
 , mMmPerPixelWidth(1.0f)
 , mMmPerPixelHeight(1.0f)
 , mVerticalZoomFactor(1.0f)
@@ -40,20 +41,14 @@ CMetaDataBase::~CMetaDataBase(void)
 }
 void CMetaDataBase::SetCtImage(bool flag, bool bForce)
 {
-	if (!bForce)
-	{
-		if (umbAllCt)
-		{
-			mbCtImage = true;
-			return;
-		}
-		if (umbAllNotCt)
-		{
-			mbCtImage = false;
-			return;
-		}
-	}
-	mbCtImage = flag;
+	if (bForce)
+		mbCtImage = flag;
+	else if (umbAllCt)
+		mbCtImage = true;
+	else if (umbAllNotCt)
+		mbCtImage = false;
+	else
+		mbCtImage = flag;
 }
 bool CMetaDataBase::IsCtImage(void)
 {
@@ -250,17 +245,24 @@ CMyDicom * CMetaDataBase::GetDicomByIndex(int /*iImage*/)
 {
     return NULL;
 }
-bool CMetaDataBase::GetCTBias(int &bias)
+float CMetaDataBase::GetBias()
 {
-	//if (!mbCtImage)
-	//	return false;
+	if (mbBiasSet)
+		return mRescaleIntercept;
 
 	CMyDicom *pDicom = GetDicom();
 	if (pDicom)
-		bias = (int)pDicom->GetCtBias();
-	else
-		bias = (int)CMyDicom::GetDefaultCtBias();
-	return true;
+		return pDicom->GetDicomCtBias();
+
+	if (mbCtImage)
+		return CMyDicom::GetDefaultCtBias();
+
+	return 0;
+}
+void CMetaDataBase::SetBias(float bias)
+{
+	mRescaleIntercept = bias;
+	mbBiasSet = true;
 }
 float CMetaDataBase::GetWidthMM(void)
 {
