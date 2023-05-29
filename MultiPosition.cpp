@@ -239,15 +239,25 @@ bool CMultiPosition::HasPosition(void)
 {
 	return !mPositionsList.IsEmpty();
 }
-int CMultiPosition::StartLoopI(void)
+bool CMultiPosition::Verify(const char* zAt)
 {
 	if (mPositionsList.GetSize() > 10)
 	{
-		CMyWindows::MessBox("Positions List Bad", "SW Error");
-		miLoop = -1;
-		return -1;
+		CString s(zAt);
+		CMyWindows::MessBox(s + " Positions List Corrupted", "SW Error");
+		return false;
 	}
 	if (mPositionsList.IsEmpty())
+	{
+		CString s(zAt);
+		CMyWindows::MessBox(s + " Positions List Empty", "SW Error");
+		return false;
+	}
+	return true;
+}
+int CMultiPosition::StartLoopI(void)
+{
+	if (!Verify("CMultiPosition_StartLoopI"))
 	{
 		miLoop = -1;
 		return -1;

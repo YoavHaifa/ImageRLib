@@ -117,7 +117,7 @@ CVolume * CVolume::GetNew (const char *zName, EMyImageDataType eDataType,
 	int last = pPosition->miLast;
 
 	int n = pPosition->GetNFiles();
-    if (n > 1000)
+    if (n > 2000)
     {
         char zBuf[256];
         sprintf_s (zBuf, 256, "<CVolume::GetNew> %d - %d may be too big", first, last);

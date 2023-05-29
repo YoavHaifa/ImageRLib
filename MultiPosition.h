@@ -34,6 +34,7 @@ public:
 	void RestoreSavedPosition(void);
 	int GetNDimensions(void);
 	void SetSyncPosition();
+	bool Verify(const char* zAt);
 
 	CString msType;
 

@@ -526,3 +526,7 @@ bool CMetaDataBase::PrepareForDataPrint(void)
 {
 	return true;
 }
+bool CMetaDataBase::Verify(const char* zAt)
+{
+	return mMultiPosition.Verify(zAt);
+}

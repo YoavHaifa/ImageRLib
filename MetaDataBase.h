@@ -133,4 +133,5 @@ public:
 	float RescaleWidth(float width);
 	float UnscaleWidth(float width);
 	virtual bool PrepareForDataPrint(void);
+	bool Verify(const char* zAt);
 };
