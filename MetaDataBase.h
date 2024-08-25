@@ -18,7 +18,8 @@ public:
 	static void ToggleCTGlobal();
 	int mPageHeaderLength;
 	void SetDataType(EMyImageDataType eDataType);
-    EMyImageDataType GetDataType (void) {return mDataType;}
+	static unsigned int DataUnitSizePerDataType(EMyImageDataType eDataType);
+	EMyImageDataType GetDataType (void) {return mDataType;}
 	bool IsRescaleDefined(void);
 	void ShouldUpdatePage(void){mbPageUpdated = false;}
 	void GetRescale(float &oIntercept, float &oSlope);
@@ -78,8 +79,10 @@ public:
 	bool IsDataOfType(int type){return mDataType == type;}
     virtual int GetNPages (void) {return GetNDataUnits();}
 	int GetNLinesInPage(void) { return mnLinesInPage; }
+	void SetNLinesInPage(int nLinesInPage) { mnLinesInPage = nLinesInPage; }
 	int GetNPixelsInPage(void) { return mnLinesInPage * mnCols; }
-	int GetNCols (void) {return mnCols;}
+	int GetNCols(void) { return mnCols; }
+	void SetNCols(int nCols) { mnCols = nCols; }
 	bool IsSquare(void) {return mnCols == mnLinesInPage;}
 	int GetNDimensions(void);
 

@@ -112,52 +112,45 @@ bool CMetaDataBase::IsRescaleDefined(void)
 		return true;
 	return false;
 }
+unsigned int CMetaDataBase::DataUnitSizePerDataType(EMyImageDataType eDataType)
+{
+	switch (eDataType)
+	{
+	case DATA_TYPE_UNDEF:
+		return 1;
+	case DATA_TYPE_SHORT:
+		return sizeof(short);
+	case DATA_TYPE_USHORT:
+		return sizeof(unsigned short);
+	case DATA_TYPE_INT:
+		return sizeof(int);
+	case DATA_TYPE_UINT:
+		return sizeof(unsigned int);
+	case DATA_TYPE_FLOAT:
+		return sizeof(float);
+	case DATA_TYPE_RGB:
+		return sizeof(S_RGB);
+	case DATA_TYPE_BOOL:
+		return sizeof(bool);
+	case DATA_TYPE_CHAR:
+		return sizeof(char);
+	case DATA_TYPE_COLORREF:
+		return sizeof(COLORREF);
+	case DATA_TYPE_DOUBLE:
+		return sizeof(double);
+	default:
+	{
+		static int nErr = 0;
+		if (nErr++ < 1)
+			CMyWindows::MessBox("<CMetaDataBase::SetDataType> unknown type", "SW Error");
+		return 0;
+	}
+	}
+}
 void CMetaDataBase::SetDataType(EMyImageDataType eDataType)
 {
 	mDataType = eDataType;
-	switch (mDataType)
-	{
-    case DATA_TYPE_UNDEF:
-		mDataUnitSize = 1;
-		break;
-    case DATA_TYPE_SHORT:
-		mDataUnitSize = sizeof(short);
-		break;
-    case DATA_TYPE_USHORT:
-		mDataUnitSize = sizeof(unsigned short);
-		break;
-    case DATA_TYPE_INT:
-		mDataUnitSize = sizeof(int);
-		break;
-    case DATA_TYPE_UINT:
-		mDataUnitSize = sizeof(unsigned int);
-		break;
-    case DATA_TYPE_FLOAT:
-		mDataUnitSize = sizeof(float);
-		break;
-    case DATA_TYPE_RGB:
-		mDataUnitSize = sizeof(S_RGB);
-		break;
-    case DATA_TYPE_BOOL:
-		mDataUnitSize = sizeof(bool);
-		break;
-    case DATA_TYPE_CHAR:
-		mDataUnitSize = sizeof(char);
-		break;
-    case DATA_TYPE_COLORREF:
-		mDataUnitSize = sizeof(COLORREF);
-		break;
-    case DATA_TYPE_DOUBLE:
-		mDataUnitSize = sizeof(double);
-		break;
-	default:
-		{
-			static int nErr = 0;
-			if (nErr++ < 1)
-				CMyWindows::MessBox("<CMetaDataBase::SetDataType> unknown type","SW Error");
-			break;
-		}
-	}
+	mDataUnitSize = DataUnitSizePerDataType(mDataType);
 }
 CString CMetaDataBase::GetWindowName(void)
 {
