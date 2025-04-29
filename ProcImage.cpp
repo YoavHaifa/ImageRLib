@@ -891,3 +891,44 @@ void CProcImage::LowerResolution(int nLast)
 			break;
 	}
 }
+
+void CProcImage::Subtract(CProcImage& other)
+{
+	// Compute output name
+	CFileName fName(msfName);
+	msfOutName = fName.NameWithoutTypeAndMetaType();
+	if (msfName.Find("_width") < 0)
+	{
+		char zBuf[128];
+		sprintf_s(zBuf, sizeof(zBuf), "_width%d_height%d", mnCols, mnLines);
+		msfOutName += zBuf;
+	}
+	msfOutName += "_Psubtract.float.dat";
+
+	CMyWindows::PrintStatus("Reading input volume...");
+	if (!ReadInputVolume())
+		return;
+
+	if (!other.ReadInputVolume())
+		return;
+
+	if (!AllocateOutputVolume())
+		return;
+
+	for (int iImage = 0; iImage < mnImages; iImage++)
+	{
+		CMyWindows::PrintStatus("Subtracting image", iImage);
+		float* pInImage = mpInVolume->GetImageStart(iImage);
+		float* pOtherImage = other.mpInVolume->GetImageStart(iImage);
+		float* pOutImage = mpOutVolume->GetImageStart(iImage);
+		memcpy(pOutImage, pInImage, mnPixelsInImage * sizeof(float));
+
+		for (int i = 0; i < mnPixelsInImage; i++)
+		{
+			if (pOutImage[i] > -1000)
+				pOutImage[i] = pOutImage[i] - pOtherImage[i];
+		}
+	}
+
+	WriteOutputVolume();
+}

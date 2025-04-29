@@ -100,6 +100,7 @@ public:
 	void LinearTransformation(float a, float b);
 	bool LinearTransformationShort(float a, float b);
 	void Merge(CProcImage& other);
-	void LowerResolution(int nLast=2);
+	void LowerResolution(int nLast = 2);
+	void Subtract(CProcImage& other);
 };
 
