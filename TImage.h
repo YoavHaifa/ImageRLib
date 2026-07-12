@@ -353,8 +353,8 @@ public:
 			fwrite(pLine, sizeof(T), nNewCols, pf);
 		}
 		
-		delete pLine;
-		delete pSumLine;
+		delete[] pLine;
+		delete[] pSumLine;
 		return true;
 	}
 	virtual float InitRebm(class CDataCoordinates & dataCoo, class CRebm &rebm);
@@ -379,7 +379,13 @@ template <typename T>
 class CTValuesImage : public CTImage<T>
 {
 public:
-    CTValuesImage(const char *zName, int nLines = 0, int nCols = 0);
+	using CTImage<T>::mnLines;
+	using CTImage<T>::mnCols;
+	using CTImage<T>::mnPixels;
+	using CTImage<T>::mpData;
+	using CTImage<T>::GetLine;
+
+	CTValuesImage(const char *zName, int nLines = 0, int nCols = 0);
     ~CTValuesImage(void);
     virtual bool FindMaxDiff(CImDiff *pDiff);
     virtual bool ComputeAbsDiff(CMyImage *pFirstImage, CMyImage *pSecondImage);

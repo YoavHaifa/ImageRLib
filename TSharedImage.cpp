@@ -5,7 +5,7 @@
 
 template<typename T>
 CTSharedImage<T>::CTSharedImage(const char *zName, bool bUniqueName)
-: CTVolume<T>(bUniqueName ? GetUniqueName(zName) : zName)
+: CTVolume<T>(bUniqueName ? (const char*)GetUniqueName(zName) : zName)
 {
 }
 template<typename T>

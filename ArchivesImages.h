@@ -34,18 +34,16 @@ public:
     bool IsRgb(void) { return mCurrentImage.mbIsRgb; }
     CString GetCurrentImageName(void) { return mCurrentImage.msName; }
 
-private:
-	void OnConstruct(void);
-    bool GetXmlData(class CXMLParseNode *pNode);
+protected:
     typedef struct SImageRef // Please notice change as expalined at the top of this file!!!
     {
         CString msName;
         int miCurrentRelative;
-        CTImage<unsigned short> *mpUshortImage;
-        CTImage<S_RGB> *mpRgbImage;
-		CMyImage *mpImage; // Please notice change as expalined at the top of this file!!!
-        class CMyDicom *mpDicom;
-		bool mbIsRgb;
+        CTImage<unsigned short>* mpUshortImage;
+        CTImage<S_RGB>* mpRgbImage;
+        CMyImage* mpImage; // Please notice change as expalined at the top of this file!!!
+        class CMyDicom* mpDicom;
+        bool mbIsRgb;
 
         SImageRef(void)
             : msName(_T(""))
@@ -54,9 +52,8 @@ private:
             , mpUshortImage(NULL)
             , mpRgbImage(NULL)
             , mpDicom(NULL)
-			, mbIsRgb(false)
-        {
-        }
+            , mbIsRgb(false)
+        {}
         ~SImageRef(void)
         {
             if (mpUshortImage)
@@ -66,31 +63,35 @@ private:
             if (mpDicom)
                 delete mpDicom;
         }
-        void GetNewDicom(const char *zName)
+        void GetNewDicom(const char* zName)
         {
             if (mpDicom)
                 delete mpDicom;
             mpDicom = new CMyDicom(zName);
             msName = zName;
         }
-		unsigned short *GetData(void)
-		{
-			if (mpUshortImage)
-				return mpUshortImage->GetData();
-			return NULL;
-		}
-		void *GetDataUnTyped(void)
-		{
-			if (mpUshortImage)
-				return mpUshortImage->GetData();
-			if (mpRgbImage)
-				return mpRgbImage->GetData();
-			return NULL;
-		}
+        unsigned short* GetData(void)
+        {
+            if (mpUshortImage)
+                return mpUshortImage->GetData();
+            return NULL;
+        }
+        void* GetDataUnTyped(void)
+        {
+            if (mpUshortImage)
+                return mpUshortImage->GetData();
+            if (mpRgbImage)
+                return mpRgbImage->GetData();
+            return NULL;
+        }
     }SImageRef;
 
     SImageRef mCurrentImage;
     SImageRef mAuxImage;
+
+private:
+	void OnConstruct(void);
+    bool GetXmlData(class CXMLParseNode *pNode);
 
     //CString msName;
     CFileNamePattern mNamePattern;

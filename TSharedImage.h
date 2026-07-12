@@ -7,6 +7,28 @@ class CTSharedImage :
     public CTVolume<T>
 {
 public:
+    using CTVolume<T>::mpHeader;
+    using CTVolume<T>::mpaEntryHeaders;
+    using CTVolume<T>::GetUniqueName;
+    using CTVolume<T>::SetSize;
+    using CTVolume<T>::GetSpecialHeaderSize;
+    using CTVolume<T>::mpMapping;
+    using CTVolume<T>::mpData;
+    using CTVolume<T>::mnPixels;
+    using CTVolume<T>::mnLines;
+    using CTVolume<T>::mnCols;
+    using CTVolume<T>::miFirst;
+    using CTVolume<T>::miLast;
+    using CTVolume<T>::mStep;
+    using CTVolume<T>::GetNPixelsInImage;
+    using CTVolume<T>::GetNPages;
+    using CTVolume<T>::mnPages;
+    using CTVolume<T>::mColor;
+    using CTVolume<T>::GetHeader;
+    using CTVolume<T>::Zero;
+    using CTVolume<T>::GetLine;
+    using CTVolume<T>::GetDataType;
+
     CTSharedImage(const char *zName, bool bUniqueName = true);
     CTSharedImage(const char *zName, int nLines, int nCols);
     virtual ~CTSharedImage(void);

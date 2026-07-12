@@ -769,7 +769,7 @@ CPosition * CFileNamePattern::GetSeconPosition(void)
 		return pField->GetPosition();
 	}
 	if (mFields.GetSize() < 1)
-		return false;
+		return nullptr;
 	
 	return mFields.GetHead()->GetSecondPosition();
 }

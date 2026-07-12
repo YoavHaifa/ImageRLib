@@ -55,9 +55,9 @@ CDataVolume::~CDataVolume(void)
 CRebm *CDataVolume::GetRebm(int iRelativeIndex)
 {
 	if (!mapRebms)
-		return false;
+		return nullptr;
 	if (iRelativeIndex < 0 || iRelativeIndex >= mnLayers)
-		return false;
+		return nullptr;
 	return mapRebms[iRelativeIndex];
 }
 CRebm &CDataVolume::GetRebmRef(int iRelativeIndex)

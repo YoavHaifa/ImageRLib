@@ -9,6 +9,15 @@ class CTVolume :
     public CTImage<T>, public CVolume
 {
 public:
+    using CTImage<T>::mnLines;
+    using CTImage<T>::mnCols;
+    using CTImage<T>::mnPixels;
+    using CTImage<T>::mpData;
+    using CTImage<T>::GetLine;
+    using CTImage<T>::mpHeader;
+    using CTImage<T>::GetTypeString;
+    using CTImage<T>::GetDumpNamePrefix;
+
     CTVolume(const char *zName)
         : CTImage<T>(zName)
     {

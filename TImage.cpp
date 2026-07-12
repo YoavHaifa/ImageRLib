@@ -201,7 +201,7 @@ void CTImage<T>::Release(void)
 {
     if (mpData && mbDataAllocatedByMe)
     {
-        delete mpData;
+        delete[] mpData;
         mpData = NULL;
         mbDataAllocatedByMe = false;
     }
@@ -548,26 +548,29 @@ void CTImage<T>::AddRunInLine(T *pLine, int iLine, int iSeedPix, T thresh, class
 	int n = iLast - iFirst + 1;
 	rebm.AddRun(iFirst, n, iLine);
 }
-bool CTImage<bool>::Float2Value(float f)
+template<>
+inline bool CTImage<bool>::Float2Value(float f)
 {
 	return f != 0.0f;
 }
-S_RGB CTImage<S_RGB>::Float2Value(float f)
+template<>
+inline S_RGB CTImage<S_RGB>::Float2Value(float f)
 {
 	int val = (int)(f + 0.5f);
-	return (T)val;
+	return (S_RGB)val;
 }
 template<typename T>
 T CTImage<T>::Float2Value(float f)
 {
 	return (T)f;
 }
-
-bool CTImage<bool>::DivideFloatVector(float * /*pVector*/, int /*n*/)
+template<>
+inline bool CTImage<bool>::DivideFloatVector(float * /*pVector*/, int /*n*/)
 {
 	return false;
 }
-bool CTImage<S_RGB>::DivideFloatVector(float * /*pVector*/, int /*n*/)
+template<>
+inline bool CTImage<S_RGB>::DivideFloatVector(float * /*pVector*/, int /*n*/)
 {
 	return false;
 }

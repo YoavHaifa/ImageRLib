@@ -744,7 +744,7 @@ CString CArchivesImages::ComputeOutputName(const char * zNewName, int SeriesOffs
 		sprintf_s(zBuf, 128, "_%02d", sereisDelta);
 		sFullName += zBuf;
 		if (!CMyWindows::VerifyDirectory(sFullName))
-			return false;
+			return CString("");
 
 		msSaveDir = sFullName;
 		sFullName += "\\";

@@ -100,7 +100,7 @@ public:
     CMyImage * CreateValuesPage(const char * zName, EMyImageDataType eDataType = DATA_TYPE_UNDEF);
     virtual bool GetPageDataByIndex(CMyImage * pResultImage, int iImage, CString *psName = NULL);
     virtual CMyDicom * GetDicomByIndex(int iImage);
-    virtual void SetDisplayCenter (CFloatCoordinates dataCoo){};
+    virtual void SetDisplayCenter (CFloatCoordinates /*dataCoo*/) {};
     virtual CString GetWindowName(void);
 	static CString umsDefaultWindowName;
 	virtual bool OnLButtonUp(class CGraphicElement *){return false;}
