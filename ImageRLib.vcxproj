@@ -293,6 +293,7 @@
     <ClCompile Include="ImageStatistics.cpp" />
     <ClCompile Include="ImDiff.cpp" />
     <ClCompile Include="LinesTable.cpp" />
+    <ClCompile Include="Mask.cpp" />
     <ClCompile Include="MetaDataBase.cpp" />
     <ClCompile Include="Mipper.cpp" />
     <ClCompile Include="MultiDataF.cpp" />
@@ -369,6 +370,7 @@
     <ClInclude Include="ImageStatistics.h" />
     <ClInclude Include="ImDiff.h" />
     <ClInclude Include="LinesTable.h" />
+    <ClInclude Include="Mask.h" />
     <ClInclude Include="MetaDataBase.h" />
     <ClInclude Include="Mipper.h" />
     <ClInclude Include="MultiDataF.h" />
