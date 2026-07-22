@@ -17,6 +17,11 @@ CMask::~CMask(void)
 		delete[] mpMask;
 }
 
+void CMask::Zero()
+{
+	memset(mpMask, 0, mnPixels*sizeof(mpMask[0]));
+}
+
 // Reports an explicit, always-on error (not just in debug builds) if
 // srcMask isn't the same size as *this*, so a mismatch is a visible failure
 // rather than silent out-of-bounds reads/writes in release builds.
@@ -53,7 +58,7 @@ void CMask::Dilate(const CMask &srcMask)
 	if (!CheckSameSize(srcMask))
 		return;
 
-	const unsigned char *pSrcMask = srcMask.GetRaster();
+	const unsigned char *pSrcMask = srcMask.GetMaskRaster();
 
 	for (int iLine = 0; iLine < mnLines; iLine++)
 	{
@@ -80,12 +85,12 @@ void CMask::Dilate(const CMask &srcMask)
 // ALL 9 of those pixels are foreground - this "shrinks" foreground regions
 // by one pixel in every direction per call, and removes anything thinner
 // than the kernel entirely (e.g. single-pixel-wide specks or lines).
-void CMask::Erode(const CMask &srcMask, int kernelSide)
+void CMask::Erode(const CMask& srcMask, int kernelSide)
 {
 	if (!CheckSameSize(srcMask))
 		return;
 
-	const unsigned char *pSrcMask = srcMask.GetRaster();
+	const unsigned char* pSrcMask = srcMask.GetMaskRaster();
 
 	for (int iLine = 0; iLine < mnLines; iLine++)
 	{
@@ -102,7 +107,42 @@ void CMask::Erode(const CMask &srcMask, int kernelSide)
 				}
 			}
 
-			mpMask[iLine * mnCols + iCol] = bForeground ? 255 : 0;
+			mpMask[iLine * mnCols + iCol] = bForeground ? 1 : 0;
+		}
+	}
+}
+void CMask::FastErode(const CMask& srcMask, int kernelSide)
+{
+	if (!CheckSameSize(srcMask))
+		return;
+
+	Zero();
+
+	const unsigned char* pSrcMask = srcMask.GetMaskRaster();
+	int nInSegment = kernelSide * 2 + 1;
+
+	for (int iLine = kernelSide; iLine < mnLines - kernelSide; iLine++)
+	{
+		for (int iCol = kernelSide; iCol < mnCols - kernelSide; iCol++)
+		{
+			bool bForeground = true;
+
+			for (int dLine = -kernelSide; dLine <= kernelSide && bForeground; dLine++)
+			{
+				int iColStart = iCol - kernelSide;
+				const unsigned char* pSrcLineSegment = pSrcMask + (iLine + dLine) * mnCols + iColStart;
+				for (int iCheck = 0; iCheck < nInSegment ; iCheck++)
+				{
+
+					if (!pSrcLineSegment[iCheck])
+					{
+						bForeground = false;
+						break;
+					}
+				}
+			}
+
+			mpMask[iLine * mnCols + iCol] = bForeground ? 1 : 0;
 		}
 	}
 }

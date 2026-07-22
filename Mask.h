@@ -35,16 +35,19 @@ public:
 	int GetNCols() const { return mnCols; }
 	int GetNPixels() const { return mnPixels; }
 
-	unsigned char* GetRaster() { return mpMask; }
-	const unsigned char* GetRaster() const { return mpMask; }
+	const unsigned char* GetMaskRaster() const { return mpMask; }
+	unsigned char* GetMaskRaster() { return mpMask; }
 
 	// Fills *this* from srcMask, dilated by one pixel in every direction
 	// (3x3 structuring element). srcMask must be the same size as *this*.
-	void Dilate(const CMask &srcMask);
+	void Dilate(const CMask& srcMask);
 
 	// Fills *this* from srcMask, eroded by one pixel in every direction
 	// (3x3 structuring element by defaulet). srcMask must be the same size as *this*.
-	void Erode(const CMask &srcMask, int kernelSide = 1);// 1 --> 3*3, 2 --> 5*5, etc.
+	void Erode(const CMask& srcMask, int kernelSide = 1);// 1 --> 3*3, 2 --> 5*5, etc.
+	void FastErode(const CMask& srcMask, int kernelSide = 1);// 1 --> 3*3, 2 --> 5*5, etc.
+
+	void Zero();
 
 	// Fills *this* from a raw typed raster: pixel (iLine, iCol) becomes
 	// foreground (1) if pSrcRaster[iLine * mnCols + iCol] is within
@@ -52,8 +55,6 @@ public:
 	// pSrcRaster must be sized mnLines * mnCols, same layout as GetRaster().
 	template<typename T>
 	void Threshold(const T *pSrcRaster, T tMin, T tMax);
-
-	unsigned char* GetMaskRaster() { return mpMask; }
 
 private:
 	int mnLines;
