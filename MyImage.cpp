@@ -8,6 +8,7 @@
 #include "Rebm.h"
 #include "resource.h"
 #include <math.h>
+#include <algorithm>
 
 CString CMyImage::umsDumpDir("");
 int CMyImage::umDebug = 0;

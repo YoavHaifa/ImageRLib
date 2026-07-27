@@ -233,8 +233,8 @@ void CArchivesImages::VerifyImageExist (SImageRef &image)
 	}
 	else
 	{
-	    image.mpUshortImage = new CTImage<unsigned short> ("archivesImage");
-		image.mpImage = image.mpUshortImage;
+	    image.mpShortImage = new CTImage<short> ("archivesImage");
+		image.mpImage = image.mpShortImage;
 	}
 	image.mpImage->SetSize (size.y, size.x);
 
@@ -274,11 +274,14 @@ bool CArchivesImages::OnNewCurrent(SImageRef &image)
 
     VerifyImageExist(image);
 
-    if (!Decode(image))
+	if (IsCoded())
 	{
-		if (mpfLog && (umDebug & 0x10))
-			fprintf(mpfLog,"<CArchivesImages::OnNewCurrent> Decode failed!\n\n");
-		return false;
+		if (!Decode(image))
+		{
+			if (mpfLog && (umDebug & 0x10))
+				fprintf(mpfLog,"<CArchivesImages::OnNewCurrent> Decode failed!\n\n");
+			return false;
+		}
 	}
 
     return true;
@@ -400,11 +403,11 @@ bool CArchivesImages::Decode(SImageRef &image)
     const unsigned char *pSource = image.mpDicom->GetTagData(mDicomDataGroup, mDicomDataNum);
     unsigned long sourceLength = image.mpDicom->GetTagDataLen(mDicomDataGroup, mDicomDataNum);
                                
-    unsigned short *pDest = GetImageLoadStart(image, image.miCurrentRelative);
+    short *pDest = GetImageLoadStart(image, image.miCurrentRelative);
     if (!pDest)
     {
 		if (image.mbIsRgb)
-			pDest = (unsigned short *)image.mpRgbImage->GetDataStart();
+			pDest = (short *)image.mpRgbImage->GetDataStart();
 		if (!pDest)
 		{
 	        CMyWindows::MessBox("<CArchivesImages::Decode> GetImageLoadStart failed", "Error");
@@ -422,7 +425,7 @@ bool CArchivesImages::Decode(SImageRef &image)
 	if (mpfLog)
 		fprintf (mpfLog, "<Decode> pDest  0x%p  %s\n", pDest, (const char*)mCurrentImage.msName);
 
-	bool bOK = CtDecode(pSource, sourceLength, pDest, destLength,
+	bool bOK = CtDecode(pSource, sourceLength, (unsigned short*)pDest, destLength,
 							GetNCols(), GetNLines(),
 							mCurrentImage.msName, 
 							image.mpDicom,
@@ -498,7 +501,7 @@ void CArchivesImages::LoadRange(int first, int last)
 
     if (!mpSharedVolume)
 	{
-        mpSharedVolume = new CTSharedImage<unsigned short> ("ArchivesVolume");
+        mpSharedVolume = new CTSharedImage<short> ("ArchivesVolume");
 		mpSharedVolume->SetMmPerPixel(mMmppWidth, mMmppHeight);
 	}
 
@@ -520,11 +523,11 @@ void CArchivesImages::LoadFullRange(void)
 {
 	LoadRange(mNamePattern.GetPosition(0)->miFirst, mNamePattern.GetPosition(0)->miLast);
 }
-unsigned short * CArchivesImages::TryGetImageDataStart(int iImage)
+short * CArchivesImages::TryGetImageDataStart(int iImage)
 {
     if (mpSharedVolume)
     {
-        unsigned short *pStart = mpSharedVolume->GetImageStart(iImage);
+        short *pStart = mpSharedVolume->GetImageStart(iImage);
         if (pStart)
             return pStart;
     }
@@ -534,14 +537,14 @@ unsigned short * CArchivesImages::TryGetImageDataStart(int iImage)
 
     return NULL;
 }
-unsigned short * CArchivesImages::GetCurrentImageDataStart(void)
+short * CArchivesImages::GetCurrentImageDataStart(void)
 {
     if (SetCurrent(mCurrentImage, GetCurrentPosition()))
         return mCurrentImage.GetData();
 
     return NULL;
 }
-unsigned short * CArchivesImages::DebugGetCurrentImageDataStart(FILE *pf)
+short * CArchivesImages::DebugGetCurrentImageDataStart(FILE *pf)
 {
 	fprintf(pf,"\n<CArchivesImages::DebugGetCurrentImageDataStart>\n");
     if (DebugSetCurrent(mCurrentImage, DebugGetCurrentPosition(pf), pf))
@@ -560,11 +563,11 @@ void * CArchivesImages::GetCurrentImageDataStartUnTyped(void)
 
     return NULL;
 }
-unsigned short * CArchivesImages::GetImageDataStart(int iImage)
+short * CArchivesImages::GetImageDataStart(int iImage)
 {
     if (mpSharedVolume)
     {
-        unsigned short *pStart = mpSharedVolume->GetImageStart(iImage);
+        short *pStart = mpSharedVolume->GetImageStart(iImage);
         if (pStart)
             return pStart;
     }
@@ -574,20 +577,20 @@ unsigned short * CArchivesImages::GetImageDataStart(int iImage)
 
     return NULL;
 }
-unsigned short * CArchivesImages::GetImageDataStart(int iPos2, int iPos1)
+short * CArchivesImages::GetImageDataStart(int iPos2, int iPos1)
 {
     if (SetCurrent(mCurrentImage, iPos2, iPos1))
         return mCurrentImage.GetData();
 
     return NULL;
 }
-unsigned short * CArchivesImages::GetAuxImageDataStart(int dirIndex, int iImage)
+short * CArchivesImages::GetAuxImageDataStart(int dirIndex, int iImage)
 {
     if (SetCurrent(mAuxImage, dirIndex, iImage))
         return mAuxImage.GetData();
     return NULL;
 }
-unsigned short * CArchivesImages::GetAuxImageDataStartRelative(int iRelativePosition)
+short * CArchivesImages::GetAuxImageDataStartRelative(int iRelativePosition)
 {
 	SaveCurrentPosition();
 	bool bOK = SetCurrentRelative(mAuxImage, iRelativePosition);
@@ -600,11 +603,11 @@ CString CArchivesImages::GetAuxImageName(void)
 {
 	return mAuxImage.msName;
 }
-unsigned short * CArchivesImages::GetImageLoadStart(SImageRef &image, int iImageRealtive)
+short * CArchivesImages::GetImageLoadStart(SImageRef &image, int iImageRealtive)
 {
 	if (mpSharedVolume && (iImageRealtive >= miFirstLoaded) && (iImageRealtive <= miLastLoaded))
     {
-		unsigned short *pStart = NULL;
+		short *pStart = NULL;
 		if (mbConvertOrderInMemory)
 			pStart = mpSharedVolume->GetImageStart(miLastLoaded - (iImageRealtive - miFirstLoaded));
 		else
@@ -643,24 +646,24 @@ bool CArchivesImages::SetBitVolumeSize(CBitVolume &bitVolume)
 		bitVolume.SetReverseOrder(true);
     return true;
 }
-CTVolume<unsigned short> * CArchivesImages::AllocateAuxVolume(const char * zName)
+CTVolume<short> * CArchivesImages::AllocateAuxVolume(const char * zName)
 {
     if (!mpSharedVolume)
         return NULL;
 
     //CMyImage::SSharedMemHeader *pHeader = mpSharedVolume->GetHeader();
 
-    CTVolume<unsigned short> *pAux = new CTVolume<unsigned short> (zName);
+    CTVolume<short> *pAux = new CTVolume<short> (zName);
 
     pAux->SetVolumeSize(GetNLines(), GetNCols(), miFirstLoaded, miLastLoaded, GetStep());
     return pAux;
 }
-bool CArchivesImages::SmoothRange(CTVolume<unsigned short> & smoothedVolume, CSmoother & smoother)
+bool CArchivesImages::SmoothRange(CTVolume<short> & smoothedVolume, CSmoother & smoother)
 {
     for (int iImage = miFirstLoaded; iImage <= miLastLoaded; iImage++)
     {
-        const unsigned short *pSrc = GetImageDataStart(iImage);
-        unsigned short *pSmoothed = smoothedVolume.GetImageStart(iImage);
+        const short *pSrc = GetImageDataStart(iImage);
+        short *pSmoothed = smoothedVolume.GetImageStart(iImage);
         smoother.Smooth(pSmoothed, pSrc);
     }
     return true;
@@ -882,34 +885,34 @@ bool CArchivesImages::GetPageDataByIndex(CMyImage * pResultImage, int iImage, CS
 	if (psName)
 		*psName = mNamePattern.GetName();
 
-    unsigned short *pRaster = mTmpImage.GetData();
+    short *pRaster = mTmpImage.GetData();
     if (!pRaster)
         return false;
 
-    CTImage<unsigned short> *pResult = (CTImage<unsigned short> *)pResultImage;
+    CTImage<short> *pResult = (CTImage<short> *)pResultImage;
     pResult->CopyFrom(pRaster);
     return true;
 }
-bool CArchivesImages::GetPageDataByDirAndIndex(CTImage<unsigned short> *pResult, int iDir, int iImage)
+bool CArchivesImages::GetPageDataByDirAndIndex(CTImage<short> *pResult, int iDir, int iImage)
 {
     SImageRef mTmpImage;
     if (!SetCurrent(mTmpImage, iDir, iImage))
         return false;
 
-    unsigned short *pRaster = mTmpImage.GetData();
+    short *pRaster = mTmpImage.GetData();
     if (!pRaster)
         return false;
 
     pResult->CopyFrom(pRaster);
     return true;
 }
-bool CArchivesImages::GetPageDataByRelativeDirAndIndex(CTImage<unsigned short> *pResult, int iDir, int iImage)
+bool CArchivesImages::GetPageDataByRelativeDirAndIndex(CTImage<short> *pResult, int iDir, int iImage)
 {
     SImageRef mTmpImage;
     if (!SetCurrentRelativeDirAndImage(mTmpImage, iDir, iImage))
         return false;
 
-    unsigned short *pRaster = mTmpImage.GetData();
+    short *pRaster = mTmpImage.GetData();
     if (!pRaster)
         return false;
 
@@ -920,13 +923,13 @@ CString CArchivesImages::GetPatternName(void)
 {
 	return mNamePattern.GetPattern();
 }
-CTSharedImage<unsigned short> * CArchivesImages::CreateSharedImage(const char *zName)
+CTSharedImage<short> * CArchivesImages::CreateSharedImage(const char *zName)
 {
 	if (!mCurrentImage.mpImage)
 		return NULL;
 
-	CTSharedImage<unsigned short> *pSharedImage = 
-		new CTSharedImage<unsigned short>(zName, GetNLines(), GetNCols());
+	CTSharedImage<short> *pSharedImage = 
+		new CTSharedImage<short>(zName, GetNLines(), GetNCols());
 	pSharedImage->SetDefaultWindowName();
 
 	pSharedImage->SetMmPerPixel(mMmppWidth, mMmppHeight);
@@ -1067,7 +1070,7 @@ bool CArchivesImages::SaveLowResolutionVolume(int iDir, int matrix, bool &obNew)
 	for (int iFile = pPos->miFirst; iFile <= pPos->miLast; iFile += pPos->mStep)
 	{
 		if (TrySetCurrent(mCurrentImage, iFile))
-			mCurrentImage.mpUshortImage->DumpLowRes(pf, matrix, matrix);
+			mCurrentImage.mpShortImage->DumpLowRes(pf, matrix, matrix);
 		else
 			break;
 	}

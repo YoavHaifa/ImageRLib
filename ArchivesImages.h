@@ -7,7 +7,7 @@
 //  This change is NOT FULLY Backward-Compatible!!!
 //  Sorry for any inconvenience :)
 //  Basically there are now 3 pointers and one new flag in the refernece imeage:
-//        CTImage<unsigned short> *mpUshortImage;
+//        CTImage<short> *mpShortImage;
 //        CTImage<S_RGB> *mpRgbImage;
 //		  CMyImage *mpImage;
 //		  bool mbIsRgb;
@@ -39,7 +39,7 @@ protected:
     {
         CString msName;
         int miCurrentRelative;
-        CTImage<unsigned short>* mpUshortImage;
+        CTImage<short>* mpShortImage;
         CTImage<S_RGB>* mpRgbImage;
         CMyImage* mpImage; // Please notice change as expalined at the top of this file!!!
         class CMyDicom* mpDicom;
@@ -49,15 +49,15 @@ protected:
             : msName(_T(""))
             , miCurrentRelative(-1)
             , mpImage(NULL)
-            , mpUshortImage(NULL)
+            , mpShortImage(NULL)
             , mpRgbImage(NULL)
             , mpDicom(NULL)
             , mbIsRgb(false)
         {}
         ~SImageRef(void)
         {
-            if (mpUshortImage)
-                delete mpUshortImage;
+            if (mpShortImage)
+                delete mpShortImage;
             if (mpRgbImage)
                 delete mpRgbImage;
             if (mpDicom)
@@ -70,16 +70,16 @@ protected:
             mpDicom = new CMyDicom(zName);
             msName = zName;
         }
-        unsigned short* GetData(void)
+        short* GetData(void)
         {
-            if (mpUshortImage)
-                return mpUshortImage->GetData();
+            if (mpShortImage)
+                return mpShortImage->GetData();
             return NULL;
         }
         void* GetDataUnTyped(void)
         {
-            if (mpUshortImage)
-                return mpUshortImage->GetData();
+            if (mpShortImage)
+                return mpShortImage->GetData();
             if (mpRgbImage)
                 return mpRgbImage->GetData();
             return NULL;
@@ -89,7 +89,7 @@ protected:
     SImageRef mCurrentImage;
     SImageRef mAuxImage;
 
-private:
+protected:
 	void OnConstruct(void);
     bool GetXmlData(class CXMLParseNode *pNode);
 
@@ -99,7 +99,7 @@ private:
 
     void VerifyImageExist (SImageRef &image);
 
-    CTSharedImage<unsigned short> *mpSharedVolume;
+    CTSharedImage<short> *mpSharedVolume;
     FILE *mpfLog;
     int miFirstLoaded;
     int miSecondLoaded;
@@ -116,7 +116,7 @@ private:
     bool SetCurrentRelativeDirAndImage(SImageRef &image, int iCurrentDir, int iCurrent);
 
     void UpdateFirstBedPositions(int iCurrent);
-    unsigned short * GetImageLoadStart(SImageRef &image, int iImage);
+    short * GetImageLoadStart(SImageRef &image, int iImage);
 	bool mbConvertOrderInMemory;
 	CString msSaveDir;
 	static bool umbForceComputeOfNewLowResData;
@@ -127,8 +127,8 @@ public:
 
 	CString GetSaveDirName(void){return msSaveDir;}
 	//CString GetPattern(void){return mNamePattern.GetPattern();}
-    CTImage<unsigned short> *GetImage(void) { return mCurrentImage.mpUshortImage; }
-    CTSharedImage<unsigned short> *GetSharedVolume(void){return mpSharedVolume;}
+    CTImage<short> *GetImage(void) { return mCurrentImage.mpShortImage; }
+    CTSharedImage<short> *GetSharedVolume(void){return mpSharedVolume;}
 
     void SetFirstInMemory (int iFirst){miFirstLoaded = iFirst;}
     int GetFirstInMemory (void) {return miFirstLoaded;}
@@ -150,18 +150,18 @@ public:
     void SetLogFile(FILE * pfLog);
     void LoadRange(int first, int last);
     void LoadFullRange(void);
-    unsigned short * GetImageDataStart(int iPos2, int iPos1);
-    unsigned short * GetImageDataStart(int iImage);
-    unsigned short * TryGetImageDataStart(int iImage);
-	unsigned short * GetCurrentImageDataStart(void);
-	unsigned short * DebugGetCurrentImageDataStart(FILE *pf);
+    short * GetImageDataStart(int iPos2, int iPos1);
+    short * GetImageDataStart(int iImage);
+    short * TryGetImageDataStart(int iImage);
+	short * GetCurrentImageDataStart(void);
+	short * DebugGetCurrentImageDataStart(FILE *pf);
 	void * GetCurrentImageDataStartUnTyped(void);
 
     bool SetTissueSize(CTSharedImage<bool> &tissue);
     bool SetBitVolumeSize(class CBitVolume &bitVolume);
 
-    CTVolume<unsigned short> * AllocateAuxVolume(const char * zName);
-    bool SmoothRange(CTVolume<unsigned short> & smoothedVolume, class CSmoother & smoother);
+    CTVolume<short> * AllocateAuxVolume(const char * zName);
+    bool SmoothRange(CTVolume<short> & smoothedVolume, class CSmoother & smoother);
     CString CaseName(void);
 	float GetSliceIncMm(void);
     float MmPerPixel(void);
@@ -179,8 +179,8 @@ public:
 		const char * zNewName, const char *zSeriesDescription = NULL, int SeriesOffset = 0,
 											 CString *posFileName = NULL);
     bool IsImagesMatrix(void);
-    unsigned short * GetAuxImageDataStart(int dirIndex, int iImage);
-    unsigned short * GetAuxImageDataStartRelative(int iRelativePosition);
+    short * GetAuxImageDataStart(int dirIndex, int iImage);
+    short * GetAuxImageDataStartRelative(int iRelativePosition);
     CString GetAuxImageName(void);
     bool SetCurrentDir(int iDir);
     //int GetCurrentDir(void);
@@ -194,15 +194,15 @@ public:
     virtual bool GetPageDataByIndex(CMyImage * pResultImage, int iImage, CString *psName = NULL);
 	virtual CMyDicom * GetDicomByIndex(int iImage);
 
-    bool GetPageDataByDirAndIndex(CTImage<unsigned short> *pResult, int iDir, int iImage);
-    bool GetPageDataByRelativeDirAndIndex(CTImage<unsigned short> *pResult, int iDir, int iImage);
+    bool GetPageDataByDirAndIndex(CTImage<short> *pResult, int iDir, int iImage);
+    bool GetPageDataByRelativeDirAndIndex(CTImage<short> *pResult, int iDir, int iImage);
     CString GetPatternName(void);
 public:
 	template <typename T>
 	bool CreateSharedVolume(const char *zName, T *&pSharedVolume);
 	template <typename T>
 	bool CreateSharedVolumeMultiDim(const char *zName, T *&pSharedVolume);
-	CTSharedImage<unsigned short> * CreateSharedImage(const char *zName);
+	CTSharedImage<short> * CreateSharedImage(const char *zName);
 	CTSharedImage<short> * CreateSharedSignedImage(const char *zName);
 	CTSharedImage<bool> * CreateSharedMask(const char *zName);
 	unsigned int mSopInstanceSaveDelta;

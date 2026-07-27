@@ -57,13 +57,13 @@ void CSmoother::SetSmoothFactor(float factor)
 }
 void CSmoother::Smooth(CMyImage& image, CMyImage& srcImage)
 {
-    return Smooth((unsigned short*)image.GetDataStart(), (unsigned short*)srcImage.GetDataStart());
+    return Smooth((short*)image.GetDataStart(), (short*)srcImage.GetDataStart());
 }
 void CSmoother::SmoothFloat(CMyImage& image, CMyImage& srcImage)
 {
     return SmoothFloat((float*)image.GetDataStart(), (float*)srcImage.GetDataStart());
 }
-void CSmoother::Smooth(unsigned short* pDestRaster, const unsigned short* pSrcRaster)
+void CSmoother::Smooth(short* pDestRaster, const short* pSrcRaster)
 {
     umi++;
     if (mpfLog)
@@ -78,11 +78,11 @@ void CSmoother::Smooth(unsigned short* pDestRaster, const unsigned short* pSrcRa
     if (!AllocateTempRaster())
         return;
 
-    const unsigned short* pCurrentRaster = pSrcRaster;
+    const short* pCurrentRaster = pSrcRaster;
     float restFactor = mSmoothFactor;
     while (restFactor >= 1.0f)
     {
-        unsigned short* pTargetRaster;
+        short* pTargetRaster;
         if (pCurrentRaster == pDestRaster)
             pTargetRaster = mpAux;
         else
@@ -98,7 +98,7 @@ void CSmoother::Smooth(unsigned short* pDestRaster, const unsigned short* pSrcRa
     }
     if (restFactor > 0.0f)
     {
-        unsigned short* pTargetRaster;
+        short* pTargetRaster;
         if (pCurrentRaster == pDestRaster)
             pTargetRaster = mpAux;
         else
@@ -185,7 +185,7 @@ void CSmoother::SmoothFloat(float* pDestRaster, const float* pSrcRaster)
         fflush(mpfLog);
     }
 }
-void CSmoother::PartSmooth(unsigned short *pRaster, const unsigned short *pSrcRaster, float factor)
+void CSmoother::PartSmooth(short *pRaster, const short *pSrcRaster, float factor)
 {
     CopyFrame(pRaster, pSrcRaster);
 
@@ -200,17 +200,17 @@ void CSmoother::PartSmooth(unsigned short *pRaster, const unsigned short *pSrcRa
     // Smooth
     for (int iLine = 1; iLine < mnLines - 1; iLine++)
     {
-        unsigned short *pLine = pRaster + iLine * mnCols;
-        const unsigned short *pSrcLine = pSrcRaster + iLine * mnCols;
-        const unsigned short *pPrevSrcLine = pSrcLine - mnCols;
-        const unsigned short *pNextSrcLine = pSrcLine + mnCols;
+        short *pLine = pRaster + iLine * mnCols;
+        const short *pSrcLine = pSrcRaster + iLine * mnCols;
+        const short *pPrevSrcLine = pSrcLine - mnCols;
+        const short *pNextSrcLine = pSrcLine + mnCols;
 
         for (int iCol = 1; iCol < mnCols - 1; iCol++)
         {
-            unsigned short env = pPrevSrcLine[iCol-1] + pPrevSrcLine[iCol] + pPrevSrcLine[iCol+1]
+            short env = pPrevSrcLine[iCol-1] + pPrevSrcLine[iCol] + pPrevSrcLine[iCol+1]
                             + pSrcLine[iCol-1] + pSrcLine[iCol] + pSrcLine[iCol+1]
                             + pNextSrcLine[iCol-1] + pNextSrcLine[iCol] + pNextSrcLine[iCol+1];
-            pLine[iCol] = (unsigned short)(env * envWeight + pSrcLine[iCol] * myWeight + 0.5f);
+            pLine[iCol] = (short)(env * envWeight + pSrcLine[iCol] * myWeight + 0.5f);
         }
     }
 }
@@ -243,7 +243,7 @@ void CSmoother::PartSmoothFloat(float* pRaster, const float* pSrcRaster, float f
         }
     }
 }
-void CSmoother::Smooth1(unsigned short* pRaster, const unsigned short* pSrcRaster)
+void CSmoother::Smooth1(short* pRaster, const short* pSrcRaster)
 {
     if (mpfLog)
         fprintf(mpfLog, "<Smooth1> pRaster %p pSrcRaster %p\n", pRaster, pSrcRaster);
@@ -252,10 +252,10 @@ void CSmoother::Smooth1(unsigned short* pRaster, const unsigned short* pSrcRaste
     // Smooth
     for (int iLine = 1; iLine < mnLines - 1; iLine++)
     {
-        unsigned short* pLine = pRaster + iLine * mnCols;
-        const unsigned short* pSrcLine = pSrcRaster + iLine * mnCols;
-        const unsigned short* pPrevSrcLine = pSrcLine - mnCols;
-        const unsigned short* pNextSrcLine = pSrcLine + mnCols;
+        short* pLine = pRaster + iLine * mnCols;
+        const short* pSrcLine = pSrcRaster + iLine * mnCols;
+        const short* pPrevSrcLine = pSrcLine - mnCols;
+        const short* pNextSrcLine = pSrcLine + mnCols;
 
         for (int iCol = 1; iCol < mnCols - 1; iCol++)
         {
@@ -289,7 +289,7 @@ void CSmoother::Smooth1Float(float* pRaster, const float* pSrcRaster)
         }
     }
 }
-void CSmoother::PartSmoothByRange(unsigned short* pRaster, const unsigned short* pSrcRaster, float factor)
+void CSmoother::PartSmoothByRange(short* pRaster, const short* pSrcRaster, float factor)
 {
     CopyFrame(pRaster, pSrcRaster);
 
@@ -299,15 +299,15 @@ void CSmoother::PartSmoothByRange(unsigned short* pRaster, const unsigned short*
     // Smooth
     for (int iLine = 1; iLine < mnLines - 1; iLine++)
     {
-        unsigned short* pLine = pRaster + iLine * mnCols;
+        short* pLine = pRaster + iLine * mnCols;
         mpSrcLine = pSrcRaster + iLine * mnCols;
         mpPrevSrcLine = mpSrcLine - mnCols;
         mpNextSrcLine = mpSrcLine + mnCols;
 
         for (int iCol = 1; iCol < mnCols - 1; iCol++)
         {
-            unsigned short env = GetSortedRangeAvg(iCol);
-            pLine[iCol] = (unsigned short)(env * envWeight + mpSrcLine[iCol] * myWeight + 0.5f);
+            short env = GetSortedRangeAvg(iCol);
+            pLine[iCol] = (short)(env * envWeight + mpSrcLine[iCol] * myWeight + 0.5f);
         }
     }
 }
@@ -333,14 +333,14 @@ void CSmoother::PartSmoothByRangeFloat(float* pRaster, const float* pSrcRaster, 
         }
     }
 }
-void CSmoother::Smooth1ByRange(unsigned short* pRaster, const unsigned short* pSrcRaster)
+void CSmoother::Smooth1ByRange(short* pRaster, const short* pSrcRaster)
 {
     CopyFrame(pRaster, pSrcRaster);
 
     // Smooth
     for (int iLine = 1; iLine < mnLines - 1; iLine++)
     {
-        unsigned short* pLine = pRaster + iLine * mnCols;
+        short* pLine = pRaster + iLine * mnCols;
         mpSrcLine = pSrcRaster + iLine * mnCols;
         mpPrevSrcLine = mpSrcLine - mnCols;
         mpNextSrcLine = mpSrcLine + mnCols;
@@ -369,7 +369,7 @@ void CSmoother::Smooth1ByRangeFloat(float* pRaster, const float* pSrcRaster)
         }
     }
 }
-void CSmoother::CopyFrame(unsigned short* pRaster, const unsigned short* pSrcRaster)
+void CSmoother::CopyFrame(short* pRaster, const short* pSrcRaster)
 {
     // Copy first and last line
     int nBytesInLine = mnCols * sizeof(pRaster[0]);
@@ -379,8 +379,8 @@ void CSmoother::CopyFrame(unsigned short* pRaster, const unsigned short* pSrcRas
 
     for (int iLine = 1; iLine < mnLines - 1; iLine++)
     {
-        unsigned short* pLine = pRaster + iLine * mnCols;
-        const unsigned short* pSrcLine = pSrcRaster + iLine * mnCols;
+        short* pLine = pRaster + iLine * mnCols;
+        const short* pSrcLine = pSrcRaster + iLine * mnCols;
         pLine[0] = pSrcLine[0];
         pLine[mnCols - 1] = pSrcLine[mnCols - 1];
     }
@@ -404,7 +404,7 @@ void CSmoother::CopyFrameFloat(float* pRaster, const float* pSrcRaster)
 bool CSmoother::AllocateTempRaster(void)
 {
     if (!mpAux)
-        mpAux = new unsigned short[mnLines * mnCols];
+        mpAux = new short[mnLines * mnCols];
     if (mpAux)
         return true;
     return false;
@@ -442,7 +442,7 @@ void CSmoother::SetNoRange(void)
     }
 }
 
-unsigned short CSmoother::GetSortedRangeAvg(int iCol)
+short CSmoother::GetSortedRangeAvg(int iCol)
 {
     // Get Values
     maEnv[0] = mpPrevSrcLine[iCol - 1];
@@ -463,7 +463,7 @@ unsigned short CSmoother::GetSortedRangeAvg(int iCol)
         {
             if (maEnv[j] > maEnv[j + 1])
             {
-                unsigned short tmp = maEnv[j];
+                short tmp = maEnv[j];
                 maEnv[j] = maEnv[j + 1];
                 maEnv[j + 1] = tmp;
             }
@@ -474,7 +474,7 @@ unsigned short CSmoother::GetSortedRangeAvg(int iCol)
     for (int iRange = miFrom + 1; iRange <= miTill; iRange++)
         sum += maEnv[iRange];
 
-    return (unsigned short)(sum / mnInRange);
+    return (short)(sum / mnInRange);
 }
 float CSmoother::GetSortedRangeAvgFloat(int iCol)
 {
@@ -521,7 +521,7 @@ void CSmoother::Print(FILE * pf)
     if (mbByRange)
         fprintf (pf, "Smooth by range [%d - %d]\n", miFrom, miTill);
 }
-void CSmoother::Dump(const unsigned short* pRaster, const char* zText)
+void CSmoother::Dump(const short* pRaster, const char* zText)
 {
     static int cnt = 0;
     char zName[256];
@@ -531,7 +531,7 @@ void CSmoother::Dump(const unsigned short* pRaster, const char* zText)
     if (!pf)
         return;
 
-    fwrite(pRaster, sizeof(unsigned short), mnLines * mnCols, pf);
+    fwrite(pRaster, sizeof(short), mnLines * mnCols, pf);
     fclose(pf);
 }
 void CSmoother::DumpFloat(const float* pRaster, const char* zText)

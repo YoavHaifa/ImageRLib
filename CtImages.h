@@ -41,6 +41,8 @@ public:
 	CCtImages(void);
 	~CCtImages(void);
 
+	bool IsCoded();
+
 protected:
 	// Compression Status
     CMyDicom::ECompression meCompressed;

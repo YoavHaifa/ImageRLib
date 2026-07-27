@@ -73,6 +73,12 @@ CCtImages::~CCtImages(void)
 		mSlicesByPos.RemoveTail();
 	}
 }
+
+bool CCtImages::IsCoded()
+{
+	return meCompressed != CMyDicom::COMP_NONE;
+}
+
 void CCtImages::OnImageLoaded(class CMyDicom * pDicom, class CPosition *pPos)
 {
 	if (mbFirstLoaded && mbSecondLoaded && mbLastLoaded)
