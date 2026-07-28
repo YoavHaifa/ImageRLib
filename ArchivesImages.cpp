@@ -274,11 +274,11 @@ bool CArchivesImages::OnNewCurrent(SImageRef &image)
 
     VerifyImageExist(image);
 
-	if (IsCoded())
+	//if (IsCoded())
 	{
 		if (!Decode(image))
 		{
-			if (mpfLog && (umDebug & 0x10))
+			if (mpfLog)
 				fprintf(mpfLog,"<CArchivesImages::OnNewCurrent> Decode failed!\n\n");
 			return false;
 		}
