@@ -115,7 +115,8 @@ public:
     void WriteSpecialName(const char * zName);
     void WriteNumber(int value);
     void WriteNumber(float value);
-    void SetFrame(const char * zDataName);
+	void SetFrame(const char* zDataName);
+	void SetCurrentDR(int iDR);
 
 	bool LogMessage(FILE *pf, UINT message, WPARAM wParam, LPARAM lParam);
 	bool LogGraphicMessage(FILE *pf, UINT message, LPARAM lParam);

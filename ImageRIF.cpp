@@ -437,6 +437,11 @@ void CImageRIF::SetFrame(const char * zDataName)
     WriteSpecialName(zDataName);
     mpPipeWrite->WriteText("set_frame");
 }
+void CImageRIF::SetCurrentDR(int iDR)
+{
+    WriteNumber(iDR);
+    mpPipeWrite->WriteText("set_current_dr");
+}
 void CImageRIF::WriteSpecialName(const char * zName)
 {
 	if (!mpPipeWrite)
