@@ -69,8 +69,8 @@ private:
 	bool mbFirstSeen;
 	bool mbLastSeen;
 
-	static bool umbBroadcast;
-	static bool umbBroadcastToFile;
+	static inline bool umbBroadcast = false;
+	static inline bool umbBroadcastToFile = false;
 	static void PrintFirstImage(void);
 	static void PrintLastImage(void);
 

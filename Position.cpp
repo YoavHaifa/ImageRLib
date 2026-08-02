@@ -12,8 +12,6 @@
 
 static FILE *upfLog = NULL;
 static bool ubDebugPosition = false;
-bool CPosition::umbBroadcast = true;
-bool CPosition::umbBroadcastToFile = false;
 UINT CPosition::umaPositionMsg[MAX_DIMENSIONS] = {0};
 int CPosition::umaLastPositionSent[MAX_DIMENSIONS] = { -10000 };
 bool CPosition::umbCyclicLeafing = false;
