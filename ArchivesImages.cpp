@@ -297,10 +297,13 @@ bool CArchivesImages::TrySetCurrent(SImageRef &image, int iCurrent)
 		if (!pPos->TrySetCurrent(iCurrent))
 			return false;
 
+	// Decode() (called from OnNewCurrent) reads miCurrentRelative to pick the shared-buffer
+	// slot to write into, so it must already reflect the new position before decoding - not
+	// the previous one, or every image would decode into the slot before its own.
+	image.miCurrentRelative = iWantedRelative;
 	if (!OnNewCurrent(image))
 		return false;
 
-    image.miCurrentRelative = iWantedRelative;
     return true;
 }
 bool CArchivesImages::TrySetCurrentRelative(SImageRef &image, int iRelativePosition)
@@ -311,10 +314,11 @@ bool CArchivesImages::TrySetCurrentRelative(SImageRef &image, int iRelativePosit
 	if (!SetRelativePosition(iRelativePosition))
 		return false;
 
+	// See TrySetCurrent - miCurrentRelative must be set before decoding, not after.
+	image.miCurrentRelative = iRelativePosition;
 	if (!OnNewCurrent(image))
 		return false;
 
-    image.miCurrentRelative = iRelativePosition;
     return true;
 }
 bool CArchivesImages::SetCurrent(int iCurrent)
@@ -403,7 +407,11 @@ bool CArchivesImages::Decode(SImageRef &image)
     const unsigned char *pSource = image.mpDicom->GetTagData(mDicomDataGroup, mDicomDataNum);
     unsigned long sourceLength = image.mpDicom->GetTagDataLen(mDicomDataGroup, mDicomDataNum);
                                
-    short *pDest = GetImageLoadStart(image, image.miCurrentRelative);
+    // GetImageLoadStart (like the shared volume's own GetImageStart) works in absolute image
+    // indices, the same numbering as miFirstLoaded/miLastLoaded - not the 0-based relative index
+    // ComputeRelativePosition produces. GetCurrentPosition() already reflects the image being
+    // decoded right now (TrySetCurrent/TrySetCurrentRelative update the position before calling in).
+    short *pDest = GetImageLoadStart(image, GetCurrentPosition());
     if (!pDest)
     {
 		if (image.mbIsRgb)
@@ -505,14 +513,27 @@ void CArchivesImages::LoadRange(int first, int last)
 		mpSharedVolume->SetMmPerPixel(mMmppWidth, mMmppHeight);
 	}
 
-    mpSharedVolume->SetVolumeSize (mCurrentImage.mpImage->mnLines, mCurrentImage.mpImage->mnCols, 
+	// SetVolumeSize below needs an already-decoded image's dimensions. Nothing guarantees
+	// mCurrentImage already holds one (e.g. computing the rotation center only reads DICOM text
+	// tags, never decoding pixel data) - load "first" now if needed, rather than assume the loop
+	// below will always have done it already.
+	if (!mCurrentImage.mpImage)
+		TrySetCurrent(mCurrentImage, first);
+	if (!mCurrentImage.mpImage)
+		return;
+
+    mpSharedVolume->SetVolumeSize (mCurrentImage.mpImage->mnLines, mCurrentImage.mpImage->mnCols,
         first, last, step);
     mpSharedVolume->SetPattern(mNamePattern.GetPattern());
+    mpSharedVolume->Zero();
 
     mCurrentImage.miCurrentRelative = -1; //  Force re-load of first! (to new shared buffer)
     for (int iImage = first; iImage <= last; iImage += step)
     {
-        SetCurrent(mCurrentImage, iImage);
+		// Stop at the first image that fails to decode, rather than continuing to churn through
+		// the rest of the series once we already know the case can't be trusted.
+        if (!SetCurrent(mCurrentImage, iImage))
+			return;
 		if (mpfLog)
 			fprintf (mpfLog, "<LoadRange> %d Avg %f\n", iImage, mCurrentImage.mpImage->Average());
         if (iImage == first || iImage == miSecondLoaded)
