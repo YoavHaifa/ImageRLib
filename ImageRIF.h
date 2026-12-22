@@ -64,6 +64,9 @@ public:
     virtual bool FileOpen(const char * zfName);
     virtual bool FileOpenAt(const char * zfName, int iPlace); // First is 1 !!!
     virtual bool FileReplaceAt(const char * zfName, int iPlace); // First is 1 !!!
+	// At the middle image, with the window of that image (an older ImageR: at the first image)
+	bool FileOpenAtMiddle(const char * zfName);
+	bool FileReplaceAtMiddle(const char * zfName, int iPlace); // First is 1 !!!
 	bool FileOpenColorer(const char * zfName);
 	void SetSamePositionOnSameSeries(void);
 

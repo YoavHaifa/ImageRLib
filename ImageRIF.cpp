@@ -176,6 +176,29 @@ bool CImageRIF::FileReplaceAt(const char * zfName, int iPlace)
     mpPipeWrite->WriteText("replace");
     return true;
 }
+bool CImageRIF::FileOpenAtMiddle(const char * zfName)
+{
+    if (!mpPipeWrite)
+        return false;
+
+    mpPipeWrite->WriteText("::middle");
+    mpPipeWrite->WriteText(zfName);
+    mpPipeWrite->WriteText("display");
+    return true;
+}
+bool CImageRIF::FileReplaceAtMiddle(const char * zfName, int iPlace)
+{
+    if (!mpPipeWrite)
+        return false;
+
+	char zBuf[128];
+	sprintf_s(zBuf, 128, "::at%d", iPlace);
+    mpPipeWrite->WriteText(zBuf);
+    mpPipeWrite->WriteText("::middle");
+    mpPipeWrite->WriteText(zfName);
+    mpPipeWrite->WriteText("replace");
+    return true;
+}
 bool CImageRIF::FileOpenAt(const char * zfName, int iPlace)
 {
     if (!mpPipeWrite)
