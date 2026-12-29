@@ -11,6 +11,9 @@
 #include "GraphicElement.h"
 #include "DataCoordinates.h"
 
+// The last place ImageR is looked for (6 at the top of ImageRIF.h)
+static const char* const uzDefaultImageR = "c:\\Program Files\\ImageR\\ImageR.exe";
+
 int CImageRIF::umiPipe = 0;
 int CImageRIF::umWantedMatrix = 0;
 int CImageRIF::umWantedImagesInMatrixLine = 0;
@@ -21,7 +24,7 @@ CString CImageRIF::umsCommandLineTail(_T(""));
 
 CImageRIF::CImageRIF(HWND clientWindowHandle, HWND parentHandle, bool bQuiet, int x, int y)
 : CImageRIFBase("ImageRIF")
-, msViewerPath(_T("c:\\Program Files\\ImageR\\ImageR.exe"))
+, msViewerPath(uzDefaultImageR)
 , msPipeName(_T(""))
 , msDebugger(_T(""))
 , mpPipeWrite(NULL)
@@ -674,6 +677,45 @@ void CImageRIF::SetTop(int x, int y, bool bMove)
 		mpImageRWnd->SetWindowPos(&CWnd::wndTop, 0,0,0,0, SWP_NOMOVE|SWP_NOSIZE);
 		//ShowWindow(mpImageRWnd->m_hWnd, SW_SHOWMINIMIZED);
 }
+bool CImageRIF::FindUnderApplication(CString & osPath)
+{
+	const CString sAppPath(CMyWindows::GetApplicationPath());
+	static const char* const uazDirs[] = { "ImageRBin", "ImageR", "ImageRDebug" };
+	for (const char* zDir : uazDirs)
+	{
+		const CString sPath(sAppPath + zDir + "\\ImageR.exe");
+		if (CFileName::Exist(sPath))
+		{
+			osPath = sPath;
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CImageRIF::FindByRegistry(CMyRegistry & reg, CString & osPath)
+{
+	CString sPath;
+	if (!reg || !reg.Get("ImageR", sPath) || sPath.IsEmpty() || !CFileName::Exist(sPath))
+		return false;
+	osPath = sPath;
+	return true;
+}
+
+CString CImageRIF::FindImageR(void)
+{
+	CString sPath;
+	if (FindUnderApplication(sPath))
+		return sPath;
+	CMyRegistry myReg("SOFTWARE\\ImageR", KEY_READ);
+	if (FindByRegistry(myReg, sPath))
+		return sPath;
+	if (CFileName::Exist(uzDefaultImageR))
+		return uzDefaultImageR;
+	return "";
+}
+
+// msViewerPath: FindImageR(), or the default if none exists. True: under the application dir.
 bool CImageRIF::GetPath(void)
 {
 	CString sAppPath(CMyWindows::GetApplicationPath());
@@ -682,14 +724,10 @@ bool CImageRIF::GetPath(void)
     if (myReg)
 	{
 		CString sPath;
-        if (myReg.Get("ImageR", sPath))
+		if (FindByRegistry(myReg, sPath))
 		{
-			if (!sPath.IsEmpty() && CFileName::Exist(sPath))
-			{
-				CMyRegistry myRegW("SOFTWARE\\ImageR", KEY_WRITE);
-				myRegW.Set("Client",sAppPath);
-				msViewerPath = sPath;
-			}
+			CMyRegistry myRegW("SOFTWARE\\ImageR", KEY_WRITE);
+			myRegW.Set("Client",sAppPath);
 		}
 		int debug = 0;
 		myReg.Get("Debug", debug);
@@ -707,25 +745,11 @@ bool CImageRIF::GetPath(void)
 			myReg.Get("Debugger", msDebugger);
 	}
 
-	CString sPath(sAppPath + "ImageRBin\\ImageR.exe");
-	if (CFileName::Exist(sPath))
-	{
-		msViewerPath = sPath;
-		return true;
-	}
-	sPath = sAppPath + "ImageR\\ImageR.exe";
-	if (CFileName::Exist(sPath))
-	{
-		msViewerPath = sPath;
-		return true;
-	}
-	sPath = sAppPath + "ImageRDebug\\ImageR.exe";
-	if (CFileName::Exist(sPath))
-	{
-		msViewerPath = sPath;
-		return true;
-	}
-	return false;
+	const CString sFound(FindImageR());
+	if (!sFound.IsEmpty())
+		msViewerPath = sFound;
+	CString sUnderApplication;
+	return FindUnderApplication(sUnderApplication);
 }
 
 bool CImageRIF::GetSaveStateFileName(CString & sfName)

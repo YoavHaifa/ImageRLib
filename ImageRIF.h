@@ -26,7 +26,16 @@ public:
     CImageRIF(HWND clientWindowHandle = 0, HWND parentWindowHandle = 0, bool bQuiet = false, int x = 0, int y = 0);
     virtual ~CImageRIF(void);
 
+	// The ImageR.exe that CImageRIF() would start, by the order at the top of this file (it starts
+	// nothing). Empty if none exists. The application dir: CMyWindows::GetApplicationPath().
+	static CString FindImageR(void);
+
 private:
+	// ImageRBin, ImageR or ImageRDebug under the application dir (1-3 at the top of this file)
+	static bool FindUnderApplication(CString & osPath);
+	// The "ImageR" value of the application XML or the registry (4-5), if that file exists
+	static bool FindByRegistry(class CMyRegistry & reg, CString & osPath);
+
     static int umiPipe;
     CString msViewerPath;
     CString msPipeName;
