@@ -20,6 +20,7 @@ int CImageRIF::umWantedImagesInMatrixLine = 0;
 bool CImageRIF::umbEbw = false;
 bool CImageRIF::umbZoomDuplicate = false;
 bool CImageRIF::umbDisable2DLeafing = false;
+bool CImageRIF::umbKeepOpenAfterClientExit = false;
 CString CImageRIF::umsCommandLineTail(_T(""));
 
 CImageRIF::CImageRIF(HWND clientWindowHandle, HWND parentHandle, bool bQuiet, int x, int y)
@@ -114,6 +115,9 @@ CImageRIF::CImageRIF(HWND clientWindowHandle, HWND parentHandle, bool bQuiet, in
 	mInitializationMsg = RegisterWindowMessage("ImageRInitilization");
     mImageRWindowMsg = RegisterWindowMessage("ImageRWindowMsg");
 	mImageRKeyboardMsg = RegisterWindowMessage("ImageRKeyboardMsg");
+
+	if (umbKeepOpenAfterClientExit)
+		sCommandParams += " -keep_open";
 
 	if (!umsCommandLineTail.IsEmpty())
 	{
@@ -839,6 +843,10 @@ void CImageRIF::SetZoomDuplicate(void)
 void CImageRIF::Disable2DLeafing(void)
 {
 	umbDisable2DLeafing = true;
+}
+void CImageRIF::SetKeepOpenAfterClientExit(void)
+{
+	umbKeepOpenAfterClientExit = true;
 }
 HWND CImageRIF::GetImageRWindowHandle()
 {

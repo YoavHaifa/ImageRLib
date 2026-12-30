@@ -58,6 +58,7 @@ private:
 	static bool umbEbw;
 	static bool umbZoomDuplicate;
 	static bool umbDisable2DLeafing;
+	static bool umbKeepOpenAfterClientExit;
 	static CString umsCommandLineTail;
 
 public:
@@ -164,6 +165,8 @@ public:
 	static void SetEbwMode(void);
 	static void SetZoomDuplicate(void);
 	static void Disable2DLeafing(void);
+	// ImageR started after this call stays open when this program exits (-keep_open)
+	static void SetKeepOpenAfterClientExit(void);
 
 	void SetWindow(int center, int width, 
 		int iRectange = -1); // index of 1st rectangle is 0, -1 means default - current rectange
